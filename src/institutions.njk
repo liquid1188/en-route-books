@@ -26,11 +26,28 @@ crumbs: [{ name: "For institutions", url: "/institutions/" }]
     <div>
       <h2 id="h-order">How to Order</h2>
       <p>{{ institutions.order | fill({ email: mail, phone: tel }) | safe }}</p>
-      <div class="hero-actions"><a class="btn" href="mailto:{{ site.email }}?subject=Wholesale%20order">Email an order</a><a class="btn ghost" href="/books/">Browse the catalog</a></div>
+      {%- if site.web3formsKey %}
+      <form class="form order-form" id="order-form" action="https://api.web3forms.com/submit" method="POST" data-order data-sent="{{ institutions.form.sent }}" data-email="{{ site.email }}">
+        <input type="hidden" name="access_key" value="{{ site.web3formsKey }}">
+        <input type="hidden" name="subject" value="Order from the En Route website">
+        <input type="hidden" name="from_name" value="En Route website">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
+      {%- else %}
+      <form class="form order-form" id="order-form" action="mailto:{{ site.email }}" method="post" enctype="text/plain" data-order data-mailto="{{ site.email }}" data-email="{{ site.email }}">
+      {%- endif %}
+        <div class="row2"><label>Your name <input type="text" name="name" required autocomplete="name"></label><label>Email <input type="email" name="email" required autocomplete="email"></label></div>
+        <div class="row2"><label>Organization <input type="text" name="organization" autocomplete="organization" placeholder="Bookstore, parish, school, or other"></label><label>Phone <input type="tel" name="phone" autocomplete="tel"></label></div>
+        <label>Titles and quantities <textarea name="order" rows="5" required placeholder="One title per line, with the number of copies."></textarea></label>
+        <p class="form-note" data-order-list hidden><button type="button" class="as-link" data-order-fill>Add the <span data-order-n></span> on my saved list</button></p>
+        <label>Ship to <textarea name="ship_to" rows="3" required placeholder="One address, or several for drop shipping."></textarea></label>
+        <button class="btn" type="submit">{% if site.web3formsKey %}Send order{% else %}Open in my email app{% endif %}</button>
+        <p class="form-note">{{ institutions.form.note | fill({ email: mail, phone: tel }) | safe }}</p>
+        <p class="form-status" data-order-status role="status" hidden></p>
+      </form>
       <div class="list-promo">
         <h3>{{ institutions.list.heading }}</h3>
         <p>{{ institutions.list.text }}</p>
-        <a class="textlink" href="/list/">Open your list</a>
+        <p class="promo-links"><a class="textlink" href="/list/">Open your list</a><a class="textlink" href="/books/">Browse the catalog</a></p>
       </div>
     </div>
     <div class="ship">

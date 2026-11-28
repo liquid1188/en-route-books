@@ -17,7 +17,11 @@
    "note": "On any order of any size."
   }
  ],
- "order": "To place an order, email {email} or call Sebastian at {phone}. For drop shipping, give the addresses where the books should go. Shipping is priced by quantity per address, so one book sent to one address is $6 and three books sent to three addresses is $18. International postal rates apply outside the United States.",
+ "order": "To place an order, fill in the form below or call Sebastian at {phone}. For drop shipping, give the addresses where the books should go. Shipping is priced by quantity per address, so one book sent to one address is $6 and three books sent to three addresses is $18. International postal rates apply outside the United States.",
+ "form": {
+  "note": "Prefer email? Write to {email} or call {phone}.",
+  "sent": "Thank you. Your order has been sent to En Route Books and Media."
+ },
  "shipping": [
   {
    "books": "1 book",
@@ -110,6 +114,6 @@
  },
  "list": {
   "heading": "Build an order list",
-  "text": "Use the Save button on any book to collect titles as you browse. Your list keeps quantities, shows the shipping rate for the count, and drafts the order email for you."
+  "text": "Use the Save button on any book to collect titles as you browse. Your list keeps quantities, shows the shipping rate for the count, and fills in the order form for you."
  }
 }

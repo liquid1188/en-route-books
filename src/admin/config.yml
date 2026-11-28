@@ -464,6 +464,7 @@ collections:
               - { name: discount, label: Discount }
               - { name: note, label: Note }
           - { name: order, label: How to order, widget: text, hint: "{email} and {phone} fill in from Settings." }
+          - { name: form, label: Order form, widget: object, fields: [ { name: note, label: Line under the Send button, hint: "{email} and {phone} fill in from Settings." }, { name: sent, label: Message after an order is sent, widget: text } ] }
           - name: shipping
             label: Shipping rates per address
             widget: list

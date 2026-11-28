@@ -535,6 +535,38 @@
     inp.addEventListener("input", calc); calc();
   }
 
+  /* ---------- for institutions: send an order from the page ---------- */
+  const of = $("[data-order]");
+  if (of) {
+    const status = $("[data-order-status]", of); const box = of.elements.order; const row = $("[data-order-list]", of);
+    const say = (t, bad) => { status.textContent = t; status.hidden = !t; status.classList.toggle("bad", !!bad); };
+    const v = (k) => String((of.elements[k] && of.elements[k].value) || "").trim();
+    const mailto = () => { const body = ["Order:", v("order"), "", "Ship to:", v("ship_to"), "", [v("name"), v("organization"), v("email"), v("phone")].filter(Boolean).join("\n")].join("\n"); return `mailto:${of.dataset.email}?subject=${encodeURIComponent("Order from the En Route website")}&body=${encodeURIComponent(body)}`; };
+    // a saved list fills in the titles
+    const saved = List.all();
+    const addList = () => { const l = saved.map((x) => `${x.q || 1} × ${x.t}${x.a ? `, ${x.a}` : ""}`).join("\n"); box.value = box.value.trim() ? `${box.value.trim()}\n${l}` : l; box.dispatchEvent(new Event("input", { bubbles: true })); row.hidden = true; };
+    if (saved.length) {
+      $("[data-order-n]", row).textContent = plural(saved.length, "title"); row.hidden = false;
+      $("[data-order-fill]", row).addEventListener("click", () => { addList(); box.focus(); });
+      if (new URLSearchParams(location.search).get("from") === "list" && !box.value) addList();
+    }
+    of.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (of.dataset.mailto) { location.href = mailto(); return; }
+      const btn = $('button[type="submit"]', of); const label = btn.textContent; btn.disabled = true; btn.textContent = "Sending"; say("");
+      try {
+        const r = await fetch(of.action, { method: "POST", body: new FormData(of), headers: { Accept: "application/json" } });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || j.success === false) throw new Error(j.message || "not sent");
+        of.classList.add("sent"); say(of.dataset.sent); status.scrollIntoView({ block: "center", behavior: smooth });
+      } catch (err) {
+        // the email stays as the way through when the form cannot send
+        status.innerHTML = `The order could not be sent from this page. <a href="${esc(mailto())}">Open it in your email app</a>, or write to ${esc(of.dataset.email)}.`;
+        status.hidden = false; status.classList.add("bad"); btn.disabled = false; btn.textContent = label;
+      }
+    });
+  }
+
   /* ---------- not found: guess the book from the address ---------- */
   const guess = $("[data-guess]");
   if (guess) {
