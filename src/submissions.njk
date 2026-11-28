@@ -41,6 +41,14 @@ crumbs: [{ name: "For authors", url: "/submissions/" }]
         <p>{{ submissions.editor.text }}</p>
         <a class="btn ghost small" href="/contact/?topic=editor">{{ submissions.editor.cta }}</a>
       </div>
+      {%- if submissions.website and submissions.website.enabled %}
+      <div class="side-card plain">
+        <h2 class="h3">{{ submissions.website.heading }}</h2>
+        <p>{{ submissions.website.text }}</p>
+        <a class="btn ghost small" href="{{ submissions.website.url }}" rel="noopener">{{ submissions.website.cta }}</a>
+        <p class="small">{{ submissions.website.note }}</p>
+      </div>
+      {%- endif %}
       <div class="side-card plain">
         <h2 class="h3">Read First</h2>
         <ul class="res-list">

@@ -115,5 +115,13 @@
     "text": "Upload a complete manuscript in Microsoft Word. The form goes to the same inbox as an emailed submission.",
     "fileNote": "Word files (.doc or .docx), up to 5 MB. For a larger file, email it to {email}.",
     "sent": "Thank you. Your manuscript has been sent. Submission does not guarantee acceptance, and we will be in touch after review."
+  },
+  "website": {
+    "enabled": true,
+    "heading": "Author Websites",
+    "text": "Custom websites for authors, scholars, and independent researchers, built to showcase their publications and professional work.",
+    "cta": "See author websites",
+    "url": "https://lickitysplitweb.com/author-website-design",
+    "note": "An optional service, provided independently by Lickity Split Web Design and arranged directly with them. It has no bearing on whether En Route accepts a manuscript."
   }
 }
