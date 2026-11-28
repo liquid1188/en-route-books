@@ -1,0 +1,48 @@
+name: Deploy to Cloudflare Pages
+
+# Builds the site and publishes it to Cloudflare Pages (project "en-route-books"), which serves
+# enroutebooksandmedia.com. Runs on every push to main, and the hourly catalog copy starts it after saving.
+# Needs the CLOUDFLARE_API_TOKEN repository secret (a Cloudflare token with Pages edit access only).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CLOUDFLARE_ACCOUNT_ID: adb544ec9a3ae90fcc9badce066c96ec
+  PROJECT: en-route-books
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for the Cloudflare token
+        id: token
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: if [ -n "$T" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "No CLOUDFLARE_API_TOKEN secret yet, so nothing was deployed."; fi
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.ok == 'true'
+        with: { node-version: 22 }
+      - name: Build
+        if: steps.token.outputs.ok == 'true'
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: npm ci && npm run build
+      - name: Publish
+        if: steps.token.outputs.ok == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npx --yes wrangler@4 pages project create "$PROJECT" --production-branch=main 2>/dev/null || true
+          npx --yes wrangler@4 pages deploy _site --project-name="$PROJECT" --branch=main --commit-dirty=true

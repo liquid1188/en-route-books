@@ -127,6 +127,7 @@ jobs:
           git push origin HEAD:main
           # a push made by a workflow does not start other workflows, so start the Pages copy by hand
           gh workflow run deploy.yml --ref main || echo "Could not start the GitHub Pages deploy; the Vercel site is not affected."
+          gh workflow run deploy-cloudflare.yml --ref main || echo "Could not start the Cloudflare deploy."
 
       # GitHub switches off hourly workflows in a public repository after 60 days with no commits. A quiet
       # stretch in WordPress would stop the copy without anyone noticing, so after 50 quiet days this
