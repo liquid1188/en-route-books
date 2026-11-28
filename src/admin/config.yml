@@ -10,7 +10,7 @@ backend:
     deleteMedia: "Editor: delete {{path}}"
 media_folder: src/images
 public_folder: /images
-site_url: https://en-route-books.vercel.app
+site_url: https://enroutebooksandmedia.com
 logo_url: /images/crest-512.png
 
 # HOW THIS EDITOR IS ORGANIZED
