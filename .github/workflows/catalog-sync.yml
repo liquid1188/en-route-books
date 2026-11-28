@@ -29,6 +29,7 @@ on:
 
 permissions:
   contents: write
+  issues: write                   # posts books that are missing details to an issue
   actions: write                  # lets the last step start the GitHub Pages deploy
 
 env:
@@ -87,6 +88,9 @@ jobs:
       - name: Check the build
         run: node scripts/check-build.mjs
 
+      - name: Find new books missing details
+        run: python3 scripts/catalog-sync/attention.py
+
       - name: Save the changes
         id: save
         env:
@@ -115,3 +119,16 @@ jobs:
         with:
           path: scripts/catalog-sync/work
           key: catalog-work-${{ github.run_id }}
+
+      # One open issue collects every book that came over from WordPress without a description, a cover
+      # or a purchase link. GitHub emails the repository owner for each new comment.
+      - name: Report books that need attention
+        if: hashFiles('scripts/catalog-sync/work/attention.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=scripts/catalog-sync/work/attention.md
+          [ -s "$f" ] || exit 0
+          n=$(gh issue list --state open --search "Books missing details in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file "$f"
+          else gh issue create --title "Books missing details" --body-file "$f"; fi
