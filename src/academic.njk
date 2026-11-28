@@ -8,7 +8,7 @@ permalink: "{{ view.path }}"
 eleventyComputed:
   title: "{{ (imprints.academic.imprintName if (view.imprint or imprints.enabled) else imprints.academic.sectionName) | safe }}"
   description: "{{ imprints.academic.lede | safe }}"
-  noindex: "{{ 'yes' if (view.imprint and not imprints.enabled) else '' }}"
+  noindex: "{{ 'yes' if view.imprint else '' }}"
 ---
 {%- set asImprint = view.imprint or imprints.enabled %}
 {%- set ac = imprints.academic %}{% set ab = books | inSection(ac) %}

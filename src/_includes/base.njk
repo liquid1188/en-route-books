@@ -50,7 +50,7 @@
     <nav class="nav" id="nav" aria-label="Main">
       <ul class="nav-list">
         <li class="has-sub">
-          <button class="nav-top sub-toggle" type="button" aria-expanded="false" aria-controls="sub-books"{% if '/books' in page.url or '/category' in page.url or '/collections' in page.url or '/series' in page.url or page.url == '/new/' or page.url == '/awards/' or page.url == '/free/' %} data-current="true"{% endif %}>Books</button>
+          <button class="nav-top sub-toggle" type="button" aria-expanded="false" aria-controls="sub-books"{% if '/books' in page.url or '/category' in page.url or '/collections' in page.url or '/series' in page.url or page.url == '/new/' or page.url == '/awards/' or page.url == '/free/' or 'academic' in page.url %} data-current="true"{% endif %}>Books</button>
           <div class="submenu wide" id="sub-books">
             <div class="sub-col">
               <a href="/books/"><strong>All Books</strong><span>{{ catalog.titles }} titles, searchable</span></a>
@@ -58,6 +58,7 @@
               <a href="/collections/"><strong>Curated Collections</strong></a>
               <a href="/series/"><strong>Series</strong></a>
               <a href="/awards/"><strong>Award Winners</strong></a>
+              <a href="/academic/"><strong>{{ imprints.academic.imprintName if imprints.enabled else imprints.academic.sectionName }}</strong></a>
               <a href="/free/"><strong>Free Books</strong></a>
             </div>
             <div class="sub-col subjects">
@@ -118,7 +119,7 @@
       <div class="flock"><img class="fmark" src="/images/crest-white.png" alt="" width="512" height="637" loading="lazy"><div><p class="foot-brand">En Route Books and Media</p><p class="foot-motto">Make the time.</p></div></div>
       <p class="foot-tag">A Catholic publishing house in St. Louis, Missouri, founded in 2014 by Dr. Ronda Chervin and Dr. Sebastian Mahfood, OP.</p>
     </div>
-    <div class="fcol"><h2>Books</h2><a href="/books/">All Books</a><a href="/new/">New &amp; Forthcoming</a><a href="/collections/">Curated Collections</a><a href="/series/">Series</a><a href="/awards/">Award Winners</a><a href="/free/">Free Books</a></div>
+    <div class="fcol"><h2>Books</h2><a href="/books/">All Books</a><a href="/new/">New &amp; Forthcoming</a><a href="/collections/">Curated Collections</a><a href="/series/">Series</a><a href="/awards/">Award Winners</a><a href="/academic/">{{ imprints.academic.imprintName if imprints.enabled else imprints.academic.sectionName }}</a><a href="/free/">Free Books</a></div>
     <div class="fcol"><h2>En Route</h2><a href="/about/">About En Route</a><a href="/authors/">Our Authors</a><a href="/media/">Conversations</a><a href="/radio/">WCAT Radio &amp; TV</a><a href="/submissions/">Publish with En Route</a><a href="/institutions/">Institutional Orders</a></div>
     <div class="fcol fcontact">
       <h2>Contact</h2>

@@ -4,7 +4,7 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{%- for u in ["/", "/books/", "/new/", "/collections/", "/series/", "/awards/", "/free/", "/authors/", "/media/", "/radio/", "/about/", "/submissions/", "/institutions/", "/contact/"] %}
+{%- for u in ["/", "/books/", "/new/", "/collections/", "/series/", "/awards/", "/academic/", "/free/", "/authors/", "/media/", "/radio/", "/about/", "/submissions/", "/institutions/", "/contact/"] %}
 <url><loc>{{ site.url }}{{ u }}</loc><lastmod>{{ catalog.synced }}</lastmod></url>
 {%- endfor %}
 {%- for c in categories %}
