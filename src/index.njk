@@ -132,7 +132,7 @@ permalink: /
     </div>
     <div class="academic-row">
     {%- for b in home.academic.books | pick(cat.bySlug) | hasCover | limit(6) %}
-      <a class="ac-book" href="/books/{{ b.slug }}/" title="{{ b.fullTitle }}"><img src="{{ b.cover.sm or b.cover.src }}" alt="{{ b.fullTitle }}" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async"><span>{{ b.author }}</span></a>
+      <a class="ac-book" href="/books/{{ b.slug }}/" title="{{ b.fullTitle }}"><span class="ac-cover"><img src="{{ b.cover.sm or b.cover.src }}" alt="{{ b.fullTitle }}" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async"></span><span class="ac-by">{{ b.author }}</span></a>
     {%- endfor %}
     </div>
   </div>
