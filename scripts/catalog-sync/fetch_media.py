@@ -5,10 +5,11 @@ from paths import WP
 from concurrent.futures import ThreadPoolExecutor
 posts=json.load(open('raw/posts.json'))
 UA={"User-Agent":"Mozilla/5.0 (catalog sync for En Route redesign)"}
-def get(url, tries=4):
+def get(url, tries=4, nocache=False):
+    h={**UA, **({"Cache-Control":"no-cache","Pragma":"no-cache"} if nocache else {})}
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r: return r.read()
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=90) as r: return r.read()
         except Exception as e:
             print("retry",url,e,file=sys.stderr); time.sleep(2+2*i)
     return None
@@ -20,9 +21,24 @@ def page(slug):
     fn=f'raw/html/{slug}.html'; stamp=fn+'.mod'
     fresh=os.path.exists(fn) and os.path.getsize(fn)>5000 and os.path.exists(stamp) and open(stamp).read().strip()==modified.get(slug,'')
     if fresh and "--refetch" not in sys.argv: return
+    # Bluehost keeps a cached copy of each page for up to two hours, so a page fetched right after an edit can be the
+    # old one. The page says when it was last changed; if that is not the change WordPress reports, ask again past the
+    # cache, and if it is still old, save it without the stamp so the next run fetches it again.
+    want=(modified.get(slug,'') or '')[:19]
+    def stamp_of(b):
+        m=re.search(rb'article:modified_time" content="([^"]{19})',b or b'')
+        return m.group(1).decode() if m else None
     b=get(f'{WP}/{slug}/')
+    if b and want and stamp_of(b) not in (None,want):
+        b2=get(f'{WP}/{slug}/?nocache={want.replace(":","").replace("-","")}', nocache=True)
+        if b2 and len(b2)>5000: b=b2
     if b and len(b)>5000:
-        open(fn,'wb').write(b); open(stamp,'w').write(modified.get(slug,''))
+        open(fn,'wb').write(b)
+        if want and stamp_of(b) not in (None,want):
+            print("WordPress is still serving an older copy of", slug, "- will fetch it again next run", file=sys.stderr)
+            if os.path.exists(stamp): os.remove(stamp)
+        else:
+            open(stamp,'w').write(modified.get(slug,''))
     else: print("kept the earlier copy of", slug, file=sys.stderr)
 with ThreadPoolExecutor(4) as ex: list(ex.map(page, short))
 print("html pages:",len([f for f in os.listdir('raw/html') if f.endswith('.html')]))
