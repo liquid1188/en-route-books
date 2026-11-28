@@ -9,13 +9,7 @@ import paths  # noqa: F401  (moves into the work folder)
 
 key = os.environ.get("RESEND_API_KEY", "").strip()
 if not key:
-    # The key may be saved under another name in GitHub; take the one secret that looks like a Resend key.
-    try:
-        import json as _j
-        found = [v for k, v in _j.loads(os.environ.get("ALL_SECRETS") or "{}").items() if isinstance(v, str) and v.strip().startswith("re_")]
-        key = found[0].strip() if found else ""
-    except Exception:
-        key = ""
+    key = os.environ.get("RESEND_KEY_ANY", "").strip()   # saved under another name in GitHub
 to = [a.strip() for a in os.environ.get("NOTICE_TO", "").split(",") if a.strip()]
 cc = [a.strip() for a in os.environ.get("NOTICE_CC", "").split(",") if a.strip()]
 test = "--test" in sys.argv
