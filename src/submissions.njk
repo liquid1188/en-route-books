@@ -45,6 +45,7 @@ crumbs: [{ name: "For authors", url: "/submissions/" }]
       <div class="side-card plain">
         <h2 class="h3">{{ submissions.website.heading }}</h2>
         <p>{{ submissions.website.text }}</p>
+        <a class="partner-mark" href="{{ submissions.website.url }}" rel="noopener"><span>{{ submissions.website.partner or "In partnership with" }}</span><img src="/images/lickity-split-web.svg" alt="Lickity Split Web Design" width="174" height="32" loading="lazy"></a>
         <a class="btn ghost small" href="{{ submissions.website.url }}" rel="noopener">{{ submissions.website.cta }}</a>
         <p class="small">{{ submissions.website.note }}</p>
       </div>
