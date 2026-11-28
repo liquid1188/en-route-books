@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import markdownIt from "markdown-it";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 const mdlib = markdownIt({ html: true, typographer: true });
@@ -8,6 +9,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/admin": "admin", "src/images": "images", "src/search.json": "search.json" });
   eleventyConfig.addGlobalData("buildId", () => Date.now().toString(36));
+  // WordPress moves to its own address at launch (site.json "wpOrigin"). Files it serves, such as covers, photos and
+  // free PDFs, are then linked there, wherever they appear on a page; book pages keep the main domain.
+  eleventyConfig.addTransform("wpOrigin", function (content) {
+    const wp = (process.env.WP_ORIGIN || JSON.parse(fs.readFileSync("src/_data/site.json", "utf8")).wpOrigin || "").replace(/\/$/, "");
+    if (!wp || wp === "https://enroutebooksandmedia.com" || !(this.page.outputPath || "").match(/\.(html|json|xml)$/)) return content;
+    return content.replace(/https?:\/\/(?:www\.)?enroutebooksandmedia\.com\/wp-content\//g, wp + "/wp-content/");
+  });
   eleventyConfig.addGlobalData("today", () => new Date().toISOString().slice(0, 10));
 
   eleventyConfig.addFilter("md", (t) => mdlib.render(t || ""));

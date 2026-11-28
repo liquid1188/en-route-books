@@ -11,8 +11,14 @@ os.chdir(WORK)
 
 # Where WordPress lives. Today that is the public address. When the domain moves to the new site, WordPress
 # moves to its own address (a subdomain such as wp.enroutebooksandmedia.com) and only this value changes:
-# set WP_ORIGIN in the workflow, or edit the default here.
-WP = os.environ.get("WP_ORIGIN", "https://enroutebooksandmedia.com").rstrip("/")
+# change "wpOrigin" in src/_data/site.json (the editor's Settings show it too). WP_ORIGIN overrides it for a test run.
+def _site_wp():
+    import json
+    try:
+        return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "_data", "site.json"))).get("wpOrigin")
+    except Exception:
+        return None
+WP = (os.environ.get("WP_ORIGIN") or _site_wp() or "https://enroutebooksandmedia.com").rstrip("/")
 
 
 def here(name):

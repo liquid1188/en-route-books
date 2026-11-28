@@ -125,13 +125,17 @@ const mk = async (w,h,mobile=false)=>{ const ctx=await browser.newContext({viewp
   ok("old AI policy address redirects here", /\/ai-policy\/$/.test(page.url()), page.url());
   await page.goto(O+"/submissions/",{waitUntil:"domcontentloaded"});
   ok("no link on For Authors leaves for an old-site page", await page.locator('main a[href^="http"][href*="enroutebooksandmedia.com"]:not([href*="wp-content"])').count()===0);
-  // manuscript form
-  await page.setInputFiles("#ms-file",{name:"notes.txt",mimeType:"text/plain",buffer:Buffer.from("x")}); await page.waitForTimeout(150);
-  ok("manuscript form refuses a non-Word file", /not a Word document/.test(await page.locator("[data-ms-status]").innerText()));
-  await page.setInputFiles("#ms-file",{name:"my-book.docx",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",buffer:Buffer.alloc(40000)}); await page.waitForTimeout(150);
-  ok("manuscript form accepts a Word file", /my-book\.docx \(39 KB\)/.test(await page.locator("[data-drop-name]").innerText()), await page.locator("[data-drop-name]").innerText());
-  await page.setInputFiles("#ms-file",{name:"big.docx",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",buffer:Buffer.alloc(6*1048576)}); await page.waitForTimeout(150);
-  ok("manuscript form explains the size limit", /more than this form can carry/.test(await page.locator("[data-ms-status]").innerText()));
+  // manuscript form: an upload box only when uploads are switched on (Web3Forms paid plan); otherwise it fills in an email
+  if (await page.locator("#ms-file").count()) {
+    await page.setInputFiles("#ms-file",{name:"notes.txt",mimeType:"text/plain",buffer:Buffer.from("x")}); await page.waitForTimeout(150);
+    ok("manuscript form refuses a non-Word file", /not a Word document/.test(await page.locator("[data-ms-status]").innerText()));
+    await page.setInputFiles("#ms-file",{name:"my-book.docx",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",buffer:Buffer.alloc(40000)}); await page.waitForTimeout(150);
+    ok("manuscript form accepts a Word file", /my-book\.docx \(39 KB\)/.test(await page.locator("[data-drop-name]").innerText()), await page.locator("[data-drop-name]").innerText());
+    await page.setInputFiles("#ms-file",{name:"big.docx",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",buffer:Buffer.alloc(6*1048576)}); await page.waitForTimeout(150);
+    ok("manuscript form explains the size limit", /more than this form can carry/.test(await page.locator("[data-ms-status]").innerText()));
+  } else {
+    ok("manuscript form fills in an email to attach the file", await page.locator('form.ms-form[action^="mailto:"]').count()===1 && /Attach your manuscript/.test(await page.locator(".ms-form").innerText()));
+  }
   // chaplet
   await page.goto(O+"/divine-mercy-chaplet/",{waitUntil:"domcontentloaded"});
   await page.click("[data-next]"); ok("chaplet begins", /Opening prayer/.test(await page.locator("[data-prayer-name]").innerText()));

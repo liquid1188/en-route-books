@@ -605,23 +605,26 @@
     const max = (+ms.dataset.max || 5) * 1048576;
     const say = (t, bad) => { status.textContent = t; status.hidden = !t; status.classList.toggle("bad", !!bad); };
     const size = (n) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
-    const clear = () => { input.value = ""; fileRow.hidden = true; drop.classList.remove("has-file"); };
+    const clear = () => { if (!input) return; input.value = ""; fileRow.hidden = true; drop.classList.remove("has-file"); };
     const check = () => {
+      if (!input) return true; // no upload box: the author attaches the file in their email app
       const f = input.files[0]; say("");
       if (!f) { fileRow.hidden = true; drop.classList.remove("has-file"); return true; }
       if (!/\.docx?$/i.test(f.name)) { clear(); say("That file is not a Word document. Please choose a .doc or .docx file.", true); return false; }
       if (f.size > max) { const big = size(f.size); clear(); say(`That file is ${big}, more than this form can carry. Please email it to ${ms.dataset.email} instead.`, true); return false; }
       nameEl.textContent = `${f.name} (${size(f.size)})`; fileRow.hidden = false; drop.classList.add("has-file"); return true;
     };
-    input.addEventListener("change", check);
-    ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.add("over")));
-    ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove("over")));
-    $("[data-drop-clear]", ms).addEventListener("click", () => { clear(); say(""); });
+    if (input) {
+      input.addEventListener("change", check);
+      ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.add("over")));
+      ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove("over")));
+      $("[data-drop-clear]", ms).addEventListener("click", () => { clear(); say(""); });
+    }
     ms.addEventListener("submit", async (e) => {
       e.preventDefault(); if (!check()) return;
       const v = (n) => String((ms.elements[n] && ms.elements[n].value) || "").trim();
       if (ms.dataset.mailto) {
-        const f = input.files[0];
+        const f = input && input.files[0];
         const body = [`Title: ${v("title")}`, `Kind of book: ${v("kind")}`, "", v("about"), "", `Sales plan: ${v("sales_plan")}`, `Editing: ${v("editing")}`, "", v("name"), v("email"), v("phone"), v("address"), "", f ? `Manuscript: ${f.name} (please attach it to this email)` : "Please attach the manuscript to this email."].join("\n");
         location.href = `mailto:${ms.dataset.mailto}?subject=${encodeURIComponent(`Manuscript submission: ${v("title")}`)}&body=${encodeURIComponent(body)}`;
         return;

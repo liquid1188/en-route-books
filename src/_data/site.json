@@ -10,5 +10,7 @@
  "wcattv": "https://www.youtube.com/@wcatradio",
  "live": "https://enroutebooksandmedia.com",
  "preview": "https://en-route-books.vercel.app",
- "web3formsKey": ""
+ "web3formsKey": "",
+ "manuscriptUploads": false,
+ "wpOrigin": "https://enroutebooksandmedia.com"
 }
