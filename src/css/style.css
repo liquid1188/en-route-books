@@ -72,9 +72,6 @@ p { margin: 0 0 1.1em; max-width: 66ch; text-wrap: pretty; }
 .search-bar input { flex: 1; min-width: 0; font: inherit; padding: .85rem 1rem; border: 1px solid var(--rule); background: #fff; border-radius: 0; }
 
 /* ---------- 3. Header ---------- */
-/* While the site is a proposal, one quiet line at the very bottom says so. */
-.preview-note { margin: 0 auto; padding-bottom: 1.1rem; font-size: .8rem; color: rgba(255, 255, 255, .62); }
-.preview-note a { color: rgba(255, 255, 255, .8); }
 .site-head { position: sticky; top: 0; z-index: 40; background: var(--harbor); color: #fff; transition: box-shadow .2s; view-transition-name: site-head; }
 .site-head.scrolled { box-shadow: 0 6px 24px -12px rgba(0, 0, 0, .6); }
 .bar { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.8rem); height: var(--head); position: relative; }
@@ -1593,3 +1590,9 @@ pre { white-space: pre-wrap; }
 .hero3 .search-bar .sb-go:hover { background: var(--brass); color: var(--ink); transform: translateX(2px); }
 .hero3 .search-bar .sb-go:focus-visible { outline: 2px solid var(--brass-2); outline-offset: 2px; }
 @media (max-width: 720px) { .hero3 .search-bar { max-width: none; padding-left: .9rem; } .hero3 .search-bar input { padding: .65rem .55rem; } }
+
+.yt-link { display: inline-flex; align-items: center; gap: .6rem; color: rgba(255, 255, 255, .88); text-decoration: none; padding: .45rem .9rem .45rem .7rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; font-size: .92rem; }
+.yt-link svg { width: 26px; height: 19px; flex: none; }
+.yt-link:hover { border-color: rgba(255, 255, 255, .55); color: #fff; }
+.news-msg { margin: .6rem 0 0; font-size: .92rem; flex-basis: 100%; }
+.site-foot .news-msg { color: rgba(255, 255, 255, .85); }

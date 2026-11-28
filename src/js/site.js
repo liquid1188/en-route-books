@@ -678,3 +678,31 @@
   });
   addEventListener("pageshow", (e) => { if (e.persisted && !("onpagereveal" in window)) clearVT(); });
 })();
+
+// Mailing list: subscribe in place through Mailchimp's own sign-up address, without leaving the page.
+// Without JavaScript the form still posts to Mailchimp's page as before.
+document.querySelectorAll('form[action*="list-manage.com/subscribe/post"]').forEach((f) => {
+  f.removeAttribute("target");
+  f.addEventListener("submit", (e) => {
+    const email = f.querySelector('input[name="EMAIL"]'); const msg = f.querySelector(".news-msg"); const btn = f.querySelector('[type="submit"]');
+    if (!email || !msg || !email.value) return;
+    e.preventDefault();
+    const cb = "mc" + Date.now(); const s = document.createElement("script");
+    const done = (text) => { msg.textContent = text; msg.hidden = false; btn.disabled = false; delete window[cb]; s.remove(); };
+    window[cb] = (r) => {
+      if (r && r.result === "success") { done(/confirm/i.test(r.msg || "") ? "Thank you. Please confirm with the email we just sent you." : "Thank you. You are on the list."); email.value = ""; }
+      else if (/already subscribed/i.test((r && r.msg) || "")) done("You are already on the list. Thank you.");
+      else done("That did not go through. Please check the address and try again.");
+    };
+    const q = new URLSearchParams(new FormData(f)); q.set("c", cb);
+    s.src = f.action.replace("/subscribe/post?", "/subscribe/post-json?") + "&" + q.toString();
+    s.onerror = () => done("That did not go through. Please try again in a moment.");
+    btn.disabled = true; document.body.append(s);
+  });
+});
+
+// "Back to top" goes to the very top of the page (the header stays pinned, so a plain anchor would not move far enough).
+document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const skip = document.querySelector(".skip"); if (skip) skip.focus({ preventScroll: true });
+}));

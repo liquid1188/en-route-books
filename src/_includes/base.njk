@@ -41,9 +41,9 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{% for c in crumbs %}{"@type":"ListItem","position":{{ loop.index }},"name":{{ c.name | dump | safe }},"item":"{{ site.url }}{{ c.url }}"}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
   {%- endif %}
 </head>
-<body class="{% if page.url == '/' %}home{% endif %}{% if bodyClass %} {{ bodyClass }}{% endif %}">
+<body id="top" class="{% if page.url == '/' %}home{% endif %}{% if bodyClass %} {{ bodyClass }}{% endif %}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head" id="top">
+<header class="site-head">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="En Route Books and Media, home"><img src="/images/wordmark-white.png" alt="En Route Books and Media. Make the time." width="1707" height="355"></a>
     <nav class="nav" id="nav" aria-label="Main">
@@ -124,22 +124,19 @@
       <h2>Contact</h2>
       <a class="crow" href="mailto:{{ site.email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 6h18v12H3z"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="m3 7 9 6 9-6"/></svg><span>{{ site.email | replace("@", "@<wbr>") | safe }}</span></a><a class="crow" href="tel:{{ site.phone | replace('-', '') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>{{ site.phone }}</span></a><span class="crow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>{{ site.city }}</span></span>
       <a class="crow" href="/contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4 5h16v11H9l-5 4z"/></svg><span>Send a message</span></a>
-      <div class="socials"><a class="soc" href="{{ site.wcattv }}" aria-label="WCAT TV on YouTube" title="WCAT TV on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 8.5C3 6.6 4.5 5 6.4 5h11.2C19.5 5 21 6.6 21 8.5v7c0 1.9-1.5 3.5-3.4 3.5H6.4C4.5 19 3 17.4 3 15.5z"/><path fill="currentColor" d="m10 9 5 3-5 3z"/></svg></a></div>
+      <div class="socials"><a class="yt-link" href="{{ site.wcattv }}"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/><path fill="#fff" d="m11.2 14.3 7.3-4.3-7.3-4.3z"/></svg><span>Watch WCAT TV on YouTube</span></a></div>
     </div>
   </div>
   {%- if page.url != "/" %}
   <div class="wrap foot-news">
     <div><p class="foot-brand">{{ home.newsletter.heading }}</p><p class="foot-tag">{{ home.newsletter.text }}</p></div>
-    <form class="news-form" action="https://enroutebooksandmedia.us17.list-manage.com/subscribe/post?u=d20c088b919959327cd23b128&amp;id=91e11833c4&amp;f_id=005edfe3f0" method="post" target="_blank"><label class="sr" for="mc-email">Email</label><input id="mc-email" type="email" name="EMAIL" placeholder="you@example.com" required><input type="text" name="b_d20c088b919959327cd23b128_91e11833c4" tabindex="-1" value="" style="position:absolute;left:-5000px" aria-hidden="true"><button class="btn" type="submit">Subscribe</button></form>
+    <form class="news-form" action="https://enroutebooksandmedia.us17.list-manage.com/subscribe/post?u=d20c088b919959327cd23b128&amp;id=91e11833c4&amp;f_id=005edfe3f0" method="post" target="_blank"><label class="sr" for="mc-email">Email</label><input id="mc-email" type="email" name="EMAIL" placeholder="you@example.com" required><input type="text" name="b_d20c088b919959327cd23b128_91e11833c4" tabindex="-1" value="" style="position:absolute;left:-5000px" aria-hidden="true"><button class="btn" type="submit">Subscribe</button><p class="news-msg" role="status" aria-live="polite" hidden></p></form>
   </div>
   {%- endif %}
   <div class="wrap foot-bottom">
     <span class="copy">&copy; {{ today | year }} En Route Books and Media, LLC. Member, Association of Catholic Publishers.</span>
     <span class="util"><a href="/ai-policy/">AI Policy</a><a href="/privacy/">Privacy</a><a href="/admin/">Editor sign-in</a><a href="https://lickitysplitweb.com">Site by Lickity Split Web Design</a><a href="#top">Back to top</a></span>
   </div>
-  {%- if site.setupMode %}
-  <p class="wrap preview-note">Preview of a proposed new site. The current site is <a href="{{ site.live }}">enroutebooksandmedia.com</a>.</p>
-  {%- endif %}
 </footer>
 <div class="toast" role="status" aria-live="polite" hidden></div>
 <script src="/js/site.js?v={{ buildId }}" defer></script>
