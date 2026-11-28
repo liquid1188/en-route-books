@@ -239,6 +239,21 @@ for b in books:
     rec["links"] = links
     rec["_editions"] = editions
     rec["notes"] = [fix_internal(n["h"]) for n in b["_notes"] if len(plain(n["h"])) > 8][:8]
+    # hand fixes for pages whose layout the parser reads wrongly (overrides.json books.<slug>)
+    ovb = OV["books"].get(b["wpSlug"], {}) or OV["books"].get(b["slug"], {})
+    for hd, who in (ovb.get("moreToAbout") or {}).items():
+        hit = next((m for m in rec["more"] if m["heading"] == hd), None)
+        key = who if who in P else next((k for k, v in P.items() if v["slug"] == who), None)
+        if hit and key:
+            pp = P[key]; part = {"html": hit["html"], "person": pp["slug"], "name": pp["name"]}
+            if pp["photo"]:
+                part["photo"] = pp["photo"]
+            rec["about"].append({"label": "About the Author", "parts": [part]})
+            rec["more"].remove(hit)
+    if ovb.get("descAppend"):
+        rec["desc"] = (rec["desc"] or "") + ovb["descAppend"]
+    if ovb.get("desc") and not plain(rec["desc"] or ""):
+        rec["desc"] = ovb["desc"]
     final.append(rec)
 
 # symmetric edition links

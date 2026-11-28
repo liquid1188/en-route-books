@@ -10,6 +10,7 @@ OV = json.load(open(here("overrides.json")))
 books = pickle.load(open("books1.pkl", "rb"))
 # The first draft of the site: its author addresses, photo files and links. Old addresses redirect; photos and links carry over.
 old_authors = json.load(open(here("first-draft-authors.json")))
+FIRST_NAMES = OV["people"].get("firstNames", {})   # names a bio uses that the byline does not, by person slug
 ALIAS = OV["people"]["aliases"]; DISPLAY = OV["people"]["display"]; ORGS = set(OV["people"]["orgs"]); DROP = set(OV["people"]["drop"])
 PRIMARY = ("author", "editor", "with", "translator", "illustrator", "compiler")
 ROLE_LABEL = {"author": "by", "editor": "edited by", "illustrator": "illustrated by", "translator": "translated by", "foreword": "foreword by", "preface": "preface by",
@@ -125,7 +126,7 @@ json.dump(old_slug_map, open("old_author_slugs.json", "w"), indent=0)
 # ---------- about sections -> per-person bios ----------
 def name_tokens(p):
     t = strip_accents(p["plain"]).lower().replace(".", " ").split()
-    t = [x for x in t if len(x) > 1]
+    t = [x for x in t if len(x) > 1 and x not in ("ii", "iii", "iv", "jr", "sr")]
     return (t[0] if t else ""), (t[-1] if t else "")
 
 
@@ -177,7 +178,7 @@ for b in books:
                 hit = None
                 for k in keys:
                     f, l = name_tokens(P[k])
-                    if l and re.search(r"\b" + re.escape(l) + r"\b", t[:110]) and (not f or f in t[:110] or len([kk for kk in keys if name_tokens(P[kk])[1] == l]) == 1):
+                    if l and re.search(r"\b" + re.escape(l) + r"\b", t[:110]) and (not f or f in t[:110] or any(x in t[:110] for x in FIRST_NAMES.get(P[k]["slug"], [])) or len([kk for kk in keys if name_tokens(P[kk])[1] == l]) == 1):
                         pos = t.find(l)
                         if hit is None or pos < hit[0]:
                             hit = (pos, k)
