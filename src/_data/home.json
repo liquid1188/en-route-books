@@ -15,8 +15,8 @@
     "pinned": []
   },
   "noteworthy": {
-    "heading": "New & Noteworthy",
-    "more": "All new releases"
+    "heading": "Noteworthy",
+    "more": "Browse all books"
   },
   "subjects": {
     "heading": "Browse by Subject",
@@ -91,6 +91,10 @@
     "more": "All authors",
     "people": [
       {
+        "slug": "mortimer-adler",
+        "line": "American philosopher and educator in the Aristotelian and Thomistic traditions (1902–2001)."
+      },
+      {
         "slug": "matt-fradd",
         "line": "Creator and host of the Pints With Aquinas podcast."
       },
@@ -109,10 +113,6 @@
       {
         "slug": "robert-fastiggi",
         "line": "Professor of dogmatic theology at Sacred Heart Major Seminary in Detroit."
-      },
-      {
-        "slug": "mortimer-adler",
-        "line": "American philosopher and educator in the Aristotelian and Thomistic traditions (1902–2001)."
       },
       {
         "slug": "alfred-hughes",
@@ -179,12 +179,12 @@
         "line": "Human geneticist with a doctorate in the philosophy of science."
       },
       {
-        "slug": "francis-tiso",
-        "line": "Priest and scholar of inter-religious dialogue. He taught Tibetan Buddhism at the Pontifical Gregorian University."
-      },
-      {
         "slug": "andrew-mioni",
         "line": "Author of Altar Against Altar, an analysis of radical traditionalism, and The Sacrifice of Praise."
+      },
+      {
+        "slug": "francis-tiso",
+        "line": "Priest and scholar of inter-religious dialogue. He taught Tibetan Buddhism at the Pontifical Gregorian University."
       },
       {
         "slug": "gary-campbell",

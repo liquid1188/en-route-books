@@ -57,6 +57,9 @@ export default function (eleventyConfig) {
     const pool = books.filter((b) => b.tone && b.lang === "en" && b.status === "available" && b.cover && b.title.length <= 20 && b.added < cutoff).map((b) => [rnd(), b]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     const out = []; const per = {};
     for (const b of pool) { const k = b.subjects[0] || "x"; if ((per[k] || 0) >= Math.ceil(n / 7)) continue; per[k] = (per[k] || 0) + 1; out.push(b); if (out.length >= n) break; }
+    // the two end spines are strong colours, so the row does not fade into the pale shelf at either end
+    const lum = (t) => { const m = /^#?([0-9a-f]{6})/i.exec(t || ""); if (!m) return 1; const v = parseInt(m[1], 16); return (0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255)) / 255; };
+    for (const end of [0, out.length - 1]) { if (out.length > 2 && lum(out[end].tone) > 0.5) { const j = out.findIndex((b, i) => i > 0 && i < out.length - 1 && lum(b.tone) < 0.4); if (j > 0) [out[end], out[j]] = [out[j], out[end]]; } }
     return out.map((b) => { let x = 0; for (const ch of b.slug) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return { ...b, sh: Math.max(80 + (x % 21), 62 + b.title.length * 2), sw: 30 + ((x >>> 5) % 17) }; });
   });
   // one book per lead author, skipping any slug in `skip`

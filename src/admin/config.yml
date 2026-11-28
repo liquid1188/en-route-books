@@ -26,10 +26,10 @@ collections:
     description: "What the homepage shows, top to bottom. Changes go live in about a minute. Made a mistake? Open Site history (/admin/history/) to bring back any earlier version."
     files:
       - name: featured
-        label: New & Noteworthy and award winners
+        label: Noteworthy and award winners
         file: src/_data/featured.json
         fields:
-          - { name: featured, label: "New & Noteworthy books", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." }, hint: "Use the up and down arrows to reorder. The first few show first. Eight to sixteen books works well." }
+          - { name: featured, label: "Noteworthy books (the newest books show in the hero on their own)", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." }, hint: "Use the up and down arrows to reorder. The first few show first. Eight to sixteen books works well." }
           - name: awards
             label: Award winners
             label_singular: award
@@ -39,7 +39,7 @@ collections:
             fields:
               - { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"] }
               - { name: award, label: Award, hint: "The distinction, the category and the awarding body. For example: Silver Medal, Memoir, Catholic Media Association 2025." }
-          - { name: intro, label: Optional line under the New & Noteworthy heading, required: false }
+          - { name: intro, label: Optional line under the Noteworthy heading, required: false }
       - name: home
         label: Homepage sections and text
         file: src/_data/home.json
@@ -56,7 +56,7 @@ collections:
               - { name: secondary, label: Second button, widget: object, fields: [ { name: label, label: Words on the button }, { name: url, label: Where it goes } ] }
               - { name: stageLabel, label: Label over the featured new book, default: Just published }
               - { name: pinned, required: false, label: "Books to show first in the big spot", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." }, hint: "Leave empty and the six newest books show there on their own. Add a book to put it first." }
-          - { name: noteworthy, label: New & Noteworthy heading, widget: object, collapsed: true, fields: [ { name: heading, label: Heading }, { name: more, label: Link text } ] }
+          - { name: noteworthy, label: Noteworthy heading, widget: object, collapsed: true, fields: [ { name: heading, label: Heading }, { name: more, label: Link text } ] }
           - { name: subjects, label: Browse by Subject heading, widget: object, collapsed: true, fields: [ { name: heading, label: Heading }, { name: more, label: Link text } ] }
           - name: shelves
             label: Subject tiles

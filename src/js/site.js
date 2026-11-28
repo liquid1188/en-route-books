@@ -323,6 +323,8 @@
       const pool = data.books.filter((b) => b.h && (b.m || b.c) && !b.l && !b.x && b.t.length <= 20 && b.d < cutoff).map((b) => [Math.random(), b]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
       const n = spines.children.length || 36; const per = {}; const pick = [];
       for (const b of pool) { const k = b.k[0] || "x"; if ((per[k] || 0) >= Math.ceil(n / 7)) continue; per[k] = (per[k] || 0) + 1; pick.push(b); if (pick.length >= n) break; }
+      const lum = (h) => { const v = parseInt(h.slice(0, 6), 16); return (0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255)) / 255; };
+      for (const end of [0, pick.length - 1]) { if (pick.length > 2 && lum(pick[end].h) > 0.5) { const j = pick.findIndex((b, i) => i > 0 && i < pick.length - 1 && lum(b.h) < 0.4); if (j > 0) [pick[end], pick[j]] = [pick[j], pick[end]]; } }
       spines.classList.remove("swap"); spines.innerHTML = pick.map(spineHtml).join(""); void spines.offsetWidth; spines.classList.add("swap");
     });
     // hovering or focusing a spine shows its front cover
