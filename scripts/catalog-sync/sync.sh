@@ -22,6 +22,7 @@ run build_books.py
 run build_people.py
 run photos.py
 run write_site_data.py
+run tidy_people.py ../../src/_data/people.json
 if [ "$MODE" = "--offline" ]; then run pages.py --offline; else run pages.py; fi
 if [ "$MODE" = "--offline" ]; then run yt_meta.py --offline; else run yt_meta.py; fi
 run retain.py
