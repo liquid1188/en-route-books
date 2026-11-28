@@ -15,6 +15,8 @@ def get(url, tries=4, nocache=False):
     return None
 os.makedirs('raw/html',exist_ok=True)
 short=[p['slug'] for p in posts if '[et_pb_' in p['content']['rendered'] or 'et_pb_' not in p['content']['rendered']]
+# also refresh any page saved earlier, so a saved copy never goes stale while parse might still read it
+short+= [p['slug'] for p in posts if p['slug'] not in short and os.path.exists(f"raw/html/{p['slug']}.html")]
 modified={p['slug']:p.get('modified','') for p in posts}
 def page(slug):
     # A page is downloaded again when WordPress says the post changed since the copy here was made.

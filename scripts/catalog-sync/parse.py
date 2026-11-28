@@ -15,8 +15,13 @@ SUBJ={"Business and Education":"Business and Education","Catholic Faith and Mora
 cats={c['id']:SUBJ.get(html.unescape(c['name']),html.unescape(c['name'])) for c in cats_raw}
 known={p['slug'] for p in posts}
 def root_for(p):
-    fn=f"raw/html/{p['slug']}.html"
-    if os.path.exists(fn):
+    # A saved copy of the public page is used only when it matches the post's current version, or when WordPress
+    # sends the post unrendered (so there is nothing better). An old copy kept from an earlier version would
+    # otherwise hide every later edit, such as a price change.
+    fn=f"raw/html/{p['slug']}.html"; stamp=fn+'.mod'
+    c=p['content']['rendered']; unrendered='[et_pb_' in c or 'et_pb_' not in c
+    current=os.path.exists(stamp) and open(stamp).read().strip()==p.get('modified','')
+    if os.path.exists(fn) and (current or unrendered):
         s=BeautifulSoup(open(fn,encoding='utf-8',errors='ignore').read(),'lxml')
         return s.select_one('.et_builder_inner_content') or s.select_one('.entry-content') or s.select_one('#main-content') or s
     return BeautifulSoup(p['content']['rendered'],'lxml')
