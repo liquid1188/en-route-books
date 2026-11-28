@@ -206,6 +206,28 @@ for old, cfg in CFG.items():
                 "lede": lede, "updated": rec["modified"][:10], "words": words, "toc": toc if len(toc) >= 3 else [], "html": body,
                 "source": f"https://enroutebooksandmedia.com/{old}/"})
     print(f"pages: {old:32} -> {route:48} {words:5d} words, {len(toc)} sections, {body.count('<figure')} figures, {body.count('<audio')} tracks")
+# New pages: any page Sebastian publishes in WordPress after the launch comes over by itself at the same address
+# (enroutebooksandmedia.com/<slug>/), unless that address is already taken here, then under /pages/<slug>/.
+# Pages from before the launch are only brought over when listed under "pages" in overrides.json.
+LAUNCH = OV.get("pagesAutoSince", "2026-11-28")
+SKIP = set(OV.get("pagesAutoSkip", []))
+taken = {r["route"] for r in res}
+for name in os.listdir(f"{paths.REPO}/src"):
+    if not name.startswith(("_", ".")):
+        taken.add("/" + re.sub(r"\.(njk|md|html|11ty\.js)$", "", name).replace("index", "").strip("/") + "/")
+taken |= {"/books/", "/authors/", "/admin/", "/refresh/", "/series/", "/subjects/", "/collections/"}
+for slug, rec in SRC["page"].items():
+    if slug in CFG or slug in SKIP or rec.get("status", "publish") != "publish" or (rec.get("date") or "") < LAUNCH:
+        continue
+    title = html.unescape(rec["title"]["rendered"])
+    body, toc = render(root_for(slug, rec), title)
+    body = LINKS.html(body, "page:" + slug)
+    route = f"/{slug}/" if f"/{slug}/" not in taken else f"/pages/{slug}/"
+    taken.add(route)
+    res.append({"old": slug, "route": route, "title": title, "group": "", "back": "", "book": "", "lede": "",
+                "updated": rec["modified"][:10], "words": len(plain(body).split()), "toc": toc if len(toc) >= 3 else [],
+                "html": body, "source": f"{WP}/{slug}/", "new": True})
+    print(f"pages: new page {slug} -> {route}")
 res.sort(key=lambda r: r["route"])
 json.dump(res, open(f"{out_dir}/pages.json", "w"), ensure_ascii=False, indent=1)
 if LINKS.unplaced:
