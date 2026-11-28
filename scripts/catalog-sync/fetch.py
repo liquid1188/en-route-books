@@ -16,16 +16,22 @@ def get(url, tries=4):
             print("ERR", e, url, file=sys.stderr); time.sleep(2+2*i)
     raise SystemExit("failed "+url)
 def paged(kind, fields, per=50):
-    out=[]; page=1
+    out=[]; page=1; total=None
     while True:
         url=f"{BASE}/{kind}?per_page={per}&page={page}&_fields={fields}"
         data,h=get(url)
         if not data: break
         out+=data
-        tp=int(h.get("X-WP-TotalPages") or h.get("x-wp-totalpages") or 1)
-        print(kind, "page", page, "/", tp, "got", len(data), flush=True)
-        if page>=tp: break
+        h={k.lower():v for k,v in h.items()}
+        tp=h.get("x-wp-totalpages"); total=h.get("x-wp-total", total)
+        print(kind, "page", page, "/", tp or "?", "got", len(data), flush=True)
+        # WordPress says how many pages there are. If that header is missing, keep going until a short page.
+        if tp is not None:
+            if page>=int(tp): break
+        elif len(data)<per: break
         page+=1
+    # never accept a short list: a cut-off download would otherwise read as hundreds of books unpublished
+    if total is not None and len(out)<int(total): raise SystemExit(f"{kind}: got {len(out)} of {total}, stopping")
     return out
 FIELDS={"posts":("id,date,modified,slug,status,link,title,content,excerpt,categories,tags,featured_media",50),
         "pages":("id,date,modified,slug,status,link,title,content,parent,featured_media",50),
@@ -34,5 +40,7 @@ FIELDS={"posts":("id,date,modified,slug,status,link,title,content,excerpt,catego
 for which in (sys.argv[1:] or list(FIELDS)):
     fields,per=FIELDS[which]
     d=paged(which,fields,per=per)
-    json.dump(d, open(f"raw/{which}.json","w"), ensure_ascii=False)
+    if not d and which!="tags": raise SystemExit(f"{which}: nothing came back, stopping")   # the site uses no tags; an empty list there is normal
+    with open(f"raw/{which}.json.part","w") as f: json.dump(d, f, ensure_ascii=False)
+    os.replace(f"raw/{which}.json.part", f"raw/{which}.json")   # the old download stays in place until the new one is whole
     print(which, len(d))

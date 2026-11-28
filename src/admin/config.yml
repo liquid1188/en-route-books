@@ -29,7 +29,7 @@ collections:
         label: New & Noteworthy and award winners
         file: src/_data/featured.json
         fields:
-          - { name: featured, label: "New & Noteworthy books", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." }, hint: "Drag to reorder. The first few show first. Eight to sixteen books works well." }
+          - { name: featured, label: "New & Noteworthy books", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." }, hint: "Use the up and down arrows to reorder. The first few show first. Eight to sixteen books works well." }
           - name: awards
             label: Award winners
             label_singular: award

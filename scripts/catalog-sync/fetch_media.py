@@ -13,19 +13,25 @@ def get(url, tries=4):
     return None
 os.makedirs('raw/html',exist_ok=True)
 short=[p['slug'] for p in posts if '[et_pb_' in p['content']['rendered'] or 'et_pb_' not in p['content']['rendered']]
+modified={p['slug']:p.get('modified','') for p in posts}
 def page(slug):
-    fn=f'raw/html/{slug}.html'
-    if os.path.exists(fn) and os.path.getsize(fn)>5000 and "--refetch" not in sys.argv: return
+    # A page is downloaded again when WordPress says the post changed since the copy here was made.
+    fn=f'raw/html/{slug}.html'; stamp=fn+'.mod'
+    fresh=os.path.exists(fn) and os.path.getsize(fn)>5000 and os.path.exists(stamp) and open(stamp).read().strip()==modified.get(slug,'')
+    if fresh and "--refetch" not in sys.argv: return
     b=get(f'https://enroutebooksandmedia.com/{slug}/')
-    if b: open(fn,'wb').write(b)
+    if b and len(b)>5000:
+        open(fn,'wb').write(b); open(stamp,'w').write(modified.get(slug,''))
+    else: print("kept the earlier copy of", slug, file=sys.stderr)
 with ThreadPoolExecutor(4) as ex: list(ex.map(page, short))
-print("html pages:",len(os.listdir('raw/html')))
+print("html pages:",len([f for f in os.listdir('raw/html') if f.endswith('.html')]))
 # media ids
 ids=set()
 for p in posts:
     if p.get('featured_media'): ids.add(p['featured_media'])
     for m in re.findall(r'wp-image-(\d+)', p['content']['rendered'].split('et_pb_blog_grid')[0]): ids.add(int(m))
 for fn in os.listdir('raw/html'):
+    if not fn.endswith('.html'): continue
     for m in re.findall(r'wp-image-(\d+)', open('raw/html/'+fn,encoding='utf-8',errors='ignore').read().split('et_pb_blog_grid')[0]): ids.add(int(m))
 ids=sorted(ids); print("media ids:",len(ids))
 media={}

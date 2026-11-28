@@ -1,11 +1,11 @@
 ---
 layout: base.njk
-title: Curated collections
+title: Curated Collections
 permalink: /collections/
 description: "Reading lists from the En Route catalog, each built around a question, a tradition, or a kind of reader."
-crumbs: [{ name: "Books", url: "/books/" }, { name: "Curated collections", url: "/collections/" }]
+crumbs: [{ name: "Books", url: "/books/" }, { name: "Curated Collections", url: "/collections/" }]
 ---
-<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> Reading lists</p><h1>Curated collections</h1><p class="lede">{{ readinglists.intro }}</p></div>
+<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> Collections</p><h1>Curated Collections</h1><p class="lede">{{ readinglists.intro }}</p></div>
 <section class="band">
   <div class="wrap col-list">
   {%- for c in readinglists.collections %}
@@ -18,7 +18,7 @@ crumbs: [{ name: "Books", url: "/books/" }, { name: "Curated collections", url: 
 </section>
 <section class="band white">
   <div class="wrap two-col top">
-    <div><p class="kicker">Multi-volume works</p><h2>Series</h2><p>Works published in more than one volume.</p><a class="btn ghost" href="/series/">See the series</a></div>
-    <div><p class="kicker">One writer, one shelf</p><h2>Author collections</h2><p>Authors whose En Route books are gathered on one page.</p><a class="btn ghost" href="/authors/#collections">See author collections</a></div>
+    <div><h2>Series</h2><p>Works published in more than one volume.</p><a class="btn ghost" href="/series/">See the series</a></div>
+    <div><h2>Author Collections</h2><p>Authors whose En Route books are gathered on one page.</p><a class="btn ghost" href="/authors/#collections">See author collections</a></div>
   </div>
 </section>

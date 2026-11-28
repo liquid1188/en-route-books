@@ -10,8 +10,8 @@ eleventyComputed:
   description: "{{ col.intro | safe }}"
 ---
 {%- set list = col.books | pick(cat.bySlug) %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Books","item":"{{ site.url }}/books/"},{"@type":"ListItem","position":2,"name":"Curated collections","item":"{{ site.url }}/collections/"},{"@type":"ListItem","position":3,"name":{{ col.name | dump | safe }},"item":"{{ site.url }}/collections/{{ col.slug }}/"}]}</script>
-<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> <a href="/collections/">Curated collections</a></p><h1>{{ col.name }}</h1><p class="lede">{{ col.intro }}</p><p class="head-tools"><span>{{ list.length }} titles</span><button class="btn ghost small" type="button" data-save-all="{{ col.books | dump }}">Save all to my list</button></p></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Books","item":"{{ site.url }}/books/"},{"@type":"ListItem","position":2,"name":"Curated Collections","item":"{{ site.url }}/collections/"},{"@type":"ListItem","position":3,"name":{{ col.name | dump | safe }},"item":"{{ site.url }}/collections/{{ col.slug }}/"}]}</script>
+<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> <a href="/collections/">Curated Collections</a></p><h1>{{ col.name }}</h1><p class="lede">{{ col.intro }}</p><p class="head-tools"><span>{{ list.length }} titles</span><button class="btn ghost small" type="button" data-save-all="{{ col.books | dump }}">Save all to my list</button></p></div>
 <section class="band">
   <div class="wrap">
     <ol class="reading-list">

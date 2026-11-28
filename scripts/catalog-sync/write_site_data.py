@@ -364,7 +364,9 @@ stats = {
     "videos": sum(len(r["videos"]) for r in final), "audio": sum(len(r["audio"]) for r in final),
     "endorsements": sum(len(r["praise"]) for r in final),
     "awards": len([r for r in final if r.get("award")]),
-    "newest": final[0]["added"], "synced": datetime.date.today().isoformat(),
+    "newest": final[0]["added"],
+    # the day the catalog last changed in WordPress, not the day this ran, so a quiet day writes nothing new
+    "synced": max(r["updated"] for r in final)[:10],
 }
 
 out = f"{REPO}/src/_data"

@@ -5,7 +5,7 @@ permalink: /radio/
 description: "WCAT Radio, En Route's broadcast partner since 2016: Catholic programs and podcasts, the shows Sebastian Mahfood hosts, and a directory of programs and courses."
 crumbs: [{ name: "In conversation", url: "/media/" }, { name: "WCAT Radio and TV", url: "/radio/" }]
 ---
-<div class="wrap page-head"><p class="kicker"><a href="/media/">Conversations</a> <span aria-hidden="true">/</span> Broadcast partner since 2016</p><h1>WCAT Radio &amp; TV</h1><p class="lede">{{ wcat.intro }}</p></div>
+<div class="wrap page-head"><p class="kicker"><a href="/media/">Conversations</a> <span aria-hidden="true">/</span> Radio</p><h1>WCAT Radio &amp; TV</h1><p class="lede">{{ wcat.intro }}</p></div>
 <section class="band">
   <div class="wrap two-col">
     <div class="prose">
@@ -34,7 +34,7 @@ crumbs: [{ name: "In conversation", url: "/media/" }, { name: "WCAT Radio and TV
 
 <section class="band paper-2">
   <div class="wrap">
-    <div class="band-head"><div><h2>Start here</h2><p class="band-note">Programs that show the range of the station.</p></div></div>
+    <div class="band-head"><div><h2>Start Here</h2><p class="band-note">Programs that show the range of the station.</p></div></div>
     <div class="shows">
     {%- for s in wcat.shows %}{% if s.featured %}
       <a class="show" href="{{ s.url }}" rel="noopener">
@@ -49,14 +49,14 @@ crumbs: [{ name: "In conversation", url: "/media/" }, { name: "WCAT Radio and TV
 
 <section class="band white" id="programs">
   <div class="wrap">
-    <div class="band-head"><div><h2>Program directory</h2><p class="band-note">A to Z. Each opens on wcatradio.com.</p></div><input class="az-filter" id="pf" type="search" placeholder="Find a program or host" aria-label="Find a program or host" autocomplete="off"></div>
+    <div class="band-head"><div><h2>Program Directory</h2><p class="band-note">A to Z. Each opens on wcatradio.com.</p></div><input class="az-filter" id="pf" type="search" placeholder="Find a program or host" aria-label="Find a program or host" autocomplete="off"></div>
     <ul class="showlist" data-showlist>
     {%- for s in wcat.shows %}{% if s.kind == "program" %}
       <li data-n="{{ (s.title ~ ' ' ~ s.host) | lower }}"><a href="{{ s.url }}" rel="noopener"><strong>{{ s.title }}</strong>{% if s.host %}<span>{{ s.host }}</span>{% endif %}</a></li>
     {%- endif %}{% endfor %}
     </ul>
     <p class="az-empty" hidden>No programs match.</p>
-    <div class="band-head sub-head"><h2>Courses and webinars</h2></div>
+    <div class="band-head sub-head"><h2>Courses and Webinars</h2></div>
     <ul class="showlist">
     {%- for s in wcat.shows %}{% if s.kind == "course" %}
       <li><a href="{{ s.url }}" rel="noopener"><strong>{{ s.title }}</strong>{% if s.host %}<span>{{ s.host }}</span>{% endif %}</a></li>

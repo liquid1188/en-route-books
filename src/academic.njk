@@ -35,7 +35,7 @@ eleventyComputed:
   <div class="wrap">
     <div class="band-head"><h2 id="h-acnew">Recently Published</h2><a class="textlink" href="/books/?subject={% for x in ac.subjects %}{{ x | urlencode }}{% if not loop.last %}|{% endif %}{% endfor %}">All {{ ab.length }} titles</a></div>
     <div class="books">
-    {%- for b in ab | hasCover | limit(10) %}{% include "bookcard.njk" %}{% endfor %}
+    {%- for b in ab | hasCover | limit(12) %}{% include "bookcard.njk" %}{% endfor %}
     </div>
   </div>
 </section>

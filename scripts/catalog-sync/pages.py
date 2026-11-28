@@ -71,6 +71,20 @@ def site_url(u):
     return u
 
 
+def link_name(href):
+    """A plain name for a link that holds only a picture: the file's name for a download, the site's name otherwise."""
+    m = re.match(r"https?://([^/]+)(/[^?#]*)?", href or "")
+    host = re.sub(r"^www\.", "", m.group(1)) if m else ""
+    path = (m.group(2) or "") if m else ""
+    ext = re.search(r"\.(pdf|docx?|pptx?|xlsx?|zip|mp3|epub)$", path, re.I)
+    if ext:
+        name = re.sub(r"[-_]+", " ", path.rsplit("/", 1)[-1][: -len(ext.group(0))]).strip()
+        return f"{name} ({ext.group(1).upper()})" if name else f"Download ({ext.group(1).upper()})"
+    if "amazon." in host:
+        return "View on Amazon"
+    return f"Open {host}" if host else "Open link"
+
+
 def slugify(t):
     return re.sub(r"(^-|-$)", "", re.sub(r"[^a-z0-9]+", "-", t.lower()))[:60]
 
@@ -124,8 +138,11 @@ def render(root, title):
             alt = html.escape((im.get("alt") or "").replace("_", " ").strip(), quote=True)
             dims = f' width="{w}" height="{h}"' if w and h else ""
             a = im.find_parent("a"); href = site_url(a.get("href")) if a else ""
+            linked = bool(href) and not re.search(r"\.(jpe?g|png|gif|webp)(\?|$)", href, re.I)
+            if linked and not alt:
+                alt = html.escape(link_name(href), quote=True)     # a picture that is a link needs a name to be read out
             img = f'<img src="{html.escape(src, quote=True)}" alt="{alt}" loading="lazy" decoding="async"{dims}>'
-            if href and not re.search(r"\.(jpe?g|png|gif|webp)(\?|$)", href, re.I):
+            if linked:
                 img = f'<a href="{html.escape(href, quote=True)}">{img}</a>'
             cap = im.find_parent(class_=re.compile("wp-caption"))
             capt = text_of(cap.select_one(".wp-caption-text")) if cap and cap.select_one(".wp-caption-text") else ""

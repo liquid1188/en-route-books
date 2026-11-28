@@ -15,8 +15,8 @@ eleventyExcludeFromCollections: true
 </div>
 <section class="band white">
   <div class="wrap">
-    <div class="band-head"><h2>New and noteworthy</h2><a class="textlink" href="/new/">All new releases</a></div>
-    {%- set row = featured.featured | pick(cat.bySlug) | limit(10) %}{% set rowLabel = "New and noteworthy" %}
+    <div class="band-head"><h2>New &amp; Noteworthy</h2><a class="textlink" href="/new/">All new releases</a></div>
+    {%- set row = featured.featured | pick(cat.bySlug) | limit(10) %}{% set rowLabel = "New & Noteworthy" %}
     {% include "shelfrow.njk" %}
   </div>
 </section>

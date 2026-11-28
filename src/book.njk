@@ -93,11 +93,11 @@ eleventyComputed:
     </header>
 
     <nav class="jump" aria-label="On this page">
-      {%- if b.desc %}<a href="#about-book">About the book</a>{% endif %}
+      {%- if b.desc %}<a href="#about-book">About the Book</a>{% endif %}
       {%- if b.praise.length %}<a href="#praise">Praise <span>{{ b.praise.length }}</span></a>{% endif %}
       {%- if b.about.length %}<a href="#author">{{ b.about[0].label }}</a>{% endif %}
       {%- if b.reviews.length %}<a href="#reviews">Reviews <span>{{ b.reviews.length }}</span></a>{% endif %}
-      {%- if hasMedia %}<a href="#conversation">Watch and listen <span>{{ yt.length + b.audio.length + b.embeds.length }}</span></a>{% endif %}
+      {%- if hasMedia %}<a href="#conversation">Watch and Listen <span>{{ yt.length + b.audio.length + b.embeds.length }}</span></a>{% endif %}
       {%- if b.contents %}<a href="#contents">Contents</a>{% endif %}
     </nav>
 
@@ -157,7 +157,7 @@ eleventyComputed:
 
     {%- if hasMedia %}
     <section class="sec conversation" id="conversation">
-      <h2>Watch and listen</h2>
+      <h2>Watch and Listen</h2>
       {%- if yt.length %}
       <div class="videos book-videos">
       {%- for v in yt %}
@@ -191,7 +191,7 @@ eleventyComputed:
 
     {%- if b.contents %}
     <section class="sec" id="contents">
-      <details class="fold"><summary><h2>Table of contents</h2></summary><div class="prose small">{{ b.contents | safe }}</div></details>
+      <details class="fold"><summary><h2>Table of Contents</h2></summary><div class="prose small">{{ b.contents | safe }}</div></details>
     </section>
     {%- endif %}
 
@@ -206,7 +206,7 @@ eleventyComputed:
 
     {%- if b.links.length %}
     <section class="sec links-sec">
-      <h2>Related links</h2>
+      <h2>Related Links</h2>
       <ul class="link-list">{% for l in b.links %}<li><a href="{{ l.url }}"{% if 'http' in l.url %} rel="noopener"{% endif %}>{{ l.label }}</a></li>{% endfor %}</ul>
     </section>
     {%- endif %}
@@ -257,7 +257,7 @@ eleventyComputed:
 
 <section class="band white recent-band" data-recent hidden>
   <div class="wrap">
-    <div class="band-head"><h2>Recently viewed</h2><button class="textlink as-link" type="button" data-recent-clear>Clear</button></div>
+    <div class="band-head"><h2>Recently Viewed</h2><button class="textlink as-link" type="button" data-recent-clear>Clear</button></div>
     <div class="books recent-books" data-recent-list></div>
   </div>
 </section>

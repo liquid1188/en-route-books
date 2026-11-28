@@ -1472,3 +1472,91 @@ pre { white-space: pre-wrap; }
   .qs input { width: 170px; }
   .qs kbd { display: none; }
 }
+
+/* ==========================================================================
+   24. Third pass: the hero on tablets and phones, even rails, edges that line up
+   ========================================================================== */
+
+/* Tablets keep the hero as one row: words left, the new book right. */
+@media (min-width: 721px) and (max-width: 900px) {
+  .hero3-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 1.8rem; padding-top: 2.8rem; }
+  .hero3::before { background: radial-gradient(52% 78% at 80% 44%, color-mix(in srgb, var(--tone) 82%, #fff 6%), transparent 72%), radial-gradient(90% 120% at 0% 0%, var(--harbor-2), transparent 60%); }
+  .hero3 h1 { font-size: clamp(3.7rem, 9.8vw, 5.4rem); }
+  .hero3 .stage-cover { width: min(100%, 236px); }
+}
+/* Phones: the two buttons share a row, and so do the search box and its button. */
+@media (max-width: 720px) {
+  .hero3 .hero-actions { gap: .6rem; }
+  .hero3 .hero-actions .btn { flex: 1 1 auto; padding-left: .9rem; padding-right: .9rem; text-align: center; white-space: nowrap; }
+  .hero3 .search-bar { flex-direction: row; max-width: none; margin-top: 1rem; }
+  .hero3 .search-bar .btn { align-self: stretch; }
+}
+
+/* The strip of new releases stands on one line, like books on a shelf. */
+.hero3 .stage-picks { align-items: flex-end; gap: .9rem; }
+.hero3 .stage-pick { width: clamp(46px, 4.6vw, 60px); opacity: .7; }
+.hero3 .stage-pick:hover, .hero3 .stage-pick.on { opacity: 1; }
+.hero3 .stage-all { align-self: center; }
+
+/* Sideways rows start at the page edge instead of sliding under it. */
+.col-strip, .shelf-band .spines { scroll-padding-inline: var(--gutter); }
+.rail-track { scroll-padding-inline: 2px; }
+
+/* Cards in a row are the same height, so no row ends in a blank band. */
+.rail-track .book h3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.rail-track .book .sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rail-track .book .by { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.laurel em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(1.36em * 2 + .55rem); }
+.laurel strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.laurel small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Section headings on phones: the heading and its link sit close together. */
+@media (max-width: 640px) {
+  .band-head { gap: .1rem 1.2rem; margin-bottom: 1.35rem; align-items: baseline; }
+  .band-head .head-links { display: flex; flex-wrap: wrap; gap: 0 1.3rem; }
+}
+
+/* The two side-by-side panels keep to the page's left and right edges. */
+@media (min-width: 901px) {
+  .door { padding-left: clamp(2rem, 5vw, 5rem); padding-right: clamp(2rem, 5vw, 5rem); }
+  .door:first-child { padding-left: max(var(--gutter), calc((100vw - var(--wide)) / 2 + var(--gutter))); }
+  .door:last-child { padding-right: max(var(--gutter), calc((100vw - var(--wide)) / 2 + var(--gutter))); }
+}
+
+/* Footer: the contact column has room for the address on one line, and the rule lines up with the text. */
+@media (min-width: 861px) {
+  .foot-top { grid-template-columns: 1.32fr .74fr .78fr 1.5fr; }
+}
+.foot-bottom, .foot-news { border-top: 0; position: relative; }
+.foot-bottom::before, .foot-news::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid rgba(255, 255, 255, .12); }
+
+/* Buttons keep their own colours inside running text. */
+.prose a.btn, .doc-prose a.btn { color: #fff; }
+.prose a.btn.brass, .doc-prose a.btn.brass { color: var(--harbor); }
+.prose a.btn.ghost, .doc-prose a.btn.ghost { color: inherit; }
+.prose a.btn.ghost:hover, .doc-prose a.btn.ghost:hover { color: #fff; }
+
+/* Series cards: the volumes stand in a tinted panel at one height, whatever shape the covers are. */
+.series-card { padding: 0; gap: 0; }
+.series-covers { height: 172px; max-width: none; padding: 1.3rem 1.3rem 0; align-items: flex-end; overflow: hidden; background: color-mix(in srgb, var(--tone, #d8cfbd) 20%, var(--paper-2)); }
+.series-covers img { height: 150px; width: auto; max-width: none; flex: none; object-fit: cover; margin: 0 -18px -12px 0; filter: none; box-shadow: var(--shadow-book); transition: transform .3s var(--ease); }
+.series-covers img:first-child { margin-left: 0; }
+.series-card:hover .series-covers img { transform: translateY(-6px); }
+.series-card:hover .series-covers img:nth-child(2) { transition-delay: .04s; }
+.series-card:hover .series-covers img:nth-child(3) { transition-delay: .08s; }
+.series-card:hover .series-covers img:nth-child(4) { transition-delay: .12s; }
+.vol-blank { flex: none; width: 100px; height: 150px; margin: 0 -18px -12px 0; display: grid; place-items: center; background: var(--harbor-2); color: rgba(255, 255, 255, .86); font-family: var(--display); font-size: 2.2rem; box-shadow: var(--shadow-book), inset 3px 0 0 rgba(255, 255, 255, .12); }
+.series-text { padding: 1.15rem 1.3rem 1.35rem; }
+@media (prefers-reduced-motion: reduce) { .series-covers img { transition: none; } }
+
+/* Small labels read as words, not as capitals: filter groups, table heads, menu and search group names. */
+.filters legend, table.rates th, .sub-label, .qs-label { text-transform: none; letter-spacing: 0; font-size: .86rem; }
+.tier-n span { text-transform: none; letter-spacing: 0; font-size: 1.05rem; font-weight: 500; }
+
+/* Catalog grids: long subtitles stop at three lines so rows stay even. */
+.books .book .sub { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 360px) {
+  .hero3 .search-bar { gap: .35rem; }
+  .hero3 .search-bar input { padding-left: .7rem; padding-right: .5rem; }
+  .hero3 .search-bar .btn { padding-left: .8rem; padding-right: .8rem; }
+}

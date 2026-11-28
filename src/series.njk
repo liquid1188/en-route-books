@@ -40,7 +40,7 @@ eleventyComputed:
 </section>
 <section class="band paper-2">
   <div class="wrap">
-    <div class="band-head"><h2>More series</h2><a class="textlink" href="/series/">All series</a></div>
+    <div class="band-head"><h2>More Series</h2><a class="textlink" href="/series/">All series</a></div>
     <div class="subject-chips">{% for s in series.items %}{% if s.slug != ser.slug %}<a href="/series/{{ s.slug }}/">{{ s.name }}</a>{% endif %}{% endfor %}</div>
   </div>
 </section>

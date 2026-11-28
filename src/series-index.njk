@@ -8,10 +8,14 @@ crumbs: [{ name: "Books", url: "/books/" }, { name: "Series", url: "/series/" }]
 <div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> Series</p><h1>Series</h1><p class="lede">Works published in more than one volume.</p></div>
 <section class="band">
   <div class="wrap series-list">
-    <h2 class="sr">All series</h2>
+    <h2 class="sr">All Series</h2>
   {%- for s in series.items %}
+    {%- set vols = s.books | pick(cat.bySlug) %}{% set covers = vols | hasCover | limit(4) %}
     <a class="series-card" href="/series/{{ s.slug }}/">
-      <span class="series-covers n{{ 4 if s.books.length > 4 else s.books.length }}">{% for b in s.books | pick(cat.bySlug) | hasCover | limit(4) %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
+      <span class="series-covers" style="--tone:{{ covers[0].tone if covers.length and covers[0].tone else '#d8cfbd' }}" aria-hidden="true">
+      {%- if covers.length %}{% for b in covers %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}
+      {%- else %}{% for b in vols | limit(4) %}<span class="vol-blank">{{ loop.index }}</span>{% endfor %}{% endif -%}
+      </span>
       <span class="series-text"><strong>{{ s.name }}</strong>{% if s.by %}<span>{{ s.by }}</span>{% endif %}<em>{{ s.books.length }} volumes</em></span>
     </a>
   {%- endfor %}

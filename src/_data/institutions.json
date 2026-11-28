@@ -2,17 +2,17 @@
  "lede": "En Route sells direct to bookstores, parishes, seminaries, schools, libraries, and religious communities, with a discount on every order and drop shipping anywhere in the world.",
  "tiers": [
   {
-   "who": "Retail outlets that stock our books",
+   "who": "Retail Outlets That Stock Our Books",
    "discount": "40%",
    "note": "On any order of any size."
   },
   {
-   "who": "Conferences, parishes, and retreat centers",
+   "who": "Conferences, Parishes, and Retreat Centers",
    "discount": "30%",
    "note": "On any order of any size."
   },
   {
-   "who": "Schools and other nonprofits",
+   "who": "Schools and Other Nonprofits",
    "discount": "20%",
    "note": "On any order of any size."
   }
@@ -82,12 +82,12 @@
     "value": "$5,000"
    },
    {
-    "label": "Books",
-    "value": "Up to 250 eligible paperbacks"
+    "label": "Eligible paperback books",
+    "value": "Up to 250"
    },
    {
-    "label": "Media",
-    "value": "10 WCAT Radio promotional events"
+    "label": "WCAT Radio promotional events",
+    "value": "10"
    }
   ],
   "contact": "mahfood@wcatradio.com",
@@ -105,7 +105,7 @@
   "Conferences and organizations"
  ],
  "review": {
-  "heading": "Review copies and course adoption",
+  "heading": "Review Copies and Course Adoption",
   "text": "En Route sends review copies to confirmed reviewers. If you are reviewing a title, considering one for a course, or need bibliographic details for a library order, write to us with the title and how you plan to use it."
  },
  "list": {

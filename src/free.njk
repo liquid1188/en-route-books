@@ -8,7 +8,7 @@ crumbs: [{ name: "Books", url: "/books/" }, { name: "Free books", url: "/free/" 
 <div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> Free</p><h1>Free Books</h1><p class="lede">{{ free.lede }}</p></div>
 <section class="band">
   <div class="wrap">
-    <h2 class="sr">Free to read</h2>
+    <h2 class="sr">Free to Read</h2>
     <div class="books">
     {%- for b in cat.free %}{% set cardNote = "Free PDF" %}{% include "bookcard.njk" %}{% endfor %}
     </div>

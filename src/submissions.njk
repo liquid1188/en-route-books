@@ -42,7 +42,7 @@ crumbs: [{ name: "For authors", url: "/submissions/" }]
         <a class="btn ghost small" href="/contact/?topic=editor">{{ submissions.editor.cta }}</a>
       </div>
       <div class="side-card plain">
-        <h2 class="h3">Read first</h2>
+        <h2 class="h3">Read First</h2>
         <ul class="res-list">
         {%- for r in submissions.resources %}
           <li><a href="{{ r.url }}"{% if 'http' in r.url %} rel="noopener"{% endif %}><strong>{{ r.label }}</strong><span>{{ r.note }}</span></a></li>
@@ -103,7 +103,7 @@ crumbs: [{ name: "For authors", url: "/submissions/" }]
 
 <section class="band" id="faq" aria-labelledby="h-faq">
   <div class="wrap faq-wrap">
-    <div><h2 id="h-faq">Questions authors ask</h2><p class="band-note">Still unsure? <a class="textlink" href="/contact/?topic=manuscript">Ask us</a></p></div>
+    <div><h2 id="h-faq">Questions Authors Ask</h2><p class="band-note">Still unsure? <a class="textlink" href="/contact/?topic=manuscript">Ask us</a></p></div>
     <div class="faq">
     {%- for f in submissions.faq %}
       <details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}{% if 'institutional orders' in f.a %} <a class="textlink" href="/institutions/">Institutional orders</a>{% endif %}</p></details>

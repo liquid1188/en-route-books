@@ -78,10 +78,10 @@ export default function (eleventyConfig) {
     const wrote = roles.has("author") || roles.has("with"); const other = [...roles].some((r) => r !== "author" && r !== "with");
     const name = person.plain || person.name;
     if (wrote && !other) return `More by ${name}`;
-    if (!wrote && roles.size === 1 && roles.has("editor")) return `More edited by ${name}`;
-    if (!wrote && roles.size === 1 && roles.has("translator")) return `More translated by ${name}`;
-    if (!wrote && roles.size === 1 && roles.has("illustrator")) return `More illustrated by ${name}`;
-    return `More books and editorial work from ${name}`;
+    if (!wrote && roles.size === 1 && roles.has("editor")) return `More Edited by ${name}`;
+    if (!wrote && roles.size === 1 && roles.has("translator")) return `More Translated by ${name}`;
+    if (!wrote && roles.size === 1 && roles.has("illustrator")) return `More Illustrated by ${name}`;
+    return `More Books and Editorial Work from ${name}`;
   });
   eleventyConfig.addFilter("slugs", (arr) => (arr || []).map((b) => b.slug));
   // Purchase links for the buy box. Four or more links that share a label and store fold into one group.

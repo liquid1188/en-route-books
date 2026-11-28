@@ -142,7 +142,7 @@ def run(final, people, links):
         loose = [q for q in keep if not plain(q.get("by", ""))]
         quoted = [q for q in keep if re.match(r"^[“\"«‘]", plain(q["q"]))]
         if len(keep) >= 6 and len(loose) / len(keep) >= 0.6 and len(quoted) / len(keep) < 0.5:
-            r["more"] = r["more"] + [{"heading": "In the press", "html": press_html(keep)}]
+            r["more"] = r["more"] + [{"heading": "In the Press", "html": press_html(keep)}]
             keep = []; st["press sections"] += 1
         r["praise"] = keep
         # --- description

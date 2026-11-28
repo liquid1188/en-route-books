@@ -1,0 +1,102 @@
+name: Catalog sync
+
+# Copies the catalog from WordPress into this site every night, so a book published in WordPress
+# shows up here the next morning without anyone running anything.
+#
+# What a run does, in order:
+#   1. downloads posts, pages and images from enroutebooksandmedia.com (only what changed since last time)
+#   2. rebuilds the data files in src/_data
+#   3. stops if the catalog shrank or lost covers, descriptions or prices (scripts/catalog-sync/guard.py)
+#   4. builds the site and checks every internal link (scripts/check-build.mjs)
+#   5. saves the result to main, which makes Vercel rebuild the live preview
+# If any step fails, nothing is saved, the site stays as it was, and GitHub emails the repository owner.
+#
+# To run it by hand: Actions tab, "Catalog sync", "Run workflow".
+
+on:
+  schedule:
+    - cron: "23 9 * * *"          # 09:23 UTC every day, before the US morning
+  workflow_dispatch:
+    inputs:
+      allow_big_change:
+        description: "Save even if many books changed or disappeared (only for a large change made on purpose)"
+        type: boolean
+        default: false
+      refetch:
+        description: "Download the hand-built pages again instead of only the ones that changed"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write                  # lets the last step start the GitHub Pages deploy
+
+env:
+  # Vercel rebuilds only for commits by an author it knows, so the sync's commits are authored as the
+  # repository owner. The committer stays the Actions bot, and the message says the sync made it.
+  SYNC_AUTHOR: "Andrew Likoudis <arlikoudis@gmail.com>"
+
+concurrency:
+  group: catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: scripts/catalog-sync/requirements.txt
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install what the scripts need
+        run: |
+          pip install -r scripts/catalog-sync/requirements.txt
+          npm ci
+
+      # Downloads from earlier runs. Without them the run still works; it only takes longer.
+      - name: Bring back earlier downloads
+        uses: actions/cache@v6
+        with:
+          path: scripts/catalog-sync/work
+          key: catalog-work-${{ github.run_id }}
+          restore-keys: catalog-work-
+
+      - name: Copy the catalog from WordPress
+        run: ./scripts/catalog-sync/sync.sh ${{ inputs.refetch && '--refetch' || '' }}
+
+      - name: Stop if the catalog shrank
+        run: python3 scripts/catalog-sync/guard.py ${{ inputs.allow_big_change && '--allow' || '' }}
+
+      - name: Build the site
+        run: npx @11ty/eleventy --quiet
+
+      - name: Check the build
+        run: node scripts/check-build.mjs
+
+      - name: Save the changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A src/_data src/search.json src/images/authors
+          if git diff --cached --quiet; then
+            echo "Nothing changed in WordPress since the last run."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --author="$SYNC_AUTHOR" -F scripts/catalog-sync/work/summary.txt
+          # an editor save may have landed while this ran
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # a push made by a workflow does not start other workflows, so start the Pages copy by hand
+          gh workflow run deploy.yml --ref main || echo "Could not start the GitHub Pages deploy; the Vercel site is not affected."

@@ -17,7 +17,7 @@ details{margin-top:2rem;color:var(--ink2)}summary{cursor:pointer}code{background
 <div class="bar"><a class="btn" href="/admin/">Back to the editor</a><button class="ghost" id="reload">Refresh</button><span class="meta" id="status"></span></div>
 <div class="note" id="note" hidden></div>
 <ol id="list"><li class="meta">Loading…</li></ol>
-<details><summary>What this does</summary><p>Each row is one saved change, newest first. <strong>Restore</strong> puts the whole site back to how it was right after that change, as a new saved version. It rebuilds within about two minutes. If you restore too far, restore the newer one again. Nothing is ever deleted from this list.</p><p>Restoring asks for the same access token you use to sign in to the editor. It is kept in this browser only.</p></details>
+<details><summary>What this does</summary><p>Each row is one saved change, newest first. <strong>Restore</strong> puts the whole site back to how it was right after that change, as a new saved version. It rebuilds within about two minutes. If you restore too far, restore the newer one again. Nothing is ever deleted from this list.</p><p>Rows marked <strong>Nightly copy from WordPress</strong> are the catalog being copied over on its own. Restoring past one of them is safe. The next night&rsquo;s copy brings the catalog up to date again.</p><p>Restoring asks for the same access token you use to sign in to the editor. It is kept in this browser only.</p></details>
 </div>
 <script>
 const OWNER="liquid1188",REPO="en-route-books",BRANCH="main",API="https://api.github.com";
@@ -26,7 +26,7 @@ function say(t,k){note.textContent=t;note.className="note "+(k||"");note.hidden=
 function token(){try{const u=JSON.parse(localStorage.getItem("sveltia-cms.user")||"null");if(u&&u.token)return u.token}catch(e){}return localStorage.getItem("site-history-token")||""}
 function askToken(){let t=token();if(!t){t=prompt("Paste your editor access token to restore (it stays in this browser):")||"";if(t)localStorage.setItem("site-history-token",t.trim())}return t.trim()}
 function fmt(d){return new Date(d).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"})}
-function who(c){const n=c.commit.author&&c.commit.author.name||"";if(n==="Andrew Likoudis")return "Andrew";if(/forum/i.test(n))return "Reader submission";if(/sveltia|cms/i.test(c.commit.message)||c.author&&c.author.login&&c.author.login!=="liquid1188")return n||"Editor";return n==="Andrew Likoudis"?"Andrew":(n||"Editor")}
+function who(c){const n=c.commit.author&&c.commit.author.name||"";if(/^Catalog sync/.test(c.commit.message))return "Nightly copy from WordPress";if(n==="Andrew Likoudis")return "Andrew";if(/forum/i.test(n))return "Reader submission";if(/sveltia|cms/i.test(c.commit.message)||c.author&&c.author.login&&c.author.login!=="liquid1188")return n||"Editor";return n==="Andrew Likoudis"?"Andrew":(n||"Editor")}
 function label(c){let m=c.commit.message.split("\n")[0];m=m.replace(/^(Create|Update|Delete) /,(x)=>x);return m.length>110?m.slice(0,107)+"…":m}
 async function load(){status.textContent="";list.innerHTML='<li class="meta">Loading…</li>';
  const t0=token();const r=await fetch(`${API}/repos/${OWNER}/${REPO}/commits?sha=${BRANCH}&per_page=40`,t0?{headers:{Authorization:"Bearer "+t0}}:{});

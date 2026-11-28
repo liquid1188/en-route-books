@@ -17,7 +17,7 @@ crumbs: [{ name: "Books", url: "/books/" }, { name: "New and forthcoming", url: 
 {%- endif %}
 <section class="band" id="recent">
   <div class="wrap">
-    <div class="band-head"><h2>Recently published</h2><a class="textlink" href="/books/?year=recent">Open in the catalog</a></div>
+    <div class="band-head"><h2>Recently Published</h2><a class="textlink" href="/books/?year=recent">Open in the catalog</a></div>
     <div class="books">
     {%- for b in cat.recent %}{% set eager = loop.index0 < 4 %}{% include "bookcard.njk" %}{% endfor %}
     </div>

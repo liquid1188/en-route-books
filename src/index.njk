@@ -14,7 +14,7 @@ permalink: /
       <h1>{{ home.hero.heading }}</h1>
       <p class="lede">{{ home.hero.lede }}</p>
       <div class="hero-actions"><a class="btn brass" href="{{ home.hero.primary.url }}">{{ home.hero.primary.label }}</a><a class="btn ghost" href="{{ home.hero.secondary.url }}">{{ home.hero.secondary.label }}</a></div>
-      <form class="search-bar" action="/books/" method="get" role="search"><label class="sr" for="hero-q">Search the catalog</label><input id="hero-q" type="search" name="q" placeholder="Title, author, subject, or ISBN" autocomplete="off"><button class="btn brass" type="submit">Search</button></form>
+      <form class="search-bar" action="/books/" method="get" role="search"><label class="sr" for="hero-q">Search the catalog</label><input id="hero-q" type="search" name="q" placeholder="Title, author, or subject" autocomplete="off"><button class="btn brass" type="submit">Search</button></form>
     </div>
     {%- if lead %}
     <div class="hero3-book" aria-roledescription="carousel" aria-label="{{ home.hero.stageLabel }}">
@@ -147,7 +147,7 @@ permalink: /
     <div class="talks">
     {%- for v in videos.items | limit(3) %}
       <figure class="video{% if loop.first %} lead{% endif %}">
-        {% set yid = v.id %}{% set ytTitle = v.title %}{% include "yt.njk" %}
+        {% set yid = v.id %}{% set ytTitle = v.title %}{% set ytSizes = "(max-width: 900px) calc(100vw - 2.2rem), 726px" if loop.first else "(max-width: 900px) calc(100vw - 2.2rem), 414px" %}{% include "yt.njk" %}
         <figcaption><strong>{{ v.title }}</strong>{% if v.note %}<span>{{ v.note }}</span>{% endif %}{% if v.book and cat.bySlug[v.book] %}<a class="textlink" href="/books/{{ v.book }}/">See the book</a>{% endif %}</figcaption>
       </figure>
     {%- endfor %}
