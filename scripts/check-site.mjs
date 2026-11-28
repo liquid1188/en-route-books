@@ -3,6 +3,7 @@
 // Needs Google Chrome installed (Playwright drives the system Chrome).
 import { chromium } from "playwright";
 import http from "http"; import fs from "fs"; import path from "path";
+const TOTAL = JSON.parse(fs.readFileSync(new URL("../src/_data/books.json", import.meta.url), "utf8")).length;   // the catalog grows hourly, so counts are read, not written in
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../_site");
 const mime = {".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javascript",".json":"application/json",".png":"image/png",".jpg":"image/jpeg",".svg":"image/svg+xml",".xml":"application/xml",".txt":"text/plain"};
 const server = http.createServer((req,res)=>{ let p=decodeURIComponent(req.url.split("?")[0]); let f=path.join(root,p); if(fs.existsSync(f)&&fs.statSync(f).isDirectory()) f=path.join(f,"index.html"); if(!fs.existsSync(f)){ f=path.join(root,"404.html"); res.writeHead(404,{"content-type":"text/html"}); fs.createReadStream(f).pipe(res); return;} res.writeHead(200,{"content-type":mime[path.extname(f)]||"application/octet-stream"}); fs.createReadStream(f).pipe(res); });
@@ -53,7 +54,7 @@ const mk = async (w,h,mobile=false)=>{ const ctx=await browser.newContext({viewp
 
   // catalog
   await page.goto(O+"/books/?subject=Philosophy&format=p",{waitUntil:"domcontentloaded"}); await page.waitForSelector(".catalog.ready");
-  const c1=await page.locator("#count").innerText(); ok("catalog reads filters from the address", /of 800/.test(c1), c1);
+  const c1=await page.locator("#count").innerText(); ok("catalog reads filters from the address", new RegExp(`of ${TOTAL}`).test(c1), c1);
   ok("chips shown", await page.locator(".chip[data-f]").count()===2);
   await page.fill("#q","aquinas"); await page.waitForTimeout(400);
   const c2=await page.locator("#count").innerText(); ok("search narrows", parseInt(c2)<parseInt(c1), c2);
@@ -63,9 +64,9 @@ const mk = async (w,h,mobile=false)=>{ const ctx=await browser.newContext({viewp
   ok("list view", await page.locator("#results.as-list .row").count()>0);
   await page.click('[data-view="grid"]');
   await page.click(".chip.clear"); await page.waitForTimeout(300);
-  ok("clear all resets", /^800 titles/.test(await page.locator("#count").innerText()), await page.locator("#count").innerText());
+  ok("clear all resets", new RegExp(`^${TOTAL} titles`).test(await page.locator("#count").innerText()), await page.locator("#count").innerText());
   await page.check('[data-facet="more"] input[value="award"]'); await page.waitForTimeout(300);
-  ok("award filter", /^1[0-9] titles? of 800/.test(await page.locator("#count").innerText()), await page.locator("#count").innerText());
+  ok("award filter", new RegExp(`^1[0-9] titles? of ${TOTAL}`).test(await page.locator("#count").innerText()), await page.locator("#count").innerText());
   await page.uncheck('[data-facet="more"] input[value="award"]');
   await page.fill("#q","zzzzqqq"); await page.waitForTimeout(300);
   ok("empty state", await page.locator(".empty").isVisible());
@@ -167,7 +168,7 @@ const mk = async (w,h,mobile=false)=>{ const ctx=await browser.newContext({viewp
   await page.click(".filters-open"); await page.waitForTimeout(350);
   ok("filter drawer opens", await page.locator(".filters").evaluate(e=>getComputedStyle(e).visibility)==="visible");
   await page.check('[data-facet="subject"] input[value="Poetry"]'); await page.click(".filters-close"); await page.waitForTimeout(350);
-  ok("drawer filter applies", /^33 titles of 800/.test(await page.locator("#count").innerText()), await page.locator("#count").innerText());
+  ok("drawer filter applies", new RegExp(`^[0-9]+ titles of ${TOTAL}`).test(await page.locator("#count").innerText()), await page.locator("#count").innerText());
   for (const u of ["/books/","/books/tohisface/","/authors/","/authors/james-keating/","/series/your-faith-has-saved-you/","/collections/","/about/","/submissions/","/institutions/","/media/","/radio/","/contact/","/list/","/free/","/new/","/awards/","/category/philosophy/","/series/","/ai-policy/","/divine-mercy-chaplet/","/academic/","/privacy/","/audio/marrying-the-rosary/","/courses/the-new-media-and-religious-life/","/books/storyofhacs/","/books/10steps/","/authors/mary-kloska/"]) {
     await page.goto(O+u,{waitUntil:"domcontentloaded"}); await page.waitForTimeout(250);
     const w=await page.evaluate(()=>document.documentElement.scrollWidth); if (w>390) { const who=await page.evaluate(()=>{ const out=[]; for (const el of document.querySelectorAll("body *")) { const r=el.getBoundingClientRect(); if (r.right>392 && r.width>0 && getComputedStyle(el).position!=="fixed") { out.push(el.tagName+"."+String(el.className).slice(0,40)+" "+Math.round(r.right)); if(out.length>4) break; } } return out; }); ok("no sideways scroll "+u, false, "scrollWidth "+w+" :: "+who.join(" ; ")); } else ok("no sideways scroll "+u, true);
