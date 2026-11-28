@@ -148,6 +148,17 @@ eleventyComputed:
     </section>
     {%- endif %}
 
+    {%- if b.photos and b.photos.length %}
+    <section class="sec" id="photos">
+      <h2>Photos</h2>
+      <div class="book-photos">
+      {%- for p in b.photos %}
+        <figure>{% if p.link %}<a href="{{ p.link }}" rel="noopener">{% endif %}<img src="{{ p.src }}" alt="{{ p.alt or p.caption or '' }}" loading="lazy" decoding="async"{% if p.w and p.h %} width="{{ p.w }}" height="{{ p.h }}"{% endif %}>{% if p.link %}</a>{% endif %}{% if p.caption %}<figcaption>{{ p.caption }}</figcaption>{% endif %}</figure>
+      {%- endfor %}
+      </div>
+    </section>
+    {%- endif %}
+
     {%- if hasMedia %}
     <section class="sec conversation" id="conversation">
       <h2>Watch and Listen</h2>

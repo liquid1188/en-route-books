@@ -185,7 +185,7 @@ for b in books:
         "praise": [{"q": fix_internal(x["q"]), "by": fix_internal(x["by"])} for x in b["praise"]],
         "reviews": [{**x, "html": fix_internal(x["html"])} for x in b["reviews"]],
         "contents": b["contents"],
-        "videos": b["videos"], "audio": b["audio"], "embeds": b["embeds"],
+        "videos": b["videos"], "audio": b["audio"], "embeds": b["embeds"], "photos": b.get("photos", []),
         "honors": [fix_internal(h) for h in b["honors"]], "seals": b["seals"],
         "legacy": b["url"],
     }

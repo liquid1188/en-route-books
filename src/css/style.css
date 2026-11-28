@@ -1693,3 +1693,7 @@ pre { white-space: pre-wrap; }
 .consultant-list a { font-weight: 600; color: var(--harbor); text-underline-offset: 3px; justify-self: start; }
 .form .is-invalid { border-color: #a33a2a; box-shadow: inset 3px 0 0 #a33a2a; }
 .form-check { margin: 0 0 .9rem; }
+.book-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; align-items: start; }
+.book-photos figure { margin: 0; }
+.book-photos img { display: block; width: 100%; height: auto; background: var(--paper-2); }
+.book-photos figcaption { margin-top: .5rem; font-size: .9rem; line-height: 1.45; color: var(--ink-2, inherit); }

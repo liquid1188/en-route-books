@@ -32,6 +32,63 @@ def split_title(t):
 
 from build_common import render_blocks
 
+# ---- photos on the old page that are not covers or headshots (author with the book, events, letters, pages) ----
+_POSTS = {p["slug"]: (p["content"]["rendered"] if isinstance(p.get("content"), dict) else p.get("content") or "") for p in json.load(open("raw/posts.json"))}
+_COVER_BASES = set()
+for _r in raw.values():
+    _c = _r.get("_cover")
+    _src = _c.get("src") if isinstance(_c, dict) else _c
+    if _src:
+        _COVER_BASES.add(re.sub(r"-\d+x\d+(?=\.\w+$)|-scaled(?=\.\w+$)", "", _src.rsplit("/", 1)[-1]).rsplit(".", 1)[0].lower())
+_DULL = re.compile(r"(?i)^(screenshot|unnamed|image|img[_ -]?\w*|dsc\w*|photo|\d[\w-]*|attachment.*)$")
+
+def _base(src):
+    return re.sub(r"-\d+x\d+(?=\.\w+$)|-scaled(?=\.\w+$)|-rotated(?=\.\w+$)", "", src.rsplit("/", 1)[-1]).rsplit(".", 1)[0].lower()
+
+def _caption(slug, src, title):
+    c = _POSTS.get(slug, ""); i = c.find(src.rsplit("/", 1)[-1])
+    if i < 0:
+        return ""
+    after = c[c.find(">", i) + 1:][:1500]
+    after = re.split(r"<img|<h[1-6]|et_pb_image|et_pb_button", after)[0]
+    after = re.sub(r"<[^>]*$", "", after)
+    t = squash(html.unescape(re.sub(r"<[^>]+>", " ", after)))
+    t = re.sub(r"\s+([!?.,;:])", r"\1", t)
+    t = re.split(r"(?i)\bget your copy|\border (it|your)|\bavailable (now|on)", t)[0].strip()
+    if not t or len(t) < 5 or re.match(r"(?i)(listen|click|watch|tap|see) ", t) or (title and t.lower().startswith(title.lower()[:25])):
+        return ""
+    if len(t) > 180:
+        cut = t[:180]; t = cut[:max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? ")) + 1] or ""
+    return t
+
+def book_photos(slug, r, b):
+    own = _base((b.get("cover") or {}).get("src", "")) if isinstance(b.get("cover"), dict) else ""
+    shown = json.dumps({k: v for k, v in b.items() if k != "photos"}, default=str).lower()   # already on the page elsewhere
+    out, seen = [], set()
+    for im in r["_images"]:
+        src = im.get("src") or ""; w = im.get("w") or 0
+        if not src or im.get("where") == "about" or src.endswith(".gif"):
+            continue
+        base = _base(src)
+        if base in seen or base == own or base in shown or base in _COVER_BASES or re.search(r"(?i)web-cover|cover\b|^default\._|pixel", base) or JUNK_IMG.search(base):
+            continue
+        if w and w < 200:
+            continue
+        if im.get("where") == "praise" and w and w < 320:   # small portraits beside endorsements
+            continue
+        seen.add(base)
+        title = squash(html.unescape(im.get("alt") or im.get("title") or ""))
+        alt = "" if _DULL.match(title or "x") or re.search(r"[_]|\d{4,}", title) else title
+        rec = {"src": src, "w": im.get("w"), "h": im.get("h"), "alt": alt}
+        cap = _caption(slug, src, b.get("title") or "")
+        if cap:
+            rec["caption"] = cap
+        if im.get("link"):
+            rec["link"] = im["link"]
+        out.append(rec)
+    return out[:16]
+
+
 
 def tidy_review_links(h):
     """'… Click here to read.' with a link labelled 'here' -> '… <a>Read the review</a>'"""
@@ -261,6 +318,7 @@ for slug, r in raw.items():
     b["seals"] = r["seals"][:3]
     if slug in curated_awards:
         b["award"] = curated_awards[slug]
+    b["photos"] = book_photos(slug, r, b)
     b["_old"] = bool(old)
     books.append(b)
 
