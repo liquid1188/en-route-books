@@ -60,7 +60,7 @@ jobs:
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           # other names the key may have been saved under (an unknown name is simply empty)
-          RESEND_KEY_ANY: "${{ secrets.EN_ROUTE_NOTICE || secrets.EN_ROUTE_NOTICES || secrets.EN_ROUTE_NOTICE_KEY || secrets.EN_ROUTE_NOTICES_KEY || secrets.EN_ROUTE_RESEND || secrets.EN_ROUTE_RESEND_KEY || secrets.EN_ROUTE_RESEND_API_KEY || secrets.ENROUTE_NOTICE || secrets.ENROUTE_NOTICES || secrets.RESEND_KEY || secrets.RESEND || secrets.RESEND_API || secrets.EN_ROUTE_NOTICES_RESEND || secrets.EN_ROUTE_NOTICE_RESEND || secrets.EN_ROUTE }}"
+          RESEND_KEY_ANY: "${{ secrets.ENROUTERESENDAPI || secrets.EN_ROUTE_NOTICE || secrets.EN_ROUTE_NOTICES || secrets.EN_ROUTE_NOTICE_KEY || secrets.EN_ROUTE_NOTICES_KEY || secrets.EN_ROUTE_RESEND || secrets.EN_ROUTE_RESEND_KEY || secrets.EN_ROUTE_RESEND_API_KEY || secrets.ENROUTE_NOTICE || secrets.ENROUTE_NOTICES || secrets.RESEND_KEY || secrets.RESEND || secrets.RESEND_API || secrets.EN_ROUTE_NOTICES_RESEND || secrets.EN_ROUTE_NOTICE_RESEND || secrets.EN_ROUTE }}"
         run: python3 scripts/catalog-sync/notify.py --test
 
   sync:
@@ -172,5 +172,5 @@ jobs:
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           # other names the key may have been saved under (an unknown name is simply empty)
-          RESEND_KEY_ANY: "${{ secrets.EN_ROUTE_NOTICE || secrets.EN_ROUTE_NOTICES || secrets.EN_ROUTE_NOTICE_KEY || secrets.EN_ROUTE_NOTICES_KEY || secrets.EN_ROUTE_RESEND || secrets.EN_ROUTE_RESEND_KEY || secrets.EN_ROUTE_RESEND_API_KEY || secrets.ENROUTE_NOTICE || secrets.ENROUTE_NOTICES || secrets.RESEND_KEY || secrets.RESEND || secrets.RESEND_API || secrets.EN_ROUTE_NOTICES_RESEND || secrets.EN_ROUTE_NOTICE_RESEND || secrets.EN_ROUTE }}"
+          RESEND_KEY_ANY: "${{ secrets.ENROUTERESENDAPI || secrets.EN_ROUTE_NOTICE || secrets.EN_ROUTE_NOTICES || secrets.EN_ROUTE_NOTICE_KEY || secrets.EN_ROUTE_NOTICES_KEY || secrets.EN_ROUTE_RESEND || secrets.EN_ROUTE_RESEND_KEY || secrets.EN_ROUTE_RESEND_API_KEY || secrets.ENROUTE_NOTICE || secrets.ENROUTE_NOTICES || secrets.RESEND_KEY || secrets.RESEND || secrets.RESEND_API || secrets.EN_ROUTE_NOTICES_RESEND || secrets.EN_ROUTE_NOTICE_RESEND || secrets.EN_ROUTE }}"
         run: python3 scripts/catalog-sync/notify.py
