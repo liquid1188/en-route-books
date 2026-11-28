@@ -103,12 +103,24 @@
         "line": "Convert from Greek Orthodoxy and Catholic apologist."
       },
       {
+        "slug": "annabelle-moseley",
+        "line": "Award-winning American poet and author of nine books."
+      },
+      {
+        "slug": "robert-fastiggi",
+        "line": "Professor of dogmatic theology at Sacred Heart Major Seminary in Detroit."
+      },
+      {
         "slug": "mortimer-adler",
         "line": "American philosopher and educator in the Aristotelian and Thomistic traditions (1902–2001)."
       },
       {
         "slug": "alfred-hughes",
         "line": "Archbishop Emeritus of New Orleans."
+      },
+      {
+        "slug": "fiorella-de-maria",
+        "line": "Novelist and winner of the National Book Prize of Malta."
       },
       {
         "slug": "john-cush",
@@ -119,24 +131,24 @@
         "line": "Co-founder of En Route. Philosopher, convert, and author of dozens of books on the spiritual life."
       },
       {
-        "slug": "dennis-billy",
-        "line": "Redemptorist priest and professor emeritus of the Alphonsian Academy in Rome."
-      },
-      {
         "slug": "james-keating",
         "line": "Professor of Spiritual Theology at Kenrick-Glennon Seminary in St. Louis."
-      },
-      {
-        "slug": "robert-fastiggi",
-        "line": "Professor of dogmatic theology at Sacred Heart Major Seminary in Detroit."
       },
       {
         "slug": "jane-adolphe",
         "line": "Canon lawyer and civil attorney. Professor of law at Ave Maria School of Law."
       },
       {
+        "slug": "dennis-billy",
+        "line": "Redemptorist priest and professor emeritus of the Alphonsian Academy in Rome."
+      },
+      {
         "slug": "andrew-likoudis",
         "line": "Catholic scholar working in ecclesiology, ecumenism, and liturgy. Digital Editor of Where Peter Is."
+      },
+      {
+        "slug": "marysia-weber",
+        "line": "Religious Sister of Mercy of Alma, Michigan, and a physician certified in psychiatry."
       },
       {
         "slug": "fulvio-di-blasi",
@@ -145,6 +157,10 @@
       {
         "slug": "peter-redpath",
         "line": "Retired professor of philosophy at St. John’s University, New York."
+      },
+      {
+        "slug": "mary-kloska",
+        "line": "From Elkhart, Indiana. Spent almost twenty years in the missions serving the poor."
       },
       {
         "slug": "kevin-vost",
@@ -164,23 +180,7 @@
       },
       {
         "slug": "francis-tiso",
-        "line": "Priest and scholar of inter-religious dialogue. Teaches Tibetan Buddhism at the Pontifical Gregorian University."
-      },
-      {
-        "slug": "annabelle-moseley",
-        "line": "Award-winning American poet and author of nine books."
-      },
-      {
-        "slug": "fiorella-de-maria",
-        "line": "Novelist and winner of the National Book Prize of Malta."
-      },
-      {
-        "slug": "marysia-weber",
-        "line": "Religious Sister of Mercy of Alma, Michigan, and a physician certified in psychiatry."
-      },
-      {
-        "slug": "mary-kloska",
-        "line": "From Elkhart, Indiana. Spent almost twenty years in the missions serving the poor."
+        "line": "Priest and scholar of inter-religious dialogue. He taught Tibetan Buddhism at the Pontifical Gregorian University."
       },
       {
         "slug": "andrew-mioni",
@@ -206,7 +206,8 @@
         "slug": "paul-likoudis",
         "line": "Catholic journalist and historian (1954–2016)."
       }
-    ]
+    ],
+    "lead": 9
   },
   "awards": {
     "heading": "Award-Winning Books",

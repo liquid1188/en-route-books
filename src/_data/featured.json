@@ -20,10 +20,6 @@
   ],
   "awards": [
     {
-      "slug": "medjugorje",
-      "award": "Silver Medal, Memoir, Catholic Media Association"
-    },
-    {
       "slug": "sacredbraille",
       "award": "Honorable Mention, Catholic Media Association 2024"
     },
@@ -46,6 +42,10 @@
     {
       "slug": "pars",
       "award": "Third Place, Life and Dignity, Catholic Media Book Awards 2021"
+    },
+    {
+      "slug": "medjugorje",
+      "award": "Silver Medal, Memoir, Catholic Media Association"
     },
     {
       "slug": "nicodemus",

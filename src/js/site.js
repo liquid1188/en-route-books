@@ -316,11 +316,11 @@
   if (shelf) {
     const spines = $("[data-spines]", shelf);
     const hash = (s) => { let x = 0; for (const ch of s) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return x; };
-    const spineHtml = (b, i) => { const x = hash(b.s); const t = b.t.length > 34 ? `${b.t.slice(0, 34)}…` : b.t; return `<a class="spine${b.h[6] === "d" ? " dark-ink" : ""}" role="listitem" href="${bookUrl(b.s)}" style="--tone:#${b.h.slice(0, 6)};--h:${74 + (x % 27)}%;--w:${30 + ((x >>> 5) % 17)}px;--i:${i}" data-c="${esc(b.m || b.c)}" data-a="${esc(b.a)}" title="${esc(b.t)}${b.a ? `, by ${esc(b.a)}` : ""}"><span>${esc(t)}</span></a>`; };
+    const spineHtml = (b, i) => { const x = hash(b.s); const t = b.t; return `<a class="spine${b.h[6] === "d" ? " dark-ink" : ""}" role="listitem" href="${bookUrl(b.s)}" style="--tone:#${b.h.slice(0, 6)};--h:${Math.max(80 + (x % 21), 62 + b.t.length * 2)}%;--w:${30 + ((x >>> 5) % 17)}px;--i:${i}" data-c="${esc(b.m || b.c)}" data-a="${esc(b.a)}" title="${esc(b.t)}${b.a ? `, by ${esc(b.a)}` : ""}"><span>${esc(t)}</span></a>`; };
     $("[data-reshuffle]", shelf)?.addEventListener("click", async () => {
       const data = await loadIndex();
       const cutoff = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
-      const pool = data.books.filter((b) => b.h && !b.l && !b.x && b.t.length <= 60 && b.d < cutoff).map((b) => [Math.random(), b]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+      const pool = data.books.filter((b) => b.h && (b.m || b.c) && !b.l && !b.x && b.t.length <= 20 && b.d < cutoff).map((b) => [Math.random(), b]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
       const n = spines.children.length || 36; const per = {}; const pick = [];
       for (const b of pool) { const k = b.k[0] || "x"; if ((per[k] || 0) >= Math.ceil(n / 7)) continue; per[k] = (per[k] || 0) + 1; pick.push(b); if (pick.length >= n) break; }
       spines.classList.remove("swap"); spines.innerHTML = pick.map(spineHtml).join(""); void spines.offsetWidth; spines.classList.add("swap");

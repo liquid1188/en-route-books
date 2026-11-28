@@ -98,7 +98,7 @@ collections:
                 label_singular: author
                 widget: list
                 summary: "{{fields.slug}}"
-                hint: "These show on the homepage and at the top of the Authors page, in this order. The first six always lead. After them, the homepage row starts in a different place each day so everyone gets a turn near the front."
+                hint: "These show on the homepage and at the top of the Authors page, in this order. The first nine always lead the homepage row. After them, the homepage row starts in a different place each day so everyone gets a turn near the front."
                 fields:
                   - { name: slug, label: Author, widget: relation, collection: lists, file: picker, value_field: "people.*.slug", display_fields: ["people.*.label"], search_fields: ["people.*.label"], hint: "Start typing a name." }
                   - { name: line, label: One line about them, widget: text, hint: "One plain sentence. Only what their biography supports." }

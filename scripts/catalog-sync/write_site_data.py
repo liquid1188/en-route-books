@@ -11,7 +11,8 @@ OV = json.load(open(here("overrides.json")))
 st = pickle.load(open("stage2.pkl", "rb"))
 P, books, ROLE_LABEL, ROLE_NOUN = st["P"], st["books"], st["ROLE_LABEL"], st["ROLE_NOUN"]
 featured = json.load(open(f"{REPO}/src/_data/featured.json"))
-PHOTO_SKIP = set(OV.get("photoSkip", []))    # people whose only picture on the old site is not reliably of them
+PHOTO_SKIP = set(OV.get("photoSkip", []))
+PHOTO_KEEP = set(OV.get("photoKeep", []))   # photos supplied by hand, kept as they are    # people whose only picture on the old site is not reliably of them
 UA = {"User-Agent": "Mozilla/5.0 (catalog sync for En Route redesign)"}
 
 # ---------------- photos ----------------
@@ -19,16 +20,19 @@ os.makedirs(f"{REPO}/src/images/authors", exist_ok=True)
 keep_files = set()
 for k, p in P.items():
     photo = ""
+    new = f"photos_new/{p['slug']}.jpg"; dst = f"{REPO}/src/images/authors/{p['slug']}.jpg"
     if p["slug"] in PHOTO_SKIP:
         photo = ""
+    elif p["slug"] in PHOTO_KEEP and os.path.exists(dst):
+        photo = f"/images/authors/{p['slug']}.jpg"   # chosen by hand, never replaced by the sync
+    elif os.path.exists(new):
+        if not (os.path.exists(dst) and filecmp.cmp(new, dst, shallow=False)):
+            shutil.copy(new, dst)
+        photo = f"/images/authors/{p['slug']}.jpg"
+    elif os.path.exists(dst):               # a headshot cropped on an earlier run is kept even without the work folder
+        photo = f"/images/authors/{p['slug']}.jpg"
     elif p["_oldPhoto"]:
         photo = p["_oldPhoto"]
-    else:
-        new = f"photos_new/{p['slug']}.jpg"; dst = f"{REPO}/src/images/authors/{p['slug']}.jpg"
-        if os.path.exists(new) and not (os.path.exists(dst) and filecmp.cmp(new, dst, shallow=False)):
-            shutil.copy(new, dst)
-        if os.path.exists(dst):             # a headshot cropped on an earlier run is kept even without the work folder
-            photo = f"/images/authors/{p['slug']}.jpg"
     p["photo"] = photo
     if photo:
         keep_files.add(os.path.basename(photo))

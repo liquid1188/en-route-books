@@ -49,14 +49,15 @@ export default function (eleventyConfig) {
     return out;
   });
   // A shelf of backlist spines: a seeded shuffle spread across subjects, with a height and width for each spine.
+  // Only short titles (20 letters or fewer) go on the shelf, so every spine shows its whole title, and longer titles get taller spines.
   eleventyConfig.addFilter("backlist", (books, n, seed) => {
     let h = 2166136261; for (const ch of String(seed)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
     const rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; };
     const cutoff = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);     // the backlist: on the list for a year or more
-    const pool = books.filter((b) => b.tone && b.lang === "en" && b.status === "available" && b.title.length <= 60 && b.added < cutoff).map((b) => [rnd(), b]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    const pool = books.filter((b) => b.tone && b.lang === "en" && b.status === "available" && b.cover && b.title.length <= 20 && b.added < cutoff).map((b) => [rnd(), b]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     const out = []; const per = {};
     for (const b of pool) { const k = b.subjects[0] || "x"; if ((per[k] || 0) >= Math.ceil(n / 7)) continue; per[k] = (per[k] || 0) + 1; out.push(b); if (out.length >= n) break; }
-    return out.map((b) => { let x = 0; for (const ch of b.slug) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return { ...b, sh: 74 + (x % 27), sw: 30 + ((x >>> 5) % 17) }; });
+    return out.map((b) => { let x = 0; for (const ch of b.slug) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return { ...b, sh: Math.max(80 + (x % 21), 62 + b.title.length * 2), sw: 30 + ((x >>> 5) % 17) }; });
   });
   // one book per lead author, skipping any slug in `skip`
   eleventyConfig.addFilter("distinctAuthors", (arr, skip = []) => { const seen = new Set(); return (arr || []).filter((b) => { const k = b.authorSlug || b.author || b.slug; if (skip.includes(b.slug) || seen.has(k)) return false; seen.add(k); return true; }); });

@@ -31,7 +31,11 @@ def fetch(url):
         except Exception as e:
             err=e
     return None
-todo=[(k,p) for k,p in P.items() if not p['_oldPhoto'] and p['_photoSrcs'] and not p['org']]
+# Every person with a picture on the old site is cropped here, the first draft's photos included, so all
+# headshots share one framing. People in overrides.json photoKeep have a photo chosen by hand and are left alone.
+OV=json.load(open(os.path.join(REPO,'scripts/catalog-sync/overrides.json')))
+KEEP=set(OV.get('photoKeep',[]))|set(OV.get('photoSkip',[]))
+todo=[(k,p) for k,p in P.items() if p['_photoSrcs'] and not p['org'] and p['slug'] not in KEEP]
 print("to process:",len(todo))
 def job(kp):
     k,p=kp
@@ -65,13 +69,15 @@ for k,fn,src in got:
         if len(big)>=2 and W> H*1.15:
             report.append((k,f'group photo ({len(big)} faces) skipped')); continue
         x,y,w,h=faces[0]
-        cx=x+w/2; cy=y+h*0.55
-        side=min(W,H,max(w*2.5,h*2.5))
+        # head and shoulders: the square is about three faces wide, and the face's centre sits 47% of the
+        # way down, which leaves the whole head with room above it (the detector's box stops at the brow)
+        side=min(W,H,max(w,h)*3.1)
+        cx=x+w/2; top_f=(y+h*0.5)-side*0.47
         note=f'face {w}x{h}'
     else:
-        side=min(W,H); cx=W/2; cy=(side/2 if H>=W else H/2)+ (H*0.02 if H>W else 0)
+        side=min(W,H); cx=W/2; top_f=0 if H>=W else (H-side)/2
         note='no face: top/center crop'
-    left=int(round(min(max(cx-side/2,0),W-side))); top=int(round(min(max(cy-side/2,0),H-side)))
+    left=int(round(min(max(cx-side/2,0),W-side))); top=int(round(min(max(top_f,0),H-side)))
     crop=im.crop((left,top,left+int(side),top+int(side)))
     if crop.size[0]>480: crop=crop.resize((480,480),Image.LANCZOS)
     out=f"photos_new/{p['slug']}.jpg"

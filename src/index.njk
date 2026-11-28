@@ -14,7 +14,7 @@ permalink: /
       <h1>{{ home.hero.heading }}</h1>
       <p class="lede">{{ home.hero.lede }}</p>
       <div class="hero-actions"><a class="btn brass" href="{{ home.hero.primary.url }}">{{ home.hero.primary.label }}</a><a class="btn ghost" href="{{ home.hero.secondary.url }}">{{ home.hero.secondary.label }}</a></div>
-      <form class="search-bar" action="/books/" method="get" role="search"><label class="sr" for="hero-q">Search the catalog</label><input id="hero-q" type="search" name="q" placeholder="Title, author, or subject" autocomplete="off"><button class="btn brass" type="submit">Search</button></form>
+      <form class="search-bar" action="/books/" method="get" role="search"><label class="sr" for="hero-q">Search the catalog</label><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="hero-q" type="search" name="q" placeholder="Title, author, or subject" autocomplete="off"><button class="sb-go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
     </div>
     {%- if lead %}
     <div class="hero3-book" aria-roledescription="carousel" aria-label="{{ home.hero.stageLabel }}">
@@ -98,7 +98,7 @@ permalink: /
       <div class="band-head"><div><h2 id="h-backlist">{{ home.backlist.heading }}</h2><p class="band-note">{{ home.backlist.hint }}</p></div><button class="btn ghost small" type="button" data-reshuffle>{{ home.backlist.button }}</button></div>
       <div class="spines" data-spines role="list">
       {%- for b in books | backlist(44, buildId) %}
-        <a class="spine{% if b.ink == 'd' %} dark-ink{% endif %}" role="listitem" href="/books/{{ b.slug }}/" style="--tone:{{ b.tone }};--h:{{ b.sh }}%;--w:{{ b.sw }}px;--i:{{ loop.index0 }}"{% if b.cover %} data-c="{{ b.cover.sm or b.cover.src }}"{% endif %} data-a="{{ b.author }}" title="{{ b.title }}{% if b.author %}, by {{ b.author }}{% endif %}"><span>{{ b.title | truncate(34, true, "…") }}</span></a>
+        <a class="spine{% if b.ink == 'd' %} dark-ink{% endif %}" role="listitem" href="/books/{{ b.slug }}/" style="--tone:{{ b.tone }};--h:{{ b.sh }}%;--w:{{ b.sw }}px;--i:{{ loop.index0 }}"{% if b.cover %} data-c="{{ b.cover.sm or b.cover.src }}"{% endif %} data-a="{{ b.author }}" title="{{ b.title }}{% if b.author %}, by {{ b.author }}{% endif %}"><span>{{ b.title }}</span></a>
       {%- endfor %}
       </div>
     </div>

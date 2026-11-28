@@ -1,5 +1,5 @@
 {
- "_readme": "Hand corrections applied by the scripts in scripts/catalog-sync after parsing the live En Route site. Keys are the live site's post slugs. skipLinks says where links to a skipped post should go on the new site; a skipped post with no entry keeps its link to the current site. photoSkip lists people whose only picture on the old site is a book cover, an illustration, or a group shot, so they are shown without a photo.",
+ "_readme": "Hand corrections applied by the scripts in scripts/catalog-sync after parsing the live En Route site. Keys are the live site's post slugs. skipLinks says where links to a skipped post should go on the new site; a skipped post with no entry keeps its link to the current site. photoSkip lists people whose only picture on the old site is a book cover, an illustration, or a group shot, so they are shown without a photo. photoKeep lists people whose photo in src/images/authors was supplied by hand; the sync never replaces it.",
  "skip": {
   "keating": "Author landing page (Deacon James Keating Collection)",
   "kucer": "Author landing page (Fr. Peter Samuel Kucer)",
@@ -315,5 +315,9 @@
    "back": "/media/",
    "kind": "post"
   }
- }
+ },
+ "photoKeep": [
+  "andrew-likoudis",
+  "robert-fastiggi"
+ ]
 }

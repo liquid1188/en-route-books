@@ -1580,3 +1580,16 @@ pre { white-space: pre-wrap; }
 .col-covers img:nth-child(3) { transform: rotate(2deg) translateY(-3px); z-index: 2; }
 .col-covers img:nth-child(4) { transform: rotate(5.5deg); z-index: 3; }
 @media (prefers-reduced-motion: reduce) { .col-chip:hover .col-chip-covers img { transition: none; } }
+
+/* Softer corners: buttons get a small radius, and the hero search is a rounded field with its own round
+   arrow button inside it, so it never reads as a second "Explore" button beside the brass one. */
+.btn { border-radius: 6px; }
+.hero3 .search-bar { position: relative; display: flex; align-items: center; gap: 0; max-width: 31rem; background: #fff; border-radius: 999px; padding: .3rem .3rem .3rem 1.1rem; box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .6); flex-direction: row; }
+.hero3 .search-bar .sb-icon { width: 20px; height: 20px; color: var(--ink-2); flex: none; }
+.hero3 .search-bar input { flex: 1; border: 0; background: transparent; padding: .7rem .75rem; border-radius: 0; outline: none; font-size: 1rem; }
+.hero3 .search-bar:focus-within { box-shadow: 0 0 0 3px var(--brass-2), 0 10px 26px -14px rgba(0, 0, 0, .6); }
+.hero3 .search-bar .sb-go { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: var(--harbor); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .15s, transform .15s; }
+.hero3 .search-bar .sb-go svg { width: 20px; height: 20px; }
+.hero3 .search-bar .sb-go:hover { background: var(--brass); color: var(--ink); transform: translateX(2px); }
+.hero3 .search-bar .sb-go:focus-visible { outline: 2px solid var(--brass-2); outline-offset: 2px; }
+@media (max-width: 720px) { .hero3 .search-bar { max-width: none; padding-left: .9rem; } .hero3 .search-bar input { padding: .65rem .55rem; } }
