@@ -22,6 +22,7 @@ run build_books.py
 run build_people.py
 run photos.py
 run write_site_data.py
+if [ "$MODE" = "--offline" ]; then run pages.py --offline; else run pages.py; fi
 echo "Done. Summary:"
-tail -n 7 "$LOG" | cut -c1-240
+grep -E "^(cleanup|pages|books.json|people.json|search.json)" "$LOG" | cut -c1-240
 echo "Full log: scripts/catalog-sync/$LOG"

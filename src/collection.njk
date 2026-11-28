@@ -6,8 +6,8 @@ pagination:
   alias: col
 permalink: "/collections/{{ col.slug }}/"
 eleventyComputed:
-  title: "{{ col.name }}"
-  description: "{{ col.intro }}"
+  title: "{{ col.name | safe }}"
+  description: "{{ col.intro | safe }}"
 ---
 {%- set list = col.books | pick(cat.bySlug) %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Books","item":"{{ site.url }}/books/"},{"@type":"ListItem","position":2,"name":"Curated collections","item":"{{ site.url }}/collections/"},{"@type":"ListItem","position":3,"name":{{ col.name | dump | safe }},"item":"{{ site.url }}/collections/{{ col.slug }}/"}]}</script>
@@ -17,7 +17,7 @@ eleventyComputed:
     <ol class="reading-list">
     {%- for b in list %}
       <li>
-        <a class="rl-cover" href="/books/{{ b.slug }}/" data-slug="{{ b.slug }}" tabindex="-1" aria-hidden="true"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %}>{% if b.cover %}<img src="{{ b.cover.sm or b.cover.src }}"{% if b.cover.set %} srcset="{{ b.cover.set }}" sizes="150px"{% endif %} alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endif %}</a>
+        <a class="rl-cover" href="/books/{{ b.slug }}/" data-slug="{{ b.slug }}" tabindex="-1" aria-hidden="true"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %}>{% if b.cover %}<img src="{{ b.cover.sm or b.cover.src }}"{% if b.cover.set %} srcset="{{ b.cover.set }}" sizes="150px"{% endif %} alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% else %}<span class="rl-none">{{ b.title }}</span>{% endif %}</a>
         <div>
           <h2 class="h3"><a href="/books/{{ b.slug }}/">{{ b.title }}</a></h2>
           {%- if b.subtitle %}<p class="sub">{{ b.subtitle }}</p>{% endif %}
@@ -40,7 +40,7 @@ eleventyComputed:
 {%- endif %}
 <section class="band paper-2">
   <div class="wrap">
-    <div class="band-head"><h2>More reading lists</h2><a class="textlink" href="/collections/">All collections →</a></div>
+    <div class="band-head"><h2>More reading lists</h2><a class="textlink" href="/collections/">All collections</a></div>
     <div class="subject-chips">{% for c in readinglists.collections %}{% if c.slug != col.slug %}<a href="/collections/{{ c.slug }}/">{{ c.name }}</a>{% endif %}{% endfor %}</div>
   </div>
 </section>

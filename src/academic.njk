@@ -1,0 +1,39 @@
+---
+layout: base.njk
+permalink: /academic/
+eleventyComputed:
+  title: "{{ (imprints.academic.imprintName if imprints.enabled else imprints.academic.sectionName) | safe }}"
+  description: "{{ imprints.academic.lede | safe }}"
+crumbs: [{ name: "Books", url: "/books/" }, { name: "Academic", url: "/academic/" }]
+---
+{%- set ac = imprints.academic %}{% set ab = books | inSection(ac) %}
+<div class="wrap page-head">
+  <p class="kicker"><a href="/books/">Books</a></p>
+  <h1>{% if imprints.enabled %}{{ ac.imprintName }}{% else %}{{ ac.sectionName }}{% endif %}</h1>
+  <p class="lede">{{ ac.lede }}</p>
+  {%- if imprints.enabled %}<p class="imprint-note">An imprint of En Route Books and Media.</p>{% endif %}
+</div>
+<section class="band">
+  <div class="wrap">
+    <div class="subjects four">
+    {%- for name in ac.subjects %}{% set sb = books | inSubjects([name]) %}{% set fan = sb | hasCover | spread(3) %}
+      <a class="subject" href="/category/{{ cat.subjectSlug[name] }}/" style="--tone:{{ fan[0].tone if fan.length else '#e6dfd0' }}">
+        <span class="fan" aria-hidden="true">{% for b in fan %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
+        <span class="subject-text"><strong>{{ name }}</strong><span>{{ sb.length }} titles</span></span>
+      </a>
+    {%- endfor %}
+    </div>
+  </div>
+</section>
+<section class="band white" aria-labelledby="h-acnew">
+  <div class="wrap">
+    <div class="band-head"><h2 id="h-acnew">Recently Published</h2><a class="textlink" href="/books/?subject={% for x in ac.subjects %}{{ x | urlencode }}{% if not loop.last %}|{% endif %}{% endfor %}">All {{ ab.length }} titles</a></div>
+    <div class="books">
+    {%- for b in ab | hasCover | limit(10) %}{% include "bookcard.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="doors" aria-label="For libraries and courses">
+  <a class="door harbor" href="/institutions/#review"><h2>Review Copies and Course Adoption</h2><p>Reviewing a title, considering one for a course, or ordering for a library? Write to us with the title and how you plan to use it.</p><span class="btn brass">How to ask</span></a>
+  <a class="door" href="/institutions/"><h2>Books for Your Institution</h2><p>Seminaries, universities, and libraries order direct at a discount, with drop shipping.</p><span class="btn ghost">Institutional orders</span></a>
+</section>

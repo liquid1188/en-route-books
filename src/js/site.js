@@ -133,7 +133,7 @@
       if (ppl.length) html += `<p class="qs-label">Authors</p>` + ppl.map((p) => `<a class="qs-row person" role="option" href="${BASE}authors/${p.slug}/"><span class="qs-thumb round">${p.photo ? `<img src="${BASE}${p.photo.replace(/^\//, "").replace("images/authors/", "images/authors/thumbs/")}" alt="" loading="lazy">` : `<b>${esc(p.sort[0] || "")}</b>`}</span><span><strong>${esc(p.name)}</strong><em>${plural(p.count, "title")}</em></span></a>`).join("");
       if (subj.length) html += `<p class="qs-label">Subjects</p>` + subj.map((k) => `<a class="qs-row plain" role="option" href="${BASE}books/?subject=${encodeURIComponent(k)}"><span><strong>${esc(k)}</strong></span></a>`).join("");
       html += list.length || ppl.length || subj.length
-        ? `<a class="qs-all" role="option" href="${BASE}books/?q=${encodeURIComponent(corrected || q)}">See all ${plural(list.length, "result")} for “${esc(corrected || q)}” →</a>`
+        ? `<a class="qs-all" role="option" href="${BASE}books/?q=${encodeURIComponent(corrected || q)}">See all ${plural(list.length, "result")} for “${esc(corrected || q)}”</a>`
         : `<p class="qs-none">Nothing matches “${esc(q)}”. Try an author’s last name or one word from the title.</p>`;
       panel.innerHTML = html; panel.hidden = false; input.setAttribute("aria-expanded", "true");
       rows = $$("a", panel); rows.forEach((r, i) => { r.id = `qs-r${i}`; }); active = -1; input.removeAttribute("aria-activedescendant");
@@ -327,11 +327,12 @@
     });
     // hovering or focusing a spine shows its front cover
     const peek = doc.createElement("div"); peek.className = "spine-peek"; peek.hidden = true; peek.setAttribute("aria-hidden", "true"); shelf.append(peek);
-    let cur = null;
+    let cur = null; const touch = matchMedia("(hover: none)").matches;
     const show = (a) => {
-      if (!a || !a.dataset.c || matchMedia("(hover: none)").matches) return;
+      if (!a || !a.dataset.c) return;
       cur = a; const title = (a.getAttribute("title") || "").split(", by ")[0];
-      peek.innerHTML = `<img src="${esc(a.dataset.c)}" alt=""><span><strong>${esc(title)}</strong>${a.dataset.a ? `<em>${esc(a.dataset.a)}</em>` : ""}</span>`;
+      peek.classList.toggle("touch", touch); if (touch) peek.removeAttribute("aria-hidden");
+      peek.innerHTML = `<img src="${esc(a.dataset.c)}" alt=""><span><strong>${esc(title)}</strong>${a.dataset.a ? `<em>${esc(a.dataset.a)}</em>` : ""}${touch ? `<a href="${esc(a.getAttribute("href"))}">Open the book</a>` : ""}</span>`;
       peek.hidden = false;
       const r = a.getBoundingClientRect(); const host = shelf.getBoundingClientRect(); const w = peek.offsetWidth;
       const left = Math.max(0, Math.min(host.width - w, r.left - host.left + r.width / 2 - w / 2));
@@ -339,10 +340,17 @@
       peek.style.setProperty("--arrow", `${r.left - host.left + r.width / 2 - left}px`);
     };
     const hide = (a) => { if (!a || cur === a) { cur = null; peek.hidden = true; } };
-    spines.addEventListener("mouseover", (e) => show(e.target.closest(".spine")));
-    spines.addEventListener("mouseout", (e) => hide(e.target.closest(".spine")));
-    spines.addEventListener("focusin", (e) => show(e.target.closest(".spine")));
-    spines.addEventListener("focusout", (e) => hide(e.target.closest(".spine")));
+    if (touch) {
+      // On a touch screen the first tap shows the cover and a link; the second tap, or the link, opens the book.
+      spines.addEventListener("click", (e) => { const a = e.target.closest(".spine"); if (!a || cur === a || !a.dataset.c) return; e.preventDefault(); show(a); });
+      spines.addEventListener("scroll", () => hide(), { passive: true });
+      doc.addEventListener("click", (e) => { if (cur && !e.target.closest(".spine, .spine-peek")) hide(); });
+    } else {
+      spines.addEventListener("mouseover", (e) => show(e.target.closest(".spine")));
+      spines.addEventListener("mouseout", (e) => hide(e.target.closest(".spine")));
+      spines.addEventListener("focusin", (e) => show(e.target.closest(".spine")));
+      spines.addEventListener("focusout", (e) => hide(e.target.closest(".spine")));
+    }
   }
 
   /* ---------- a turning row of covers, for series and small author collections ---------- */
@@ -417,7 +425,7 @@
     const draw = () => {
       const items = List.all(); const copies = items.reduce((n, x) => n + (x.q || 1), 0);
       empty.hidden = !!items.length; side.hidden = !items.length; itemsEl.hidden = !items.length;
-      itemsEl.innerHTML = items.map((x) => `<li data-s="${esc(x.s)}"><a class="saved-cover" href="${bookUrl(x.s)}" data-slug="${esc(x.s)}"${x.h ? ` style="--tone:${esc(x.h)}"` : ""}>${x.c ? `<img src="${esc(x.c)}" alt="" loading="lazy">` : ""}</a><div class="saved-text"><a href="${bookUrl(x.s)}"><strong>${esc(x.t)}</strong></a>${x.a ? `<span>${esc(x.a)}</span>` : ""}<a class="textlink" href="${bookUrl(x.s)}#buy">Formats and where to buy →</a></div><div class="qty" role="group" aria-label="Copies of ${esc(x.t)}"><button type="button" data-q="-1" aria-label="One fewer">−</button><output>${x.q || 1}</output><button type="button" data-q="1" aria-label="One more">+</button></div><button class="remove" type="button" data-remove aria-label="Remove ${esc(x.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></li>`).join("");
+      itemsEl.innerHTML = items.map((x) => `<li data-s="${esc(x.s)}"><a class="saved-cover" href="${bookUrl(x.s)}" data-slug="${esc(x.s)}"${x.h ? ` style="--tone:${esc(x.h)}"` : ""}>${x.c ? `<img src="${esc(x.c)}" alt="" loading="lazy">` : ""}</a><div class="saved-text"><a href="${bookUrl(x.s)}"><strong>${esc(x.t)}</strong></a>${x.a ? `<span>${esc(x.a)}</span>` : ""}<a class="textlink" href="${bookUrl(x.s)}#buy">Formats and where to buy</a></div><div class="qty" role="group" aria-label="Copies of ${esc(x.t)}"><button type="button" data-q="-1" aria-label="One fewer">−</button><output>${x.q || 1}</output><button type="button" data-q="1" aria-label="One more">+</button></div><button class="remove" type="button" data-remove aria-label="Remove ${esc(x.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></li>`).join("");
       $("[data-list-titles]", lp).textContent = items.length; $("[data-list-copies]", lp).textContent = copies; $("[data-list-ship]", lp).textContent = copies ? rateFor(copies) : "";
       const body = `Hello,\n\nI would like to order the following from En Route Books and Media:\n\n${lines(items)}\n\nShip to:\n\n\nOrganization (bookstore, parish, school, or other):\n\n\nThank you.`;
       $("[data-list-order]", lp).href = `mailto:${lp.dataset.email}?subject=${encodeURIComponent("Order from the En Route website")}&body=${encodeURIComponent(body)}`;
@@ -499,7 +507,11 @@
   if (cf) {
     const p = new URLSearchParams(location.search); const topic = p.get("topic"); const book = p.get("book");
     if (topic && $(`option[value="${CSS.escape(topic)}"]`, cf.topic)) cf.topic.value = topic;
-    if (book && !cf.message.value) cf.message.value = `I’m writing about “${book}”.\n\n`;
+    if (book && !cf.message.value) {
+      const fill = (t) => { cf.message.value = topic === "buy" ? `I would like to order “${t}”.\n\nNumber of copies: 1\nShip to:\n\n` : `I’m writing about “${t}”.\n\n`; };
+      fill(book);
+      loadIndex().then((d) => { const b = d.books.find((x) => x.s === book); if (b && cf.message.value.includes(`“${book}”`)) fill(b.t + (b.u ? `: ${b.u}` : "")); }).catch(() => {});
+    }
     if (cf.dataset.mailto) cf.addEventListener("submit", (e) => {
       e.preventDefault();
       const label = cf.topic.selectedOptions[0].textContent;
@@ -529,6 +541,142 @@
       const b = data.bySlug[seg] || data.books.find((x) => x.s.startsWith(seg) || seg.startsWith(x.s)) || data.books.find((x) => x._t.replace(/ /g, "").includes(seg));
       if (b) { guess.innerHTML = `Were you looking for <a class="textlink" href="${bookUrl(b.s)}">${esc(b.t)}</a>${b.a ? ` by ${esc(b.a)}` : ""}?`; guess.hidden = false; }
     }).catch(() => {});
+  }
+
+  /* ---------- home: the newest books, one at a time, on the colour of their own cover ---------- */
+  const stage = $("[data-stage]");
+  if (stage) {
+    const picks = $$(".stage-pick", stage); const data = picks.map((p) => JSON.parse(p.dataset.pick));
+    const img = $("[data-stage-img]", stage); const cover = $(".stage-cover", stage); const links = $$("[data-stage-link]", stage);
+    const part = (k) => $(`[data-stage-${k}]`, stage);
+    let cur = 0; let timer = null; let busy = false; let seen = true;
+    const stop = () => { clearInterval(timer); timer = null; };
+    const show = (i, byUser) => {
+      i = (i + data.length) % data.length; if (byUser) stop();
+      if (i === cur || busy) return; busy = true; const d = data[i];
+      const pre = new Image(); if (d.r) pre.srcset = d.r; pre.src = d.i;
+      stage.classList.add("swap");
+      setTimeout(() => {
+        img.srcset = d.r || ""; img.src = d.i; img.alt = d.f; img.width = d.w; img.height = d.h;
+        links.forEach((a) => { a.href = bookUrl(d.s); }); cover.dataset.slug = d.s;
+        part("title").textContent = d.t; const sub = part("sub"); sub.textContent = d.u; sub.hidden = !d.u;
+        part("by").textContent = d.a; part("blurb").textContent = d.d;
+        stage.style.setProperty("--tone", d.c); stage.classList.toggle("dark-ink", !!d.k);
+        picks.forEach((p, n) => { p.classList.toggle("on", n === i); if (n === i) p.setAttribute("aria-current", "true"); else p.removeAttribute("aria-current"); });
+        cur = i; let ended = false;
+        const done = () => { if (ended) return; ended = true; stage.classList.remove("swap"); busy = false; };
+        if (img.complete) requestAnimationFrame(done); else img.addEventListener("load", done, { once: true });
+        setTimeout(done, 900);
+      }, reduced ? 0 : 280);
+    };
+    picks.forEach((p, i) => p.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || i === cur) return; e.preventDefault(); show(i, true); }));
+    stage.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") show(cur + 1, true); if (e.key === "ArrowLeft") show(cur - 1, true); });
+    let x0 = null;
+    stage.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+    stage.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 48 && !e.target.closest(".stage-picks")) show(cur + (dx < 0 ? 1 : -1), true); }, { passive: true });
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced) {
+      // the cover leans a little toward the pointer
+      cover.addEventListener("pointermove", (e) => { const r = cover.getBoundingClientRect(); img.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 14}deg`); img.style.setProperty("--rx", `${(0.5 - (e.clientY - r.top) / r.height) * 10}deg`); });
+      cover.addEventListener("pointerleave", () => { img.style.setProperty("--ry", "0deg"); img.style.setProperty("--rx", "0deg"); });
+    }
+    if (!reduced && data.length > 1) {
+      if ("IntersectionObserver" in window) new IntersectionObserver((en) => { seen = en[0].isIntersecting; }, { threshold: 0.35 }).observe(stage);
+      timer = setInterval(() => { if (doc.hidden || !seen || stage.matches(":hover") || stage.contains(doc.activeElement)) return; show(cur + 1); }, 6500);
+    }
+  }
+
+  /* ---------- videos: the poster is shown first; the player loads when someone presses play ---------- */
+  doc.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a.yt[data-yt]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const box = doc.createElement("div"); box.className = "yt playing";
+    const title = ($(".sr", a)?.textContent || "Video").replace(/^Play:?\s*/, "") || "Video";
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(a.dataset.yt)}?autoplay=1&rel=0" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    a.replaceWith(box); $("iframe", box).focus();
+  });
+
+  /* ---------- author directory: one letter at a time ---------- */
+  const az = $("[data-az]");
+  if (az) {
+    const groups = $$(".az-group"); const letters = $$("a[data-letter]", az); const input = $("#af");
+    let active = groups[0] ? groups[0].id : "*";
+    const pick = (l) => { active = l; groups.forEach((g) => { g.hidden = l !== "*" && g.id !== l; }); letters.forEach((a) => { if (a.dataset.letter === l) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); };
+    letters.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); pick(a.dataset.letter); }));
+    const h = location.hash.slice(1); pick(groups.some((g) => g.id === h) ? h : active);
+    input?.addEventListener("input", () => { if (!input.value.trim()) pick(active); });
+  }
+
+  /* ---------- for authors: send a manuscript ---------- */
+  const ms = $("[data-ms]");
+  if (ms) {
+    const drop = $("[data-drop]", ms); const input = $(".drop-input", ms); const fileRow = $("[data-drop-file]", ms); const nameEl = $("[data-drop-name]", ms); const status = $("[data-ms-status]", ms);
+    const max = (+ms.dataset.max || 5) * 1048576;
+    const say = (t, bad) => { status.textContent = t; status.hidden = !t; status.classList.toggle("bad", !!bad); };
+    const size = (n) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+    const clear = () => { input.value = ""; fileRow.hidden = true; drop.classList.remove("has-file"); };
+    const check = () => {
+      const f = input.files[0]; say("");
+      if (!f) { fileRow.hidden = true; drop.classList.remove("has-file"); return true; }
+      if (!/\.docx?$/i.test(f.name)) { clear(); say("That file is not a Word document. Please choose a .doc or .docx file.", true); return false; }
+      if (f.size > max) { const big = size(f.size); clear(); say(`That file is ${big}, more than this form can carry. Please email it to ${ms.dataset.email} instead.`, true); return false; }
+      nameEl.textContent = `${f.name} (${size(f.size)})`; fileRow.hidden = false; drop.classList.add("has-file"); return true;
+    };
+    input.addEventListener("change", check);
+    ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.add("over")));
+    ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove("over")));
+    $("[data-drop-clear]", ms).addEventListener("click", () => { clear(); say(""); });
+    ms.addEventListener("submit", async (e) => {
+      e.preventDefault(); if (!check()) return;
+      const v = (n) => String((ms.elements[n] && ms.elements[n].value) || "").trim();
+      if (ms.dataset.mailto) {
+        const f = input.files[0];
+        const body = [`Title: ${v("title")}`, `Kind of book: ${v("kind")}`, "", v("about"), "", `Sales plan: ${v("sales_plan")}`, `Editing: ${v("editing")}`, "", v("name"), v("email"), v("phone"), v("address"), "", f ? `Manuscript: ${f.name} (please attach it to this email)` : "Please attach the manuscript to this email."].join("\n");
+        location.href = `mailto:${ms.dataset.mailto}?subject=${encodeURIComponent(`Manuscript submission: ${v("title")}`)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      const btn = $('button[type="submit"]', ms); const label = btn.textContent; btn.disabled = true; btn.textContent = "Sending";
+      say("Sending your manuscript. Please keep this page open.");
+      try {
+        const r = await fetch(ms.action, { method: "POST", body: new FormData(ms), headers: { Accept: "application/json" } });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || j.success === false) throw new Error(j.message || "not sent");
+        ms.classList.add("sent"); say(ms.dataset.sent); status.scrollIntoView({ block: "center", behavior: smooth });
+      } catch (err) {
+        say(`The manuscript could not be sent from this page. Please email it to ${ms.dataset.email} instead.`, true); btn.disabled = false; btn.textContent = label;
+      }
+    });
+  }
+
+  /* ---------- the Divine Mercy Chaplet, bead by bead ---------- */
+  const chap = $("[data-chaplet]");
+  if (chap) {
+    const steps = $$("[data-prayer-list] li", chap).map((li) => ({ bead: li.dataset.beadFor, name: li.dataset.name, times: +li.dataset.times, text: $("span", li).textContent, decade: +li.dataset.decade || 0, n: +li.dataset.n || 0 }));
+    const beads = $$("[data-bead]", chap); const byId = Object.fromEntries(beads.map((b) => [b.dataset.bead, b]));
+    const first = {}; steps.forEach((s, n) => { if (!(s.bead in first)) first[s.bead] = n; });
+    const el = (k) => $(`[data-${k}]`, chap); const nameEl = el("prayer-name"); const textEl = el("prayer-text"); const countEl = el("prayer-count"); const timesEl = el("prayer-times");
+    const prev = el("prev"); const next = el("next"); const reset = el("reset"); let i = -1;
+    const render = () => {
+      beads.forEach((b) => b.classList.remove("on", "done"));
+      steps.forEach((s, n) => { if (n < i && byId[s.bead]) byId[s.bead].classList.add("done"); });
+      if (i < 0) { nameEl.textContent = "Begin"; textEl.textContent = "Press Begin, or tap the cross."; countEl.textContent = ""; timesEl.hidden = true; next.textContent = "Begin"; prev.disabled = true; reset.hidden = true; return; }
+      if (i >= steps.length) { nameEl.textContent = "Amen."; textEl.textContent = "You have prayed the chaplet."; countEl.textContent = ""; timesEl.hidden = true; next.textContent = "Pray again"; prev.disabled = false; reset.hidden = true; return; }
+      const s = steps[i]; const b = byId[s.bead]; if (b) { b.classList.remove("done"); b.classList.add("on"); }
+      nameEl.textContent = s.name; textEl.textContent = s.text;
+      countEl.textContent = s.decade ? `Decade ${s.decade} of 5${s.n ? `, bead ${s.n} of 10` : ""}` : (i < 5 ? "Opening" : "Closing");
+      timesEl.hidden = s.times < 2; timesEl.textContent = s.times > 1 ? "Three times" : "";
+      next.textContent = i === steps.length - 1 ? "Finish" : "Next"; prev.disabled = false; reset.hidden = false;
+      try { sessionStorage.setItem("er-chaplet", String(i)); } catch (err) { /* private mode */ }
+    };
+    const go = (n) => { i = Math.max(-1, Math.min(steps.length, n)); render(); if (navigator.vibrate && i >= 0 && i < steps.length) navigator.vibrate(8); };
+    next.addEventListener("click", () => go(i >= steps.length ? 0 : i + 1));
+    prev.addEventListener("click", () => go(i - 1));
+    reset.addEventListener("click", () => { try { sessionStorage.removeItem("er-chaplet"); } catch (err) { /* private mode */ } go(-1); });
+    beads.forEach((b) => b.addEventListener("click", () => go(first[b.dataset.bead] || 0)));
+    doc.addEventListener("keydown", (e) => { if (e.target.closest("input, textarea, select, button, a")) return; if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(i + 1); } if (e.key === "ArrowLeft") go(i - 1); });
+    chap.classList.add("live");
+    let saved = -1; try { saved = +(sessionStorage.getItem("er-chaplet") || -1); } catch (err) { /* private mode */ }
+    if (saved > 0 && saved < steps.length) i = saved;
+    render();
   }
 
   /* ---------- the cover travels between a card and its book page (where the browser supports it) ---------- */

@@ -7,7 +7,7 @@ crumbs: [{ name: "For authors", url: "/submissions/" }]
 ---
 {%- set mail %}<a href="mailto:{{ site.email }}?subject=Manuscript%20submission">{{ site.email | replace("@", "@<wbr>") | safe }}</a>{% endset %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in submissions.faq %}{"@type":"Question","name":{{ f.q | dump | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | dump | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
-<div class="wrap page-head"><p class="kicker">For authors</p><h1>Submit a manuscript</h1><p class="lede">{{ submissions.lede }}</p></div>
+<div class="wrap page-head"><h1>Publish with En Route</h1><p class="lede">{{ submissions.lede }}</p></div>
 
 <section class="band steps-band" aria-label="How it works">
   <div class="wrap">
@@ -32,9 +32,14 @@ crumbs: [{ name: "For authors", url: "/submissions/" }]
     <aside class="guide-side">
       <div class="side-card">
         <h2 class="h3">Ready to send it?</h2>
-        <p>Email the complete manuscript in Word, with your cover page and sales plan.</p>
-        <a class="btn block" href="mailto:{{ site.email }}?subject=Manuscript%20submission">Email your manuscript</a>
-        <p class="small">{{ site.email }}</p>
+        <p>Send the complete manuscript in Word, with your cover page and sales plan.</p>
+        <a class="btn block" href="#send">Upload your manuscript</a>
+        <p class="small">Or email it to <a href="mailto:{{ site.email }}?subject=Manuscript%20submission">{{ site.email | replace("@", "@<wbr>") | safe }}</a></p>
+      </div>
+      <div class="side-card plain">
+        <h2 class="h3">{{ submissions.editor.heading }}</h2>
+        <p>{{ submissions.editor.text }}</p>
+        <a class="btn ghost small" href="/contact/?topic=editor">{{ submissions.editor.cta }}</a>
       </div>
       <div class="side-card plain">
         <h2 class="h3">Read first</h2>
@@ -46,18 +51,62 @@ crumbs: [{ name: "For authors", url: "/submissions/" }]
       </div>
       <nav class="side-card plain toc" aria-label="On this page">
         <h2 class="h3">On this page</h2>
-        <ul>{% for sec in submissions.sections %}<li><a href="#{{ sec.heading | slugify2 }}">{{ sec.heading }}</a></li>{% endfor %}<li><a href="#faq">Questions authors ask</a></li></ul>
+        <ul>{% for sec in submissions.sections %}<li><a href="#{{ sec.heading | slugify2 }}">{{ sec.heading }}</a></li>{% endfor %}<li><a href="#send">{{ submissions.send.heading }}</a></li><li><a href="#faq">Questions authors ask</a></li></ul>
       </nav>
     </aside>
   </div>
 </section>
 
+<section class="band paper-2" id="send" aria-labelledby="h-send">
+  <div class="wrap send-wrap">
+    <div class="send-intro">
+      <h2 id="h-send">{{ submissions.send.heading }}</h2>
+      <p>{{ submissions.send.text }}</p>
+      <ul class="send-list">
+        <li>Complete manuscript, in Word</li>
+        <li>Your name, mailing address, phone, and email</li>
+        <li>Your sales plan, with the number of copies you plan to buy</li>
+      </ul>
+      <p class="small">Prefer email? Send the same to <a href="mailto:{{ site.email }}?subject=Manuscript%20submission">{{ site.email }}</a>.</p>
+    </div>
+    {%- if site.web3formsKey %}
+    <form class="form ms-form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data" data-ms data-max="5" data-sent="{{ submissions.send.sent }}" data-email="{{ site.email }}">
+      <input type="hidden" name="access_key" value="{{ site.web3formsKey }}">
+      <input type="hidden" name="subject" value="Manuscript submission from the En Route website">
+      <input type="hidden" name="from_name" value="En Route website">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
+    {%- else %}
+    <form class="form ms-form" action="mailto:{{ site.email }}" method="post" enctype="text/plain" data-ms data-max="5" data-mailto="{{ site.email }}" data-email="{{ site.email }}">
+    {%- endif %}
+      <div class="row2"><label>Your name <input type="text" name="name" required autocomplete="name"></label><label>Email <input type="email" name="email" required autocomplete="email"></label></div>
+      <div class="row2"><label>Phone <input type="tel" name="phone" autocomplete="tel"></label><label>Mailing address <input type="text" name="address" autocomplete="street-address"></label></div>
+      <label>Title of the work <input type="text" name="title" required></label>
+      <label>Kind of book <select name="kind">{% for c in categories %}<option>{{ c.name }}</option>{% endfor %}<option>Something else</option></select></label>
+      <label>About the book <textarea name="about" rows="4" required placeholder="A short paragraph on what the book is and who it is for."></textarea></label>
+      <label>Your sales plan <textarea name="sales_plan" rows="3" placeholder="How you plan to reach readers, and how many copies you plan to buy for your own use."></textarea></label>
+      <fieldset class="choice"><legend>Editing</legend>
+        <label><input type="radio" name="editing" value="The manuscript has been professionally edited" checked> The manuscript has been professionally edited</label>
+        <label><input type="radio" name="editing" value="I would like to request an editor through En Route"> I would like to request an editor through En Route</label>
+      </fieldset>
+      <div class="drop" data-drop>
+        <input class="drop-input" type="file" id="ms-file" name="attachment" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"{% if site.web3formsKey %} required{% endif %}>
+        <label class="drop-label" for="ms-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Choose your manuscript</strong><span>or drop the file here</span></label>
+        <p class="drop-file" data-drop-file hidden><span data-drop-name></span><button type="button" class="as-link" data-drop-clear>Remove</button></p>
+      </div>
+      <p class="form-note">{{ submissions.send.fileNote | fill({ email: site.email }) }}</p>
+      <button class="btn" type="submit">{% if site.web3formsKey %}Send manuscript{% else %}Open in my email app{% endif %}</button>
+      {%- if not site.web3formsKey %}<p class="form-note">For now this opens your email app with your details filled in, and you attach the manuscript there. Direct upload switches on when En Route’s form key is added.</p>{% endif %}
+      <p class="form-status" data-ms-status role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
 <section class="band" id="faq" aria-labelledby="h-faq">
   <div class="wrap faq-wrap">
-    <div><h2 id="h-faq">Questions authors ask</h2><p class="band-note">Still unsure? <a class="textlink" href="/contact/?topic=manuscript">Ask us →</a></p></div>
+    <div><h2 id="h-faq">Questions authors ask</h2><p class="band-note">Still unsure? <a class="textlink" href="/contact/?topic=manuscript">Ask us</a></p></div>
     <div class="faq">
     {%- for f in submissions.faq %}
-      <details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}{% if 'institutional orders' in f.a %} <a class="textlink" href="/institutions/">Institutional orders →</a>{% endif %}</p></details>
+      <details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}{% if 'institutional orders' in f.a %} <a class="textlink" href="/institutions/">Institutional orders</a>{% endif %}</p></details>
     {%- endfor %}
     </div>
   </div>

@@ -7,8 +7,8 @@ pagination:
 permalink: "/authors/{{ a.slug }}/"
 ogType: profile
 eleventyComputed:
-  title: "{{ a.name }}"
-  description: "{{ ((a.bio | clip(150)) if a.bio else (a.name ~ ': ' ~ a.count ~ ' title' ~ ('s' if a.count != 1 else '') ~ ' with En Route Books and Media.')) }}"
+  title: "{{ a.name | safe }}"
+  description: "{{ ((a.bio | clip(150)) if a.bio else (a.name ~ ': ' ~ a.count ~ ' book' ~ ('s' if a.count != 1 else '') ~ ' with En Route Books and Media, an independent Catholic publisher.')) | safe }}"
   ogImage: "{{ (site.url ~ a.photo) if a.photo else '' }}"
 ---
 {%- set set = cat.authorset[a.slug] %}
@@ -23,7 +23,7 @@ eleventyComputed:
   <div>
     <p class="kicker"><a href="/authors/">Authors</a>{% if a.roles.length %} <span aria-hidden="true">/</span> {{ a.roles | join(", ") }}{% endif %}</p>
     <h1>{{ a.name }}</h1>
-    <p class="lede">{{ a.count }} title{% if a.count != 1 %}s{% endif %} with En Route.</p>
+    <p class="lede">{{ a.count }} book{% if a.count != 1 %}s{% endif %} with En Route.</p>
     {%- if a.aliases.length %}<p class="aka">Also credited as {{ a.aliases | join("; ") }}.</p>{% endif %}
   </div>
 </div>
@@ -60,7 +60,7 @@ eleventyComputed:
     <div class="author-books">
       {%- for g in groups %}
       {%- set label = { "author": "Books", "with": "With other authors", "editor": "As editor", "translator": "As translator", "illustrator": "As illustrator", "compiler": "As compiler", "foreword": "Forewords", "preface": "Prefaces", "afterword": "Afterwords", "introduction": "Introductions", "commentary": "Commentary", "translation editor": "Translations edited" }[g.role] or (g.role | capitalize) %}
-      <h2 class="h3">{{ label }} <span class="n">{{ g.slugs.length }}</span></h2>
+      <h2 class="h3">{{ label }}</h2>
       {%- if flowOn or g.role in ["foreword", "preface", "afterword", "introduction", "commentary"] %}
       <ul class="title-list">
         {%- for b in g.slugs | pick(cat.bySlug) %}
@@ -71,7 +71,7 @@ eleventyComputed:
       <div class="books">{% for b in g.slugs | pick(cat.bySlug) %}{% include "bookcard.njk" %}{% endfor %}</div>
       {%- endif %}
       {%- endfor %}
-      <p class="author-foot"><a class="textlink" href="/books/?author={{ a.slug }}">Open these in the catalog →</a></p>
+      <p class="author-foot"><a class="textlink" href="/books/?author={{ a.slug }}">Open these in the catalog</a></p>
     </div>
   </div>
 </section>
@@ -80,10 +80,10 @@ eleventyComputed:
 {%- if vids.length %}
 <section class="band white">
   <div class="wrap">
-    <div class="band-head"><h2>In conversation</h2><a class="textlink" href="/media/">All conversations →</a></div>
+    <div class="band-head"><h2>Conversations</h2><a class="textlink" href="/media/">All conversations</a></div>
     <div class="videos">
     {%- for v in vids %}
-      <figure class="video"><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="Video about {{ v.book.title }}" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div><figcaption><span>On</span> <a class="textlink" href="/books/{{ v.book.slug }}/">{{ v.book.title }}</a></figcaption></figure>
+      <figure class="video">{% set yid = v.id %}{% set ytTitle = "the book " ~ v.book.title %}{% include "yt.njk" %}<figcaption><span>On</span> <a class="textlink" href="/books/{{ v.book.slug }}/">{{ v.book.title }}</a></figcaption></figure>
     {%- endfor %}
     </div>
   </div>

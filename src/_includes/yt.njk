@@ -1,0 +1,2 @@
+{#- A video shown as its poster. The player loads only when someone presses play. Expects `yid` and optional `ytTitle`. -#}
+<a class="yt" href="https://www.youtube.com/watch?v={{ yid }}" data-yt="{{ yid }}" rel="noopener"><img src="https://i.ytimg.com/vi/{{ yid }}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="yt-play" aria-hidden="true"></span><span class="sr">Play{% if ytTitle %}: {{ ytTitle }}{% endif %}</span></a>

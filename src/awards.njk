@@ -5,12 +5,13 @@ permalink: /awards/
 description: "En Route books recognized by the Catholic Media Association, the Catholic Book Awards, and others."
 crumbs: [{ name: "Books", url: "/books/" }, { name: "Award winners", url: "/awards/" }]
 ---
-<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> Recognition</p><h1>Award winners</h1><p class="lede">En Route titles recognized by the Catholic Media Association, the Catholic Book Awards, the Christlit Book Award, and the American Best Book Awards.</p></div>
+<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> Recognition</p><h1>Award-Winning Books</h1><p class="lede">En Route titles recognized by the Catholic Media Association, the Catholic Book Awards, the Christlit Book Award, and the American Best Book Awards.</p></div>
 <section class="band">
   <div class="wrap award-list">
+    <h2 class="sr">The books</h2>
   {%- for a in featured.awards %}{% set b = cat.bySlug[a.slug] %}{% if b %}
     <a class="award-card" href="/books/{{ b.slug }}/" data-slug="{{ b.slug }}"><img src="{{ b.cover.sm or b.cover.src }}" alt="" loading="lazy" decoding="async" width="{{ b.cover.w }}" height="{{ b.cover.h }}"><span><strong>{{ b.title }}</strong>{% if b.author %}<small>{{ b.author }}</small>{% endif %}<em>{{ a.award }}</em></span></a>
   {%- endif %}{% endfor %}
   </div>
-  <div class="wrap"><p class="caption">The house itself has been recognized too. <a class="textlink" href="/about/#recognition">See awards and recognition →</a></p></div>
+  <div class="wrap"><p class="caption">The house itself has been recognized too. <a class="textlink" href="/about/#recognition">See awards and recognition</a></p></div>
 </section>

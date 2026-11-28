@@ -16,7 +16,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("monthYear", (iso) => { const [y, m] = String(iso).split("-"); return `${MONTHS[+m - 1]} ${y}`; });
   eleventyConfig.addFilter("slugify2", (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""));
   eleventyConfig.addFilter("strip", strip);
-  eleventyConfig.addFilter("clip", (s, n = 155) => { const t = strip(s); if (t.length <= n) return t; const c = t.slice(0, n); return c.slice(0, c.lastIndexOf(" ")).replace(/[\s,;:–—-]+$/, "") + "…"; });
+  const clipText = (s, n = 155) => { const t = strip(s); if (t.length <= n) return t; const c = t.slice(0, n); return c.slice(0, c.lastIndexOf(" ")).replace(/[\s,;:–—-]+$/, "") + "…"; };
+  eleventyConfig.addFilter("clip", clipText);
   // pick books by slug, keeping the order of the slug list
   eleventyConfig.addFilter("pick", (slugs, bySlug) => (slugs || []).map((s) => bySlug[typeof s === "string" ? s : s.slug]).filter(Boolean));
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
@@ -61,6 +62,25 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("distinctAuthors", (arr, skip = []) => { const seen = new Set(); return (arr || []).filter((b) => { const k = b.authorSlug || b.author || b.slug; if (skip.includes(b.slug) || seen.has(k)) return false; seen.add(k); return true; }); });
   eleventyConfig.addFilter("pairs", (arr, a, b) => (arr || []).map((x) => [x[a], x[b]]));
   eleventyConfig.addFilter("notIn", (arr, slugs = []) => (arr || []).filter((b) => !slugs.includes(b.slug)));
+  // the first n books that each have a different lead author
+  eleventyConfig.addFilter("spread", (arr, n = 3) => { const seen = new Set(); const out = []; for (const b of arr || []) { const k = b.authorSlug || b.author || b.slug; if (seen.has(k)) continue; seen.add(k); out.push(b); if (out.length >= n) break; } return out; });
+  // Start a list at a different place each day, so a long row of featured names does not always lead with the same faces.
+  eleventyConfig.addFilter("rotate", (arr, date) => { const a = arr || []; if (!a.length) return a; const d = new Date(date || Date.now()); const day = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); const k = (day * 3) % a.length; return a.slice(k).concat(a.slice(0, k)); });
+  // What the homepage stage needs to show a book.
+  eleventyConfig.addFilter("stage", (b) => ({ s: b.slug, t: b.title, u: b.subtitle || "", a: b.author + (b.authorNote ? `, ${b.authorNote}` : ""), d: clipText(b.blurb, 190), c: b.tone || "#123047", k: b.ink === "d" ? 1 : 0, i: b.cover.src, r: b.cover.set || "", w: b.cover.w, h: b.cover.h, f: b.fullTitle }));
+  // Books that belong to a section built from subjects (see imprints.json).
+  eleventyConfig.addFilter("inSection", (books, cfg) => { const inc = new Set(cfg.include || []); const exc = new Set(cfg.exclude || []); return (books || []).filter((b) => !exc.has(b.slug) && (inc.has(b.slug) || b.subjects.some((s) => (cfg.subjects || []).includes(s)))); });
+  // How one person relates to a set of their books: "by", "edited by", or both.
+  eleventyConfig.addFilter("roleHeading", (person, exceptSlug) => {
+    const roles = new Set((person.books || []).filter((x) => x.slug !== exceptSlug).map((x) => x.role));
+    const wrote = roles.has("author") || roles.has("with"); const other = [...roles].some((r) => r !== "author" && r !== "with");
+    const name = person.plain || person.name;
+    if (wrote && !other) return `More by ${name}`;
+    if (!wrote && roles.size === 1 && roles.has("editor")) return `More edited by ${name}`;
+    if (!wrote && roles.size === 1 && roles.has("translator")) return `More translated by ${name}`;
+    if (!wrote && roles.size === 1 && roles.has("illustrator")) return `More illustrated by ${name}`;
+    return `More books and editorial work from ${name}`;
+  });
   eleventyConfig.addFilter("slugs", (arr) => (arr || []).map((b) => b.slug));
   // Purchase links for the buy box. Four or more links that share a label and store fold into one group.
   eleventyConfig.addFilter("fmtRows", (formats) => {
@@ -82,6 +102,33 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("formatNames", (formats) => [...new Set((formats || []).filter((f) => ["hardcover", "paperback", "ebook", "audiobook", "braille", "free"].includes(f.type)).map((f) => f.label))]);
   eleventyConfig.addFilter("textlen", (s) => strip(s).length);
   eleventyConfig.addFilter("ytOnly", (arr) => (arr || []).filter((v) => v.id));
+  eleventyConfig.addFilter("firstYt", (html) => { const m = /data-yt="([^"]+)"/.exec(html || ""); return m ? m[1] : ""; });
+  eleventyConfig.addFilter("firstImg", (html) => { const m = /<img[^>]+src="([^"]+)"/.exec(html || ""); return m ? m[1] : ""; });
+  // The chaplet as one ordered list of steps, each with a place on the string of beads (an SVG 400 wide by 560 tall).
+  eleventyConfig.addFilter("chapletSteps", (c) => {
+    const steps = []; const beads = []; const cx = 200; const cy = 196; const R = 168;
+    const add = (kind, name, text, times, bead) => steps.push({ kind, name, text, times: times || 1, bead });
+    // the cross and the three beads below the ring
+    beads.push({ id: "cross", kind: "cross", x: cx, y: 520 });
+    c.opening.forEach((o) => add("open", o.name, o.text, o.times, "cross"));
+    [["ourfather", 472], ["hailmary", 444], ["creed", 416]].forEach(([k, y]) => { beads.push({ id: k, kind: "small", x: cx, y }); add(k, c.prayers[k].name, c.prayers[k].text, 1, k); });
+    beads.push({ id: "medal", kind: "medal", x: cx, y: cy + R });
+    // five decades around the ring, starting just right of the medal and going round
+    const slots = 60; let slot = 1;
+    for (let d = 1; d <= 5; d++) {
+      for (let i = 0; i <= 10; i++) {
+        const ang = Math.PI / 2 - (slot / slots) * Math.PI * 2;      // SVG angles: start at the bottom, go anticlockwise on screen
+        const id = `d${d}b${i}`;
+        beads.push({ id, kind: i === 0 ? "large" : "small", x: +(cx + R * Math.cos(ang)).toFixed(1), y: +(cy + R * Math.sin(ang)).toFixed(1) });
+        if (i === 0) add("eternal", c.prayers.eternal.name, c.prayers.eternal.text, 1, id); else add("sake", c.prayers.sake.name, c.prayers.sake.text, 1, id);
+        steps[steps.length - 1].decade = d; steps[steps.length - 1].n = i;
+        slot += 1;
+      }
+      slot += d < 5 ? 0.8 : 0;                                     // a small gap between decades
+    }
+    c.closing.forEach((o) => add("close", o.name, o.text, o.times, "medal"));
+    return { steps, beads, cx, cy, R };
+  });
   eleventyConfig.addFilter("priceNum", (s) => { const m = /\$\s?(\d+(?:\.\d{2})?)/.exec(s || ""); return m ? m[1] : ""; });
   eleventyConfig.addFilter("firstName", (s) => String(s || "").replace(/^(?:Fr|Dr|Sr|Rev|Msgr|Deacon|Dcn|Bishop|Archbishop|Very Rev|Most Rev|Prof|Sister|Brother|Br)\.?\s+/i, ""));
   return { dir: { input: "src", includes: "_includes", output: "_site" } };

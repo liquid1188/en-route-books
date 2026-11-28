@@ -1,52 +1,66 @@
 ---
 layout: base.njk
-title: In conversation
+title: Conversations with Our Authors
 permalink: /media/
 description: "Author interviews and book conversations from En Route and WCAT Radio and TV, each beside the book it is about."
-crumbs: [{ name: "In conversation", url: "/media/" }]
+crumbs: [{ name: "Conversations", url: "/media/" }]
 ---
-{%- set withVideo = [] %}{% for b in cat.withMedia %}{% if (b.videos | ytOnly).length and withVideo.length < 24 %}{% set withVideo = (withVideo.push(b), withVideo) %}{% endif %}{% endfor %}
-{%- set withAudio = [] %}{% for b in cat.withMedia %}{% if b.audio.length and withAudio.length < 24 %}{% set withAudio = (withAudio.push(b), withAudio) %}{% endif %}{% endfor %}
-<div class="wrap page-head"><p class="kicker">WCAT Radio and TV</p><h1>In conversation</h1><p class="lede">{{ catalog.withInterviews }} En Route titles come with an interview, a talk, or a reading. Each one sits on its book’s page, beside the book it is about.</p></div>
+{%- set withVideo = [] %}{% for b in cat.withMedia %}{% if (b.videos | ytOnly).length and b.cover and withVideo.length < 12 %}{% set withVideo = (withVideo.push(b), withVideo) %}{% endif %}{% endfor %}
+{%- set withAudio = [] %}{% for b in cat.withMedia %}{% if b.audio.length and b.cover and withAudio.length < 18 %}{% set withAudio = (withAudio.push(b), withAudio) %}{% endif %}{% endfor %}
+<div class="wrap page-head"><h1>Conversations with Our Authors</h1><p class="lede">{{ catalog.withInterviews }} En Route titles come with an interview, a talk, or a reading. Each one sits on its book’s page, beside the book it is about.</p></div>
 <section class="band" id="featured">
   <div class="wrap">
-    <div class="videos">
+    <div class="talks">
     {%- for v in videos.items | limit(3) %}
-      <figure class="video">
-        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="{{ v.title }}" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div>
-        <figcaption><strong>{{ v.title }}</strong>{% if v.note %}<span>{{ v.note }}</span>{% endif %}{% if v.book and cat.bySlug[v.book] %}<a class="textlink" href="/books/{{ v.book }}/">See the book →</a>{% endif %}</figcaption>
+      <figure class="video{% if loop.first %} lead{% endif %}">
+        {% set yid = v.id %}{% set ytTitle = v.title %}{% include "yt.njk" %}
+        <figcaption><strong>{{ v.title }}</strong>{% if v.note %}<span>{{ v.note }}</span>{% endif %}{% if v.book and cat.bySlug[v.book] %}<a class="textlink" href="/books/{{ v.book }}/">See the book</a>{% endif %}</figcaption>
       </figure>
     {%- endfor %}
     </div>
   </div>
 </section>
-<section class="band white">
-  <div class="wrap media-cols">
-    <div id="watch">
-      <div class="band-head"><div><h2>Watch</h2><p class="band-note">The newest books with video.</p></div></div>
-      <ul class="listen-list">
-      {%- for b in withVideo %}{% set n = (b.videos | ytOnly).length %}
-        <li><a href="/books/{{ b.slug }}/#conversation"><span class="ll-cover"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %}>{% if b.cover %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endif %}</span><span><strong>{{ b.title }}</strong><em>{{ b.author }}</em><small>{{ n }} video{% if n != 1 %}s{% endif %}</small></span></a></li>
-      {%- endfor %}
-      </ul>
-    </div>
-    <div id="listen">
-      <div class="band-head"><div><h2>Listen</h2><p class="band-note">The newest books with a radio interview or podcast episode.</p></div></div>
-      <ul class="listen-list">
-      {%- for b in withAudio %}
-        <li><a href="/books/{{ b.slug }}/#conversation"><span class="ll-cover"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %}>{% if b.cover %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endif %}</span><span><strong>{{ b.title }}</strong><em>{{ b.author }}</em><small>{{ b.audio.length }} recording{% if b.audio.length != 1 %}s{% endif %}</small></span></a></li>
-      {%- endfor %}
-      </ul>
+<section class="band white" id="watch" aria-labelledby="h-watch">
+  <div class="wrap">
+    <div class="band-head"><div><h2 id="h-watch">Watch</h2><p class="band-note">The newest books with a video interview.</p></div><a class="textlink" href="/books/?more=media">Every book with an interview</a></div>
+    <div class="talk-grid">
+    {%- for b in withVideo %}{% set vids = b.videos | ytOnly %}
+      <figure class="video talk">
+        {% set yid = vids[0].id %}{% set ytTitle = b.title %}{% include "yt.njk" %}
+        <figcaption><a class="talk-book" href="/books/{{ b.slug }}/#conversation"><img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async"><span><strong>{{ b.title }}</strong><em>{{ b.author }}</em>{% if vids.length > 1 %}<small>{{ vids.length }} videos on the book’s page</small>{% endif %}</span></a></figcaption>
+      </figure>
+    {%- endfor %}
     </div>
   </div>
-  <div class="wrap"><p class="caption"><a class="textlink" href="/books/?more=media">Every book with an interview, in the catalog →</a></p></div>
 </section>
+<section class="band" id="listen" aria-labelledby="h-listen">
+  <div class="wrap">
+    <div class="band-head"><div><h2 id="h-listen">Listen</h2><p class="band-note">The newest books with a radio interview or podcast episode.</p></div></div>
+    {%- set row = withAudio %}{% set rowLabel = "Books with audio" %}
+    {% include "shelfrow.njk" %}
+  </div>
+</section>
+{%- set courses = [] %}{% for pg in pages %}{% if pg.group == "Media" %}{% set courses = (courses.push(pg), courses) %}{% endif %}{% endfor %}
+{%- if courses.length %}
+<section class="band white" id="courses" aria-labelledby="h-courses">
+  <div class="wrap">
+    <div class="band-head"><h2 id="h-courses">Courses and Workshops</h2></div>
+    <div class="course-grid">
+    {%- for pg in courses %}{% set yid = pg.html | firstYt %}{% set im = pg.html | firstImg %}
+      <a class="course" href="{{ pg.route }}">
+        <span class="course-pic">{% if yid %}<img src="https://i.ytimg.com/vi/{{ yid }}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">{% elif im %}<img class="contain" src="{{ im }}" alt="" loading="lazy" decoding="async">{% endif %}</span>
+        <strong>{{ pg.title }}</strong>
+      </a>
+    {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
 <section class="band harbor">
   <div class="wrap two-col">
     <div>
-      <p class="kicker">WCAT Radio and TV</p>
-      <h2>More than a hundred programs. Thousands of episodes.</h2>
-      <p>WCAT Radio, a Catholic internet radio station, has been En Route’s broadcast partner since 2016. Every author does at least one interview there.</p>
+      <h2>WCAT Radio &amp; TV</h2>
+      <p>WCAT Radio, a Catholic internet radio station, has been En Route’s broadcast partner since 2016, with more than a hundred programs and thousands of episodes. Every author does at least one interview there.</p>
       <div class="hero-actions"><a class="btn brass" href="/radio/">About WCAT Radio</a><a class="btn ghost" href="{{ site.wcat }}" rel="noopener">Listen at wcatradio.com</a></div>
     </div>
     <img src="/images/header.jpg" alt="Driftwood and an open book on a beach, with En Route’s motto, Make the time" width="1920" height="900" loading="lazy">

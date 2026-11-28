@@ -41,10 +41,19 @@ crumbs: [{ name: "About", url: "/about/" }]
   </div>
 </section>
 
+{%- if about.glance %}
+<section class="glance-strip" aria-label="{{ about.glance.heading }}">
+  <dl class="wrap">
+  {%- for g in about.glance.items %}
+    <div><dt>{{ g.label }}</dt><dd>{{ g.value | fill({ titles: catalog.titles, people: (catalog.people | roundDown(10)), languages: catalog.languages }) }}</dd></div>
+  {%- endfor %}
+  </dl>
+</section>
+{%- endif %}
+
 <section class="band harbor model-band" id="model" aria-labelledby="h-model">
   <div class="wrap model">
     <div>
-      <p class="kicker">{{ about.model.kicker }}</p>
       <h2 id="h-model">{{ about.model.heading }}</h2>
       <div class="prose">{{ about.model.body | md | safe }}</div>
       <div class="hero-actions"><a class="btn brass" href="/submissions/">For authors</a><a class="btn ghost" href="/institutions/">For institutions</a></div>
@@ -59,7 +68,7 @@ crumbs: [{ name: "About", url: "/about/" }]
 
 <section class="band white" id="recognition" aria-labelledby="h-recog">
   <div class="wrap">
-    <div class="band-head"><div><h2 id="h-recog">Awards and recognition</h2><p class="band-note">{{ about.recognitionNote }}</p></div><a class="textlink" href="/awards/">Award-winning books →</a></div>
+    <div class="band-head"><div><h2 id="h-recog">Recognition</h2><p class="band-note">{{ about.recognitionNote }}</p></div><a class="textlink" href="/awards/">Award-winning books</a></div>
     <div class="recog-cards">
     {%- for r in about.recognition %}
       <div class="recog">
@@ -82,7 +91,7 @@ crumbs: [{ name: "About", url: "/about/" }]
       <p class="kicker">{{ about.itest.kicker }}</p>
       <h2 id="h-itest">{{ about.itest.heading }}</h2>
       <p class="itest-text">{{ about.itest.text }}</p>
-      <div class="hero-actions">{% for l in about.itest.links %}<a class="btn{% if not loop.first %} ghost{% endif %}" href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% endfor %}{% if fcol %}<a class="textlink" href="/collections/{{ fcol.slug }}/">Faith and science reading list →</a>{% endif %}</div>
+      <div class="hero-actions">{% for l in about.itest.links %}<a class="btn{% if not loop.first %} ghost{% endif %}" href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% endfor %}{% if fcol %}<a class="textlink" href="/collections/{{ fcol.slug }}/">Faith and science reading list</a>{% endif %}</div>
     </div>
     <aside class="facts" aria-label="ITEST at a glance">
       <dl>{% for f in about.itest.facts %}<dt>{{ f.label }}</dt><dd>{{ f.value }}</dd>{% endfor %}</dl>
@@ -122,7 +131,7 @@ crumbs: [{ name: "About", url: "/about/" }]
 <section class="band paths-band" aria-label="For authors and institutions">
   <div class="wrap paths">
   {%- for p in home.paths %}
-    <a class="path" href="{{ p.url }}"><span class="kicker">{{ p.kicker }}</span><h2>{{ p.heading }}</h2><p>{{ p.text }}</p><span class="textlink">{{ p.label }} →</span></a>
+    <a class="path" href="{{ p.url }}"><span class="kicker">{{ p.kicker }}</span><h2>{{ p.heading }}</h2><p>{{ p.text }}</p><span class="textlink">{{ p.label }}</span></a>
   {%- endfor %}
   </div>
 </section>

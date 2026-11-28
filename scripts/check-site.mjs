@@ -23,9 +23,23 @@ const mk = async (w,h,mobile=false)=>{ const ctx=await browser.newContext({viewp
   ok("author suggestions", await page.locator("#qs-panel .qs-row.person").count()>=1);
   await page.keyboard.press("Escape");
   // dropdown
-  await page.hover(".nav-list > li:first-child > a"); await page.waitForTimeout(350);
+  await page.hover(".nav-list > li:first-child > .nav-top"); await page.waitForTimeout(350);
   ok("books menu opens on hover", await page.locator("#sub-books").evaluate(e=>getComputedStyle(e).visibility)==="visible");
   await page.mouse.move(700,600); await page.waitForTimeout(300);
+  // a menu label opens its menu and never leaves the page
+  await page.click('.nav-top[aria-controls="sub-about"]'); await page.waitForTimeout(250);
+  ok("About label opens the menu without leaving the page", /\/$/.test(new URL(page.url()).pathname) && new URL(page.url()).pathname==="/" && await page.locator('.nav-top[aria-controls="sub-about"]').getAttribute("aria-expanded")==="true" && await page.locator("#sub-about a").first().isVisible());
+  ok("the About page is the first link in its menu", (await page.locator("#sub-about a").first().getAttribute("href"))==="/about/");
+  await page.keyboard.press("Escape"); await page.mouse.move(700,600); await page.waitForTimeout(250);
+  // hero stage
+  const st0=await page.locator("[data-stage-title]").innerText(); const tone0=await page.locator("[data-stage]").evaluate(e=>e.style.getPropertyValue("--tone"));
+  await page.locator(".stage-pick").nth(2).click(); await page.waitForTimeout(1300);
+  const st1=await page.locator("[data-stage-title]").innerText(); const tone1=await page.locator("[data-stage]").evaluate(e=>e.style.getPropertyValue("--tone"));
+  ok("stage switches book and colour", st1!==st0 && tone1!==tone0 && /\/books\//.test(await page.locator(".stage-cover").getAttribute("href")), st0+" -> "+st1);
+  ok("stage stays on the homepage", new URL(page.url()).pathname==="/");
+  // video poster becomes a player
+  const yt=page.locator(".talks a.yt").first(); await yt.scrollIntoViewIfNeeded(); await yt.click(); await page.waitForTimeout(300);
+  ok("video poster loads the player on play", await page.locator(".talks .yt.playing iframe").count()===1);
   // spine peek + reshuffle
   const sp=page.locator(".spine").nth(5); await sp.scrollIntoViewIfNeeded(); await sp.hover(); await page.waitForTimeout(400);
   ok("spine peek shows", await page.locator(".spine-peek").isVisible());
@@ -90,12 +104,41 @@ const mk = async (w,h,mobile=false)=>{ const ctx=await browser.newContext({viewp
   // authors filter
   await page.goto(O+"/authors/",{waitUntil:"domcontentloaded"}); await page.fill("#af","chervin"); await page.waitForTimeout(200);
   ok("author directory filter", await page.locator(".authors a:visible").count()>=1 && await page.locator(".authors a:visible").count()<6, (await page.locator(".authors a:visible").count())+" visible");
+  await page.fill("#af",""); await page.waitForTimeout(200);
+  ok("directory shows one letter at a time", await page.locator(".az-group:visible").count()===1, (await page.locator(".az-group:visible").count())+" groups");
+  await page.click('.az a[data-letter="K"]'); await page.waitForTimeout(150);
+  ok("letter tab switches the group", await page.locator(".az-group:visible h3").innerText()==="K");
+  await page.click('.az a[data-letter="*"]'); await page.waitForTimeout(150);
+  ok("All shows every letter", await page.locator(".az-group:visible").count()>20);
+  ok("book counts are written out", /\d+ books?$/.test((await page.locator(".authors a:visible .ct").first().innerText()).trim()));
   // institutions calculator
   await page.goto(O+"/institutions/",{waitUntil:"domcontentloaded"}); await page.fill("#ship-n","30"); await page.waitForTimeout(100);
   ok("shipping lookup", (await page.locator("[data-ship-out]").innerText())==="$35", await page.locator("[data-ship-out]").innerText());
   // contact prefill
-  await page.goto(O+"/contact/?topic=order&book=To%20His%20Face",{waitUntil:"domcontentloaded"});
-  ok("contact prefill", (await page.locator('select[name="topic"]').inputValue())==="order" && /To His Face/.test(await page.locator("textarea").inputValue()));
+  await page.goto(O+"/contact/?topic=buy&book=engaged",{waitUntil:"domcontentloaded"}); await page.waitForTimeout(900);
+  ok("contact prefill names the book", (await page.locator('select[name="topic"]').inputValue())==="buy" && /Today We Became Engaged/.test(await page.locator("textarea").inputValue()), await page.locator("textarea").inputValue());
+  // rebuilt pages from the old site
+  await page.goto(O+"/ai-policy/",{waitUntil:"domcontentloaded"});
+  ok("AI policy is a page on this site", /Artificial Intelligence Usage Policy/.test(await page.locator("h1").innerText()) && await page.locator(".doc-toc a").count()>=5);
+  await page.goto(O+"/aiusagepolicy/",{waitUntil:"load"}); await page.waitForURL(/\/ai-policy\/$/,{timeout:5000}).catch(()=>{});
+  ok("old AI policy address redirects here", /\/ai-policy\/$/.test(page.url()), page.url());
+  await page.goto(O+"/submissions/",{waitUntil:"domcontentloaded"});
+  ok("no link on For Authors leaves for an old-site page", await page.locator('main a[href^="http"][href*="enroutebooksandmedia.com"]:not([href*="wp-content"])').count()===0);
+  // manuscript form
+  await page.setInputFiles("#ms-file",{name:"notes.txt",mimeType:"text/plain",buffer:Buffer.from("x")}); await page.waitForTimeout(150);
+  ok("manuscript form refuses a non-Word file", /not a Word document/.test(await page.locator("[data-ms-status]").innerText()));
+  await page.setInputFiles("#ms-file",{name:"my-book.docx",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",buffer:Buffer.alloc(40000)}); await page.waitForTimeout(150);
+  ok("manuscript form accepts a Word file", /my-book\.docx \(39 KB\)/.test(await page.locator("[data-drop-name]").innerText()), await page.locator("[data-drop-name]").innerText());
+  await page.setInputFiles("#ms-file",{name:"big.docx",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",buffer:Buffer.alloc(6*1048576)}); await page.waitForTimeout(150);
+  ok("manuscript form explains the size limit", /more than this form can carry/.test(await page.locator("[data-ms-status]").innerText()));
+  // chaplet
+  await page.goto(O+"/divine-mercy-chaplet/",{waitUntil:"domcontentloaded"});
+  await page.click("[data-next]"); ok("chaplet begins", /Opening prayer/.test(await page.locator("[data-prayer-name]").innerText()));
+  for (let k=0;k<4;k++) await page.click("[data-next]");
+  ok("chaplet advances to the Creed", /Creed/.test(await page.locator("[data-prayer-name]").innerText()), await page.locator("[data-prayer-name]").innerText());
+  await page.locator('[data-bead="d3b4"]').click();
+  ok("tapping a bead jumps to it", /Decade 3 of 5, bead 4 of 10/.test(await page.locator("[data-prayer-count]").innerText()), await page.locator("[data-prayer-count]").innerText());
+  ok("chaplet has 62 steps", await page.locator("[data-prayer-list] li").count()===62, (await page.locator("[data-prayer-list] li").count())+"");
   // legacy redirect + 404 guess
   await page.goto(O+"/tohisface/",{waitUntil:"load"}); await page.waitForURL(/\/books\/tohisface\/$/,{timeout:5000}).catch(()=>{});
   ok("legacy address redirects", /\/books\/tohisface\/$/.test(page.url()), page.url());
@@ -109,18 +152,23 @@ const mk = async (w,h,mobile=false)=>{ const ctx=await browser.newContext({viewp
   await page.goto(O+"/",{waitUntil:"domcontentloaded"});
   await page.click(".menu-btn"); await page.waitForTimeout(250);
   ok("mobile menu opens", await page.locator(".nav").isVisible());
-  await page.click(".nav-list > li:first-child .sub-toggle"); await page.waitForTimeout(200);
-  ok("mobile submenu opens", await page.locator("#sub-books").isVisible());
+  await page.click('.nav-top[aria-controls="sub-about"]'); await page.waitForTimeout(200);
+  ok("mobile: tapping About opens its menu and stays put", await page.locator("#sub-about").isVisible() && new URL(page.url()).pathname==="/");
+  await page.click('.nav-top[aria-controls="sub-books"]'); await page.waitForTimeout(200);
+  ok("mobile submenu opens", await page.locator("#sub-books").isVisible() && !(await page.locator("#sub-about").isVisible()));
   await page.click(".menu-btn"); await page.click(".search-btn"); await page.waitForTimeout(250);
   ok("mobile search opens", await page.locator("#qs-input").isVisible());
   await page.fill("#qs-input","mary"); await page.waitForSelector("#qs-panel:not([hidden]) .qs-row");
   const sw=await page.evaluate(()=>document.documentElement.scrollWidth); ok("no sideways scroll on home", sw<=390, "scrollWidth "+sw);
+  await page.keyboard.press("Escape"); await page.click(".search-btn").catch(()=>{}); await page.waitForTimeout(200);
+  const spine=page.locator(".spine").nth(2); await spine.scrollIntoViewIfNeeded(); await spine.tap(); await page.waitForTimeout(300);
+  ok("mobile: first tap on a spine shows its cover and a link", new URL(page.url()).pathname==="/" && await page.locator(".spine-peek.touch a").isVisible());
   await page.goto(O+"/books/",{waitUntil:"domcontentloaded"}); await page.waitForSelector(".catalog.ready");
   await page.click(".filters-open"); await page.waitForTimeout(350);
   ok("filter drawer opens", await page.locator(".filters").evaluate(e=>getComputedStyle(e).visibility)==="visible");
   await page.check('[data-facet="subject"] input[value="Poetry"]'); await page.click(".filters-close"); await page.waitForTimeout(350);
   ok("drawer filter applies", /^33 titles of 800/.test(await page.locator("#count").innerText()), await page.locator("#count").innerText());
-  for (const u of ["/books/","/books/tohisface/","/authors/","/authors/james-keating/","/series/your-faith-has-saved-you/","/collections/","/about/","/submissions/","/institutions/","/media/","/radio/","/contact/","/list/","/free/","/new/","/awards/","/category/philosophy/"]) {
+  for (const u of ["/books/","/books/tohisface/","/authors/","/authors/james-keating/","/series/your-faith-has-saved-you/","/collections/","/about/","/submissions/","/institutions/","/media/","/radio/","/contact/","/list/","/free/","/new/","/awards/","/category/philosophy/","/series/","/ai-policy/","/divine-mercy-chaplet/","/academic/","/privacy/","/audio/marrying-the-rosary/","/courses/the-new-media-and-religious-life/","/books/storyofhacs/","/books/10steps/","/authors/mary-kloska/"]) {
     await page.goto(O+u,{waitUntil:"domcontentloaded"}); await page.waitForTimeout(250);
     const w=await page.evaluate(()=>document.documentElement.scrollWidth); if (w>390) { const who=await page.evaluate(()=>{ const out=[]; for (const el of document.querySelectorAll("body *")) { const r=el.getBoundingClientRect(); if (r.right>392 && r.width>0 && getComputedStyle(el).position!=="fixed") { out.push(el.tagName+"."+String(el.className).slice(0,40)+" "+Math.round(r.right)); if(out.length>4) break; } } return out; }); ok("no sideways scroll "+u, false, "scrollWidth "+w+" :: "+who.join(" ; ")); } else ok("no sideways scroll "+u, true);
   }

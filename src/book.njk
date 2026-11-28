@@ -7,8 +7,8 @@ pagination:
 permalink: "/books/{{ b.slug }}/"
 ogType: book
 eleventyComputed:
-  title: "{{ b.fullTitle }}{% if b.author %}, by {{ b.author }}{% endif %}"
-  description: "{{ (b.blurb or b.fullTitle) | clip(158) }}"
+  title: "{{ b.fullTitle | safe }}"
+  description: "{{ ((b.blurb | clip(158)) if b.blurb else (b.fullTitle ~ (', by ' ~ b.author if b.author else '') ~ '. Published by En Route Books and Media.')) | safe }}"
   ogImage: "{{ b.cover.src if b.cover else '' }}"
   lang: "{{ b.lang }}"
 ---
@@ -20,7 +20,7 @@ eleventyComputed:
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Books","item":"{{ site.url }}/books/"}{% if b.subjects.length %},{"@type":"ListItem","position":2,"name":{{ b.subjects[0] | dump | safe }},"item":"{{ site.url }}/category/{{ cat.subjectSlug[b.subjects[0]] }}/"}{% endif %},{"@type":"ListItem","position":{{ 3 if b.subjects.length else 2 }},"name":{{ b.title | dump | safe }},"item":"{{ site.url }}/books/{{ b.slug }}/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","@id":"{{ site.url }}/books/{{ b.slug }}/#book","name":{{ b.fullTitle | dump | safe }},"url":"{{ site.url }}/books/{{ b.slug }}/"{% if b.blurb %},"description":{{ b.blurb | dump | safe }}{% endif %}{% if b.cover %},"image":{{ b.cover.src | dump | safe }}{% endif %},"inLanguage":"{{ b.lang }}"{% for cr in b.credits %}{% if cr.role in ["author","with","editor","translator","illustrator"] %},"{{ "author" if cr.role == "with" else cr.role }}":[{% for p in cr.people %}{"@type":"{{ 'Organization' if cat.person[p.slug].org else 'Person' }}","name":{{ cat.person[p.slug].name | dump | safe }}{% if cat.person[p.slug].listed %},"url":"{{ site.url }}/authors/{{ p.slug }}/"{% endif %}}{% if not loop.last %},{% endif %}{% endfor %}]{% endif %}{% endfor %},"publisher":{"@type":"Organization","name":"En Route Books and Media","url":"{{ site.url }}/"}{% if isbns.length %},"isbn":"{{ isbns[0].isbn }}"{% endif %}{% if b.award %},"award":{{ b.award | dump | safe }}{% endif %}{% if b.subjects.length %},"genre":{{ b.subjects | dump | safe }}{% endif %}{% set offers = [] %}{% for f in b.formats %}{% if f.price and (f.price | priceNum) %}{% set offers = (offers.push(f), offers) %}{% endif %}{% endfor %}{% if offers.length %},"offers":[{% for f in offers %}{"@type":"Offer","name":{{ f.label | dump | safe }},"price":"{{ f.price | priceNum }}","priceCurrency":"USD","availability":"https://schema.org/InStock","url":{{ f.url | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]{% endif %}}</script>
 
-<article class="book-page-wrap" data-book="{{ { s: b.slug, t: b.title, a: b.author, c: ((b.cover.sm or b.cover.src) if b.cover else ''), h: b.tone } | dump }}">
+<article class="book-page-wrap"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %} data-book="{{ { s: b.slug, t: b.title, a: b.author, c: ((b.cover.sm or b.cover.src) if b.cover else ''), h: b.tone } | dump }}">
 <div class="wrap book-page">
   <div class="side">
     <div class="cover-frame"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %}>
@@ -38,7 +38,7 @@ eleventyComputed:
           <ul>{% for f in r.items %}<li><a href="{{ f.url }}" rel="noopener">{{ f.note or f.label }}</a></li>{% endfor %}</ul>
         </details>
         {%- else %}{% set f = r.f %}
-        <a class="fmt{% if loop.first %} primary{% endif %}" href="{{ f.url }}" rel="noopener" data-out="{{ f.type }}"><span class="fmt-name">{{ f.label }}{% if f.note %}<small>{{ f.note }}</small>{% endif %}</span><span class="fmt-meta">{% if f.price %}{{ f.price }}{% endif %}{% if f.price and f.store %} · {% endif %}{{ f.store }}</span></a>
+        <a class="fmt{% if loop.first %} primary{% endif %}" href="{{ f.url }}"{% if f.url[0] != "/" %} rel="noopener"{% endif %} data-out="{{ f.type }}"><span class="fmt-name">{{ f.label }}{% if f.note %}<small>{{ f.note }}</small>{% endif %}</span><span class="fmt-meta">{% if f.price %}<b>{{ f.price }}</b>{% endif %}{% if f.store %}{% if f.type == "direct" %}{{ f.store }}{% else %} on {{ f.store }}{% endif %}{% endif %}</span></a>
         {%- endif %}
       {%- endfor %}
       </div>
@@ -47,10 +47,11 @@ eleventyComputed:
       <a class="btn ghost block" href="#mc-email">Tell me when it’s out</a>
       {%- else %}
       <p class="buy-note">This title has no online purchase link at present.</p>
-      <a class="btn block" href="/contact/?topic=order&amp;book={{ b.fullTitle | urlencode }}">Ask En Route about this title</a>
+      <a class="btn block" href="/contact/?topic=buy&amp;book={{ b.slug }}">Ask En Route about this title</a>
       {%- endif %}
       {%- set anyPrice = false %}{% for f in b.formats %}{% if f.price %}{% set anyPrice = true %}{% endif %}{% endfor %}
       {%- if b.price and not anyPrice %}<p class="price-line">{{ b.price }}</p>{% endif %}
+      {%- if anyPrice %}<p class="price-note">Prices as listed by En Route. The retailer’s price may differ.</p>{% endif %}
       {%- if b.intl.length %}
       <details class="intl"><summary>Buying outside the United States</summary>
         <ul>{% for f in b.intl %}<li><a href="{{ f.url }}" rel="noopener">{{ f.label }}, {{ f.region }}</a><span>{{ f.store }}{% if f.note %} · {{ f.note }}{% endif %}</span></li>{% endfor %}</ul>
@@ -70,6 +71,7 @@ eleventyComputed:
       {%- set fnames = b.formats | formatNames %}{% if fnames.length %}<dt>Formats</dt><dd>{{ fnames | join(", ") }}</dd>{% endif %}
       {%- for i in isbns %}<dt>ISBN{% if isbns.length > 1 %} <small>({{ i.label | lower }})</small>{% endif %}</dt><dd>{{ i.isbn }}</dd>{% endfor %}
       <dt>Publisher</dt><dd>En Route Books and Media</dd>
+      {%- if imprints.enabled and ([b] | inSection(imprints.academic)).length %}<dt>Imprint</dt><dd><a href="/academic/">{{ imprints.academic.imprintName }}</a></dd>{% endif %}
     </dl>
   </div>
 
@@ -105,7 +107,7 @@ eleventyComputed:
     </section>
     {%- if (b.desc | textlen) > 1900 %}<button class="more-btn" type="button" data-expand="about-book" aria-expanded="false">Read the full description</button>{% endif %}
     {%- else %}
-    <section class="prose" id="about-book"><p>The full description for this title is on <a href="{{ b.legacy }}">its page at enroutebooksandmedia.com</a>.</p></section>
+    <section class="prose" id="about-book"><p>A description of this title has not been posted yet. <a href="/contact/?topic=buy&amp;book={{ b.slug }}">Ask En Route about it</a>.</p></section>
     {%- endif %}
 
     {%- if b.editions.length %}
@@ -135,7 +137,7 @@ eleventyComputed:
         {%- if part.photo %}<a class="bio-photo" href="/authors/{{ part.person }}/" tabindex="-1" aria-hidden="true"><img src="{{ part.photo }}" alt="" width="480" height="480" loading="lazy" decoding="async"></a>{% endif %}
         <div class="bio-text{% if (part.html | textlen) > 1100 %} clamp{% endif %}" id="bio-{{ si }}-{{ loop.index }}">{{ part.html | safe }}</div>
         {%- if (part.html | textlen) > 1100 %}<button class="more-btn" type="button" data-expand="bio-{{ si }}-{{ loop.index }}" aria-expanded="false">Read more</button>{% endif %}
-        {%- if part.person and cat.person[part.person].listed and cat.person[part.person].count > 1 %}<p class="bio-link"><a class="textlink" href="/authors/{{ part.person }}/">All {{ cat.person[part.person].count }} titles from {{ part.name | firstName }} →</a></p>{% elif part.person and cat.person[part.person].listed %}<p class="bio-link"><a class="textlink" href="/authors/{{ part.person }}/">{{ part.name | firstName }}’s author page →</a></p>{% endif %}
+        {%- if part.person and cat.person[part.person].listed and cat.person[part.person].count > 1 %}<p class="bio-link"><a class="textlink" href="/authors/{{ part.person }}/">All {{ cat.person[part.person].count }} books with {{ part.name | firstName }}</a></p>{% elif part.person and cat.person[part.person].listed %}<p class="bio-link"><a class="textlink" href="/authors/{{ part.person }}/">{{ part.name | firstName }}’s author page</a></p>{% endif %}
       </div>
       {%- endfor %}
       {%- endfor %}
@@ -159,7 +161,7 @@ eleventyComputed:
       {%- if yt.length %}
       <div class="videos book-videos">
       {%- for v in yt %}
-        <figure class="video{% if loop.index > 2 %} extra{% endif %}"{% if loop.index > 2 %} hidden{% endif %}><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="{{ v.title or ('Video about ' ~ b.title) }}" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div>{% if v.title %}<figcaption>{{ v.title }}</figcaption>{% endif %}</figure>
+        <figure class="video{% if loop.index > 2 %} extra{% endif %}"{% if loop.index > 2 %} hidden{% endif %}>{% set yid = v.id %}{% set ytTitle = v.title or b.title %}{% include "yt.njk" %}{% if v.title %}<figcaption>{{ v.title }}</figcaption>{% endif %}</figure>
       {%- endfor %}
       </div>
       {%- if yt.length > 2 %}<button class="more-btn" type="button" data-reveal="conversation" data-target=".video.extra" aria-expanded="false">Show {{ yt.length - 2 }} more video{% if yt.length - 2 != 1 %}s{% endif %}</button>{% endif %}
@@ -213,14 +215,14 @@ eleventyComputed:
 </article>
 {%- if b.formats.length and not rows[0].group %}
 <div class="buybar" data-buybar hidden>
-  <div class="wrap"><span class="bb-title">{{ b.title }}</span><a class="btn brass small" href="{{ b.formats[0].url }}" rel="noopener">{{ b.formats[0].label }}{% if b.formats[0].price %} · {{ b.formats[0].price }}{% endif %}</a>{% if b.formats.length > 1 %}<a class="btn ghost small" href="#buy">All {{ b.formats.length }} formats</a>{% endif %}</div>
+  <div class="wrap"><span class="bb-title">{{ b.title }}</span><a class="btn brass small" href="{{ b.formats[0].url }}" rel="noopener">{{ b.formats[0].label }}{% if b.formats[0].price %}, {{ b.formats[0].price }}{% endif %}</a>{% if b.formats.length > 1 %}<a class="btn ghost small" href="#buy">All {{ b.formats.length }} formats</a>{% endif %}</div>
 </div>
 {%- endif %}
 
 {%- if ser %}
 <section class="band paper-2 series-strip">
   <div class="wrap">
-    <div class="band-head"><div><p class="kicker">Series</p><h2>{{ ser.name }}</h2></div><a class="textlink" href="/series/{{ ser.slug }}/">See the series →</a></div>
+    <div class="band-head"><div><p class="kicker">Series</p><h2>{{ ser.name }}</h2></div><a class="textlink" href="/series/{{ ser.slug }}/">See the series</a></div>
     <div class="books">{% for o in ser.books | pick(cat.bySlug) %}{% if o.slug != b.slug %}{% set b = o %}{% include "bookcard.njk" %}{% endif %}{% endfor %}</div>
   </div>
 </section>
@@ -232,8 +234,8 @@ eleventyComputed:
 {%- if more.length %}
 <section class="band white">
   <div class="wrap">
-    <div class="band-head"><h2>More from {{ lead.name | firstName }}</h2><a class="textlink" href="/authors/{{ lead.slug }}/">All {{ lead.count }} titles →</a></div>
-    {%- set row = more | limit(12) %}{% set rowLabel = "More from " ~ lead.name %}{% set shown = row | slugs %}
+    <div class="band-head"><h2>{{ lead | roleHeading(b.slug) }}</h2><a class="textlink" href="/authors/{{ lead.slug }}/">All {{ lead.count }} books</a></div>
+    {%- set row = more | limit(12) %}{% set rowLabel = "More from " ~ lead.plain %}{% set shown = row | slugs %}
     {% include "shelfrow.njk" %}
   </div>
 </section>
@@ -245,7 +247,7 @@ eleventyComputed:
 {%- if rel.length %}
 <section class="band">
   <div class="wrap">
-    <div class="band-head"><h2>More in {{ b.subjects[0] }}</h2><a class="textlink" href="/category/{{ cat.subjectSlug[b.subjects[0]] }}/">Browse the subject →</a></div>
+    <div class="band-head"><h2>More in {{ b.subjects[0] }}</h2><a class="textlink" href="/category/{{ cat.subjectSlug[b.subjects[0]] }}/">Browse the subject</a></div>
     {%- set row = rel %}{% set rowLabel = "More in " ~ b.subjects[0] %}
     {% include "shelfrow.njk" %}
   </div>

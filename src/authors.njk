@@ -1,46 +1,49 @@
 ---
 layout: base.njk
-title: Authors
+title: Our Authors
 permalink: /authors/
-description: "Every En Route author, editor, translator, and illustrator, by last name."
+description: "The authors, editors, translators, and illustrators of En Route Books and Media: scholars, clergy, poets, novelists, and writers publishing their first books."
 crumbs: [{ name: "Authors", url: "/authors/" }]
 ---
 {%- set listed = [] %}{% for p in people %}{% if p.listed %}{% set listed = (listed.push(p), listed) %}{% endif %}{% endfor %}
-<div class="wrap page-head"><h1>Authors</h1><p class="lede">Scholars, clergy, poets, and emerging writers. {{ listed.length }} in all, by last name.</p></div>
+<div class="wrap page-head"><h1>Our Authors</h1><p class="lede">Scholars, clergy, poets, novelists, and writers publishing their first books. {{ listed.length }} in all.</p></div>
 
-<section class="band white" id="featured">
+<section class="band white" id="featured" aria-labelledby="h-featured">
   <div class="wrap">
-    <div class="band-head"><h2>Featured authors</h2></div>
-    <div class="people wide">
-    {%- for a in home.authors.people %}{% set p = cat.person[a.slug] %}{% if p %}{% set line = a.line %}{% include "personcard.njk" %}{% endif %}{% endfor %}
+    <div class="band-head"><h2 id="h-featured">Featured Authors</h2></div>
+    <div class="portrait-grid">
+    {%- for a in home.authors.people %}{% set p = cat.person[a.slug] %}{% if p %}{% set line = a.line %}{% include "portrait.njk" %}{% endif %}{% endfor %}
     </div>
   </div>
 </section>
 
-<section class="band paper-2" id="collections">
+<section class="band paper-2" id="collections" aria-labelledby="h-acol">
   <div class="wrap">
-    <div class="band-head"><div><h2>Author collections</h2><p class="band-note">Authors whose En Route books are gathered on one page.</p></div></div>
+    <div class="band-head"><div><h2 id="h-acol">Author Collections</h2><p class="band-note">Authors whose En Route books are gathered on one page.</p></div></div>
     <div class="set-cards">
     {%- for c in showcase.collections %}{% set p = cat.person[c.person] %}{% if p %}
-      <a class="set-card" href="/authors/{{ p.slug }}/">{% if p.photo %}<img src="{{ p.photo }}" alt="" width="480" height="480" loading="lazy">{% endif %}<span><strong>{{ c.name }}</strong><em>{{ p.count }} titles</em></span></a>
+      <a class="set-card" href="/authors/{{ p.slug }}/">
+        <span class="set-covers" aria-hidden="true">{% for b in p.books | pick(cat.bySlug) | hasCover | limit(4) %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
+        <span class="set-text">{% if p.photo %}<img src="{{ p.photo | replace('/images/authors/', '/images/authors/thumbs/') }}" alt="" width="96" height="96" loading="lazy">{% endif %}<span><strong>{{ c.name }}</strong><em>{{ p.count }} books</em></span></span>
+      </a>
     {%- endif %}{% endfor %}
     </div>
   </div>
 </section>
 
-<section class="band" id="directory">
+<section class="band" id="directory" aria-labelledby="h-dir">
   <div class="wrap">
-    <div class="band-head"><h2>Directory</h2></div>
+    <div class="band-head"><h2 id="h-dir">Author Directory</h2></div>
     {%- set letters = [] %}{% for a in listed %}{% if a.letter not in letters %}{% set letters = (letters.push(a.letter), letters) %}{% endif %}{% endfor %}
-    <div class="az-bar">
+    <div class="az-bar" data-az>
       <input class="az-filter" id="af" type="search" placeholder="Find an author by name" aria-label="Find an author by name" autocomplete="off">
-      <nav class="az" aria-label="Jump to letter">{% for l in letters %}<a href="#{{ l | replace('#','other') }}">{{ l }}</a>{% endfor %}</nav>
+      <nav class="az" aria-label="Choose a letter">{% for l in letters %}<a href="#{{ l | replace('#','other') }}" data-letter="{{ l | replace('#','other') }}">{{ l }}</a>{% endfor %}<a href="#directory" data-letter="*">All</a></nav>
     </div>
     {%- for l in letters %}
     <div class="az-group" id="{{ l | replace('#','other') }}">
       <h3>{{ l }}</h3>
       <div class="authors">
-      {%- for a in listed %}{% if a.letter == l %}<a href="/authors/{{ a.slug }}/" data-n="{{ (a.name ~ ' ' ~ (a.aliases | join(' '))) | lower }}">{% if a.photo %}<img class="mini" src="{{ a.photo | replace('/images/authors/', '/images/authors/thumbs/') }}" alt="" width="96" height="96" loading="lazy" decoding="async">{% else %}<span class="mini monogram" aria-hidden="true">{{ a.sort | truncate(1, true, "") }}</span>{% endif %}<span class="nm">{{ a.name }}</span><span class="ct">{{ a.count }}</span></a>{% endif %}{% endfor %}
+      {%- for a in listed %}{% if a.letter == l %}<a href="/authors/{{ a.slug }}/" data-n="{{ (a.name ~ ' ' ~ (a.aliases | join(' '))) | lower }}">{% if a.photo %}<img class="mini" src="{{ a.photo | replace('/images/authors/', '/images/authors/thumbs/') }}" alt="" width="96" height="96" loading="lazy">{% else %}<span class="mini monogram" aria-hidden="true">{{ a.sort | truncate(1, true, "") }}</span>{% endif %}<span class="nm">{{ a.name }}</span><span class="ct">{{ a.count }} book{% if a.count != 1 %}s{% endif %}</span></a>{% endif %}{% endfor %}
       </div>
     </div>
     {%- endfor %}

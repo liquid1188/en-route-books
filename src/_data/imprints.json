@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "academic": {
+    "imprintName": "En Route Academic",
+    "sectionName": "Academic Titles",
+    "lede": "Theology, philosophy, and the dialogue between faith and science, for scholars, students, seminaries, and libraries.",
+    "subjects": [
+      "Faith and Morals",
+      "Philosophy",
+      "Practical Theology",
+      "Faith and Science"
+    ],
+    "include": [],
+    "exclude": []
+  }
+}

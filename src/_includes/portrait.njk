@@ -1,0 +1,5 @@
+{#- One contributor as a portrait. Expects `p` (person) and optional `line`. -#}
+<a class="portrait" href="/authors/{{ p.slug }}/">
+  <span class="portrait-photo">{% if p.photo %}<img src="{{ p.photo }}" alt="" width="480" height="480" loading="lazy" decoding="async">{% else %}<span class="monogram" aria-hidden="true">{{ p.sort | truncate(1, true, "") }}</span>{% endif %}</span>
+  <strong>{{ p.name }}</strong>{% if line %}<span class="line">{{ line }}</span>{% endif %}
+</a>

@@ -9,46 +9,10 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
 // Top-level addresses this site uses itself. A legacy slug that matches one is skipped.
 const RESERVED = new Set(["books", "authors", "category", "collections", "series", "new", "awards", "free", "media", "radio", "about", "contact", "submissions", "institutions", "list", "admin", "css", "js", "images", "404.html", "sitemap.xml", "robots.txt", "search.json"]);
 
-// Pages on the current WordPress site that have a new home here.
-const PAGES = {
-  "wholesale": "/institutions/",
-  "ordering": "/institutions/",
-  "contact-us": "/contact/",
-  "free-downloads": "/free/",
-  "lastfling": "/free/#chervin",
-  "godalone": "/free/#chervin",
-  "spiritual-friendship": "/free/#chervin",
-  "called-by-name": "/free/#chervin",
-  "sixtoes": "/free/#chervin",
-  "spirituality": "/category/spirituality/",
-  "faith-morals": "/category/faith-and-morals/",
-  "faith-science": "/category/faith-and-science/",
-  "practicaltheology": "/category/practical-theology/",
-  "philosophy": "/category/philosophy/",
-  "whybecatholic": "/category/why-be-catholic/",
-  "mary-our-blessed-mother": "/category/mary-our-blessed-mother/",
-  "literary": "/category/literary-works/",
-  "poetry": "/category/poetry/",
-  "young-adult-fiction": "/category/young-adult-fiction/",
-  "childrens-books": "/category/childrens-books/",
-  "memoirs": "/category/biography-and-memoirs/",
-  "business-and-education": "/category/business-and-education/",
-  "category/children-s-books": "/category/childrens-books/",
-  "keating": "/authors/james-keating/",
-  "kucer": "/authors/peter-samuel-kucer/",
-  "francisetheredge": "/authors/francis-etheredge/",
-  "verschuuren": "/authors/gerard-verschuuren/",
-  "rondachervin": "/authors/ronda-chervin/",
-  "itest": "/about/#itest",
-  "fritsalbers": "/authors/frits-albers/",
-  "boland": "/authors/donald-boland/",
-  "billy": "/authors/dennis-billy/",
-  "dianneahern": "/authors/dianne-ahern/",
-  "rondachervincollection": "/authors/ronda-chervin/",
-  "other-titles-by-chervin": "/authors/ronda-chervin/",
-  "collections/frits-albers": "/authors/frits-albers/",
-  "collections/donald-boland": "/authors/donald-boland/",
-};
+// Pages of the old site that now live somewhere else here are listed under "moved" in scripts/catalog-sync/overrides.json,
+// and pages rebuilt here from WordPress are in pages.json. Both get a redirect from their old address.
+const OV = JSON.parse(fs.readFileSync(path.join(dir, "../../scripts/catalog-sync/overrides.json"), "utf8"));
+const PAGES = Object.fromEntries(Object.entries(OV.moved || {}).filter(([k]) => !k.startsWith("_")));
 
 export default function () {
   const legacy = read("legacy.json");
@@ -73,6 +37,7 @@ export default function () {
     out.push({ from: f, to, rel: "../".repeat(f.split("/").length) + to.slice(1) });
   };
   for (const [from, to] of Object.entries(PAGES)) add(from, to);
+  for (const pg of read("pages.json")) if (pg.old !== pg.route.replace(/^\/|\/$/g, "")) add(pg.old, pg.route);
   for (const [old, slug] of Object.entries(legacy.books)) {
     if (RESERVED.has(old.split("/")[0])) { skipped.push(old); continue; }
     add(old, `/books/${slug}/`);

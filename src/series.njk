@@ -6,8 +6,8 @@ pagination:
   alias: ser
 permalink: "/series/{{ ser.slug }}/"
 eleventyComputed:
-  title: "{{ ser.name }}"
-  description: "{{ ser.name }}{% if ser.by %}, by {{ ser.by }}{% endif %}: {{ ser.books.length }} volumes from En Route Books and Media."
+  title: "{{ ser.name | safe }}"
+  description: "{{ ser.name | safe }}{% if ser.by %}, by {{ ser.by | safe }}{% endif %}: {{ ser.books.length }} volumes from En Route Books and Media."
 ---
 {%- set vols = ser.books | pick(cat.bySlug) %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BookSeries","name":{{ ser.name | dump | safe }},"url":"{{ site.url }}/series/{{ ser.slug }}/","publisher":{"@type":"Organization","name":"En Route Books and Media"},"hasPart":[{% for b in vols %}{"@type":"Book","name":{{ b.fullTitle | dump | safe }},"url":"{{ site.url }}/books/{{ b.slug }}/"}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
@@ -25,7 +25,7 @@ eleventyComputed:
     <ol class="reading-list volumes{% if vols.length >= 3 %} text-only{% endif %}">
     {%- for b in vols %}
       <li>
-        {%- if vols.length < 3 %}<a class="rl-cover" href="/books/{{ b.slug }}/" data-slug="{{ b.slug }}" tabindex="-1" aria-hidden="true"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %}>{% if b.cover %}<img src="{{ b.cover.sm or b.cover.src }}"{% if b.cover.set %} srcset="{{ b.cover.set }}" sizes="150px"{% endif %} alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endif %}</a>{% endif %}
+        {%- if vols.length < 3 %}<a class="rl-cover" href="/books/{{ b.slug }}/" data-slug="{{ b.slug }}" tabindex="-1" aria-hidden="true"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %}>{% if b.cover %}<img src="{{ b.cover.sm or b.cover.src }}"{% if b.cover.set %} srcset="{{ b.cover.set }}" sizes="150px"{% endif %} alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% else %}<span class="rl-none">{{ b.title }}</span>{% endif %}</a>{% endif %}
         <div>
           <h2 class="h3"><a href="/books/{{ b.slug }}/">{{ b.title }}</a></h2>
           {%- if b.subtitle %}<p class="sub">{{ b.subtitle }}</p>{% endif %}
@@ -40,7 +40,7 @@ eleventyComputed:
 </section>
 <section class="band paper-2">
   <div class="wrap">
-    <div class="band-head"><h2>More series</h2><a class="textlink" href="/series/">All series →</a></div>
+    <div class="band-head"><h2>More series</h2><a class="textlink" href="/series/">All series</a></div>
     <div class="subject-chips">{% for s in series.items %}{% if s.slug != ser.slug %}<a href="/series/{{ s.slug }}/">{{ s.name }}</a>{% endif %}{% endfor %}</div>
   </div>
 </section>

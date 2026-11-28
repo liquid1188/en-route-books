@@ -5,9 +5,10 @@ permalink: /free/
 description: "En Route titles that are free to read, including several from co-founder Ronda Chervin."
 crumbs: [{ name: "Books", url: "/books/" }, { name: "Free books", url: "/free/" }]
 ---
-<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> Free</p><h1>Free books</h1><p class="lede">{{ free.lede }}</p></div>
+<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> Free</p><h1>Free Books</h1><p class="lede">{{ free.lede }}</p></div>
 <section class="band">
   <div class="wrap">
+    <h2 class="sr">Free to read</h2>
     <div class="books">
     {%- for b in cat.free %}{% set cardNote = "Free PDF" %}{% include "bookcard.njk" %}{% endfor %}
     </div>
@@ -20,7 +21,7 @@ crumbs: [{ name: "Books", url: "/books/" }, { name: "Free books", url: "/free/" 
       {%- if rc and rc.photo %}<img src="{{ rc.photo }}" alt="Ronda Chervin" width="480" height="480" loading="lazy">{% endif %}
       <h2 id="h-chervin">{{ free.chervin.heading }}</h2>
       <p>{{ free.chervin.text }}</p>
-      {%- if rc %}<a class="textlink" href="/authors/{{ rc.slug }}/">All {{ rc.count }} titles from Ronda Chervin →</a>{% endif %}
+      {%- if rc %}<a class="textlink" href="/authors/{{ rc.slug }}/">All {{ rc.count }} titles from Ronda Chervin</a>{% endif %}
     </div>
     <ul class="free-list">
     {%- for it in free.chervin.items %}
@@ -32,5 +33,11 @@ crumbs: [{ name: "Books", url: "/books/" }, { name: "Free books", url: "/free/" 
     {%- endfor %}
     </ul>
   </div>
-  <div class="wrap"><p class="caption">{{ free.more | replace("Virtual Divine Mercy Chaplet", '<a href="' ~ site.live ~ '/virtual-divine-mercy-chaplet/">Virtual Divine Mercy Chaplet</a>') | replace("Audio downloads", '<a href="' ~ site.live ~ '/audio-downloads/">Audio downloads</a>') | safe }}</p></div>
 </section>
+{%- if free.extras and free.extras.length %}
+<section class="doors" aria-label="More that is free">
+{%- for x in free.extras %}
+  <a class="door{% if loop.first %} harbor{% endif %}" href="{{ x.url }}"><h2>{{ x.title }}</h2><p>{{ x.text }}</p><span class="btn {% if loop.first %}brass{% else %}ghost{% endif %}">Open</span></a>
+{%- endfor %}
+</section>
+{%- endif %}

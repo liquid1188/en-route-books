@@ -1,0 +1,31 @@
+---
+layout: base.njk
+pagination:
+  data: pages
+  size: 1
+  alias: pg
+permalink: "{{ pg.route }}"
+eleventyComputed:
+  title: "{{ pg.title | safe }}"
+  description: "{{ (pg.lede or pg.html) | clip(155) | safe }}"
+---
+{#- A standing page carried over from the old site. The words are edited in WordPress and copied here by the sync. -#}
+<article class="doc">
+  <header class="wrap page-head doc-head">
+    {%- if pg.back %}<p class="kicker"><a href="{{ pg.back }}">{{ pg.group }}</a></p>{% endif %}
+    <h1>{{ pg.title }}</h1>
+    {%- if pg.lede %}<p class="lede">{{ pg.lede }}</p>{% endif %}
+  </header>
+  <div class="wrap doc-body{% if pg.toc.length %} has-toc{% endif %}">
+    {%- if pg.toc.length %}
+    <nav class="doc-toc" aria-label="On this page"><p>On this page</p><ol>{% for t in pg.toc %}<li><a href="#{{ t.id }}">{{ t.text }}</a></li>{% endfor %}</ol></nav>
+    {%- endif %}
+    <div class="doc-prose">
+      {{ pg.html | safe }}
+      {%- if pg.book and cat.bySlug[pg.book] %}{% set b = cat.bySlug[pg.book] %}
+      <aside class="doc-book"><a href="/books/{{ b.slug }}/" data-slug="{{ b.slug }}">{% if b.cover %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy">{% endif %}<span><small>The book</small><strong>{{ b.title }}</strong><em>{{ b.author }}</em></span></a></aside>
+      {%- endif %}
+      <p class="doc-updated">Last updated {{ pg.updated | monthYear }}.</p>
+    </div>
+  </div>
+</article>

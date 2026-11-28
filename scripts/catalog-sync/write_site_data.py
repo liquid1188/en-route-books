@@ -11,7 +11,7 @@ OV = json.load(open(here("overrides.json")))
 st = pickle.load(open("stage2.pkl", "rb"))
 P, books, ROLE_LABEL, ROLE_NOUN = st["P"], st["books"], st["ROLE_LABEL"], st["ROLE_NOUN"]
 featured = json.load(open(f"{REPO}/src/_data/featured.json"))
-PHOTO_SKIP = {"elsie-schwarz", "randal-mandock", "stephen-schwarz"}
+PHOTO_SKIP = set(OV.get("photoSkip", []))    # people whose only picture on the old site is not reliably of them
 UA = {"User-Agent": "Mozilla/5.0 (catalog sync for En Route redesign)"}
 
 # ---------------- photos ----------------
@@ -19,9 +19,11 @@ os.makedirs(f"{REPO}/src/images/authors", exist_ok=True)
 keep_files = set()
 for k, p in P.items():
     photo = ""
-    if p["_oldPhoto"]:
+    if p["slug"] in PHOTO_SKIP:
+        photo = ""
+    elif p["_oldPhoto"]:
         photo = p["_oldPhoto"]
-    elif p["slug"] not in PHOTO_SKIP:
+    else:
         new = f"photos_new/{p['slug']}.jpg"; dst = f"{REPO}/src/images/authors/{p['slug']}.jpg"
         if os.path.exists(new) and not (os.path.exists(dst) and filecmp.cmp(new, dst, shallow=False)):
             shutil.copy(new, dst)
@@ -280,6 +282,13 @@ people.sort(key=lambda p: (strip_accents(p["sort"]).lower(), strip_accents(p["pl
 SUBJECT_BLURB = {}
 counts = collections.Counter(s for r in final for s in r["subjects"])
 subjects = [{"name": n, "slug": re.sub(r"(^-|-$)", "", re.sub(r"[^a-z0-9]+", "-", re.sub(r"[’']", "", n.lower()))), "count": c} for n, c in sorted(counts.items())]
+
+# ---------------- last tidy-up ----------------
+import cleanup  # noqa: E402
+LINKS = cleanup.Links([r["slug"] for r in final], slug_by_wp, {k: v for k, v in OV.get("moved", {}).items() if not k.startswith("_")},
+                      {k: "/" + v["route"].strip("/") + "/" for k, v in OV.get("pages", {}).items() if isinstance(v, dict)},
+                      json.load(open("old_author_slugs.json")), [p["slug"] for p in people if p["listed"]], [s["slug"] for s in subjects])
+cleanup.run(final, people, LINKS)
 
 # ---------------- search index ----------------
 def fmt_codes(r):

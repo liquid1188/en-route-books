@@ -1,0 +1,53 @@
+{
+ "title": "The Divine Mercy Chaplet",
+ "lede": "Pray the chaplet bead by bead. Tap a bead, or use the button, and the prayer for that bead appears.",
+ "opening": [
+  {
+   "name": "Opening prayer",
+   "text": "You expired, Jesus, but the source of life gushed forth for souls, and the ocean of mercy opened up for the whole world. O Fount of Life, unfathomable Divine Mercy, envelop the whole world and empty Yourself out upon us."
+  },
+  {
+   "name": "O Blood and Water",
+   "times": 3,
+   "text": "O Blood and Water, which gushed forth from the Heart of Jesus as a fountain of Mercy for us, I trust in You!"
+  }
+ ],
+ "prayers": {
+  "ourfather": {
+   "name": "Our Father",
+   "text": "Our Father who art in heaven,\nHallowed be thy name.\nThy kingdom come.\nThy will be done\non earth as it is in heaven.\nGive us this day our daily bread,\nand forgive us our trespasses,\nas we forgive those who trespass against us,\nand lead us not into temptation,\nbut deliver us from evil."
+  },
+  "hailmary": {
+   "name": "Hail Mary",
+   "text": "Hail Mary, full of grace,\nthe Lord is with thee;\nblessed art thou amongst women,\nand blessed is the fruit of thy womb, Jesus.\nHoly Mary, Mother of God,\npray for us sinners,\nnow and at the hour of our death. Amen."
+  },
+  "creed": {
+   "name": "Apostles’ Creed",
+   "text": "I believe in God, the Father almighty,\ncreator of heaven and earth.\nI believe in Jesus Christ, God’s only Son, our Lord,\nwho was conceived by the Holy Spirit,\nborn of the Virgin Mary,\nsuffered under Pontius Pilate,\nwas crucified, died, and was buried;\nhe descended to the dead.\nOn the third day he rose again;\nhe ascended into heaven,\nhe is seated at the right hand of the Father,\nand he will come to judge the living and the dead.\nI believe in the Holy Spirit,\nthe holy catholic Church,\nthe communion of saints,\nthe forgiveness of sins,\nthe resurrection of the body,\nand the life everlasting. Amen."
+  },
+  "eternal": {
+   "name": "Eternal Father",
+   "text": "Eternal Father, I offer you the Body and Blood, Soul and Divinity of Your Dearly Beloved Son, Our Lord, Jesus Christ, in atonement for our sins and those of the whole world."
+  },
+  "sake": {
+   "name": "For the sake of His sorrowful Passion",
+   "text": "For the sake of His sorrowful Passion, have mercy on us and on the whole world."
+  }
+ },
+ "closing": [
+  {
+   "name": "Holy God",
+   "times": 3,
+   "text": "Holy God, Holy Mighty One, Holy Immortal One, have mercy on us and on the whole world."
+  },
+  {
+   "name": "Concluding prayer",
+   "text": "Eternal God, in whom mercy is endless and the treasury of compassion — inexhaustible, look kindly upon us and increase Your mercy in us, that in difficult moments we might not despair nor become despondent, but with great confidence submit ourselves to Your holy will, which is Love and Mercy itself."
+  }
+ ],
+ "credit": {
+  "text": "The virtual chaplet on En Route’s earlier site was originally published by",
+  "name": "Go to Mary",
+  "url": "http://www.gotomary.com"
+ }
+}

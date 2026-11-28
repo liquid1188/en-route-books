@@ -1,0 +1,39 @@
+---
+layout: base.njk
+title: The Divine Mercy Chaplet
+permalink: /divine-mercy-chaplet/
+description: "Pray the Divine Mercy Chaplet bead by bead. Tap a bead and the prayer for it appears."
+crumbs: [{ name: "Free", url: "/free/" }, { name: "The Divine Mercy Chaplet", url: "/divine-mercy-chaplet/" }]
+bodyClass: chaplet-page
+---
+{%- set ch = chaplet | chapletSteps %}
+<div class="wrap page-head"><p class="kicker"><a href="/free/">Free</a></p><h1>{{ chaplet.title }}</h1><p class="lede">{{ chaplet.lede }}</p></div>
+<section class="band chaplet-band">
+  <div class="wrap chaplet" data-chaplet>
+    <div class="beads-wrap">
+      <svg class="beads" viewBox="0 0 400 560" role="img" aria-label="A string of beads: a cross, three beads, and five decades">
+        <circle class="string" cx="{{ ch.cx }}" cy="{{ ch.cy }}" r="{{ ch.R }}"/>
+        <line class="string" x1="200" y1="{{ ch.cy + ch.R }}" x2="200" y2="512"/>
+        {%- for b in ch.beads %}
+        {%- if b.kind == "cross" %}<g class="bead cross" data-bead="{{ b.id }}" tabindex="-1"><rect x="{{ b.x - 5 }}" y="{{ b.y - 22 }}" width="10" height="46" rx="1.5"/><rect x="{{ b.x - 15 }}" y="{{ b.y - 11 }}" width="30" height="10" rx="1.5"/></g>
+        {%- elif b.kind == "medal" %}<circle class="bead medal" data-bead="{{ b.id }}" cx="{{ b.x }}" cy="{{ b.y }}" r="13"/>
+        {%- else %}<circle class="bead {{ b.kind }}" data-bead="{{ b.id }}" cx="{{ b.x }}" cy="{{ b.y }}" r="{{ 9.5 if b.kind == 'large' else 6.2 }}"/>{% endif %}
+        {%- endfor %}
+      </svg>
+    </div>
+    <div class="prayer" data-prayer aria-live="polite">
+      <p class="prayer-count" data-prayer-count></p>
+      <h2 data-prayer-name>Begin</h2>
+      <p class="prayer-text" data-prayer-text>Press Begin, or tap the cross.</p>
+      <p class="prayer-times" data-prayer-times hidden></p>
+      <div class="prayer-nav"><button class="btn ghost" type="button" data-prev disabled>Back</button><button class="btn" type="button" data-next>Begin</button></div>
+      <button class="as-link prayer-reset" type="button" data-reset hidden>Start over</button>
+    </div>
+    <ol class="prayer-list" data-prayer-list>
+    {%- for s in ch.steps %}
+      <li data-bead-for="{{ s.bead }}" data-name="{{ s.name }}" data-times="{{ s.times }}"{% if s.decade %} data-decade="{{ s.decade }}" data-n="{{ s.n }}"{% endif %}><strong>{{ s.name }}{% if s.times > 1 %} (three times){% endif %}</strong><span>{{ s.text }}</span></li>
+    {%- endfor %}
+    </ol>
+  </div>
+  <div class="wrap"><p class="caption">{{ chaplet.credit.text }} <a href="{{ chaplet.credit.url }}" rel="noopener">{{ chaplet.credit.name }}</a>.</p></div>
+</section>

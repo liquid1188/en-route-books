@@ -7,7 +7,7 @@ crumbs: [{ name: "For institutions", url: "/institutions/" }]
 ---
 {%- set mail %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endset %}
 {%- set tel %}<a href="tel:{{ site.phone | replace('-', '') }}">{{ site.phone }}</a>{% endset %}
-<div class="wrap page-head"><p class="kicker">For institutions</p><h1>Wholesale and institutional orders</h1><p class="lede">{{ institutions.lede }}</p>
+<div class="wrap page-head"><h1>Books for Your Institution</h1><p class="lede">{{ institutions.lede }}</p>
   <ul class="who-chips" aria-label="Who we serve">{% for w in institutions.who %}<li>{{ w }}</li>{% endfor %}</ul>
 </div>
 
@@ -30,7 +30,7 @@ crumbs: [{ name: "For institutions", url: "/institutions/" }]
       <div class="list-promo">
         <h3>{{ institutions.list.heading }}</h3>
         <p>{{ institutions.list.text }}</p>
-        <a class="textlink" href="/list/">Open your list →</a>
+        <a class="textlink" href="/list/">Open your list</a>
       </div>
     </div>
     <div class="ship">
@@ -55,7 +55,7 @@ crumbs: [{ name: "For institutions", url: "/institutions/" }]
       <p class="lede">{{ institutions.seminary.lede }}</p>
       {%- for p in institutions.seminary.body %}<p>{{ p }}</p>{% endfor %}
       <p>{{ institutions.seminary.contactLine }}</p>
-      <div class="hero-actions"><a class="btn brass" href="mailto:{{ institutions.seminary.contact }}?subject=Seminary%20Partnership">Write to {{ institutions.seminary.contact }}</a><a class="textlink" href="/collections/seminary-bookshelf/">The seminary bookshelf →</a></div>
+      <div class="hero-actions"><a class="btn brass" href="mailto:{{ institutions.seminary.contact }}?subject=Seminary%20Partnership">Write to {{ institutions.seminary.contact }}</a><a class="textlink" href="/collections/seminary-bookshelf/">The seminary bookshelf</a></div>
     </div>
     <dl class="model-points">
     {%- for f in institutions.seminary.facts %}
@@ -79,7 +79,7 @@ crumbs: [{ name: "For institutions", url: "/institutions/" }]
         <li><a href="/collections/{{ c.slug }}/"><strong>{{ c.name }}</strong><span>{{ c.books.length }} titles</span></a></li>
       {%- endfor %}
       </ul>
-      <a class="textlink" href="/collections/">All curated collections →</a>
+      <a class="textlink" href="/collections/">All curated collections</a>
     </div>
   </div>
 </section>

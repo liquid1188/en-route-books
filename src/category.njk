@@ -6,18 +6,19 @@ pagination:
   alias: sub
 permalink: "/category/{{ sub.slug }}/"
 eleventyComputed:
-  title: "{{ sub.name }}"
-  description: "{{ sub.count }} En Route titles in {{ sub.name }}."
+  title: "{{ sub.name | safe }}"
+  description: "{{ sub.count }} books in {{ sub.name | replace('?', '') | safe }} from En Route Books and Media, an independent Catholic publisher. Search, filter, and sort the shelf."
 ---
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Books","item":"{{ site.url }}/books/"},{"@type":"ListItem","position":2,"name":{{ sub.name | dump | safe }},"item":"{{ site.url }}/category/{{ sub.slug }}/"}]}</script>
 <div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> Subject</p><h1>{{ sub.name }}</h1><p class="lede">{{ sub.count }} titles, newest first.</p></div>
 <section class="band">
   <div class="wrap">
+    <h2 class="sr">Books in {{ sub.name }}</h2>
     <nav class="subject-chips" aria-label="Subjects">
       <a href="/books/">All books</a>
       {%- for c in categories %}<a href="/category/{{ c.slug }}/"{% if c.slug == sub.slug %} aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
     </nav>
-    <p class="filter-link"><a class="textlink" href="/books/?subject={{ sub.name | urlencode }}">Search and filter within {{ sub.name }} →</a></p>
+    <p class="filter-link"><a class="textlink" href="/books/?subject={{ sub.name | urlencode }}">Search and filter within {{ sub.name }}</a></p>
     <div class="books">
     {%- for b in cat.bySubject[sub.name] | pick(cat.bySlug) %}{% set eager = loop.index0 < 4 %}{% include "bookcard.njk" %}{% endfor %}
     </div>

@@ -1,5 +1,5 @@
 {
- "_readme": "Hand corrections applied by the scripts in scripts/catalog-sync after parsing the live En Route site. Keys are the live site's post slugs. skipLinks says where links to a skipped post should go on the new site; a skipped post with no entry keeps its link to the current site.",
+ "_readme": "Hand corrections applied by the scripts in scripts/catalog-sync after parsing the live En Route site. Keys are the live site's post slugs. skipLinks says where links to a skipped post should go on the new site; a skipped post with no entry keeps its link to the current site. photoSkip lists people whose only picture on the old site is a book cover, an illustration, or a group shot, so they are shown without a photo.",
  "skip": {
   "keating": "Author landing page (Deacon James Keating Collection)",
   "kucer": "Author landing page (Fr. Peter Samuel Kucer)",
@@ -103,6 +103,9 @@
   },
   "johnpaulheil": {
    "cover": false
+  },
+  "challengetothechurch": {
+   "byline": "by Yves Congar, OP, translated by Paul Inwood, foreword by Larry Chapp, edited by Andrew Likoudis, afterword by Andrew Mioni"
   }
  },
  "subjectMoves": {
@@ -144,7 +147,11 @@
    "sydney march": "Sydney March",
    "dennis billy": "Fr. Dennis Billy, C.Ss.R.",
    "peter redpath": "Dr. Peter Redpath",
-   "sebastian mahfood": "Dr. Sebastian Mahfood, OP"
+   "sebastian mahfood": "Dr. Sebastian Mahfood, OP",
+   "kathleen spinnenweber": "Dr. Kathleen Spinnenweber",
+   "andrew cozzens": "Bishop Andrew H. Cozzens, S.T.D.",
+   "felipe estevez": "Bishop Felipe J. Estévez, S.T.D.",
+   "genevieve diaz-rivera": "Sr. Genevieve Diaz-Rivera, LIHM"
   },
   "orgs": [
    "the association of st teresa",
@@ -159,7 +166,20 @@
  "photoSkip": [
   "elsie-schwarz",
   "randal-mandock",
-  "stephen-schwarz"
+  "stephen-schwarz",
+  "frank-calneggia",
+  "dianne-ahern",
+  "caitie-crowley",
+  "jenny-dubay",
+  "david-hanley",
+  "peter-samuel-kucer",
+  "kristina-olsen",
+  "eugen-pentiuc",
+  "dominic-tarquin",
+  "joni-seith",
+  "annette-hills",
+  "bob-shaldone",
+  "gerry-turcotte"
  ],
  "skipLinks": {
   "keating": "/authors/james-keating/",
@@ -169,5 +189,127 @@
   "rondachervin": "/authors/ronda-chervin/",
   "rondachervinhome-htm": "/authors/ronda-chervin/",
   "itest": "/about/#itest"
+ },
+ "moved": {
+  "_note": "Old addresses that now live somewhere else on this site. Left side: the address on the old site. Right side: where it goes here.",
+  "wholesale": "/institutions/",
+  "ordering": "/institutions/",
+  "bookstores": "/institutions/",
+  "contact-us": "/contact/",
+  "free-downloads": "/free/",
+  "lastfling": "/free/#chervin",
+  "godalone": "/free/#chervin",
+  "spiritual-friendship": "/free/#chervin",
+  "called-by-name": "/free/#chervin",
+  "sixtoes": "/free/#chervin",
+  "spirituality": "/category/spirituality/",
+  "faith-morals": "/category/faith-and-morals/",
+  "faith-science": "/category/faith-and-science/",
+  "practicaltheology": "/category/practical-theology/",
+  "philosophy": "/category/philosophy/",
+  "whybecatholic": "/category/why-be-catholic/",
+  "mary-our-blessed-mother": "/category/mary-our-blessed-mother/",
+  "literary": "/category/literary-works/",
+  "poetry": "/category/poetry/",
+  "young-adult-fiction": "/category/young-adult-fiction/",
+  "childrens-books": "/category/childrens-books/",
+  "memoirs": "/category/biography-and-memoirs/",
+  "business-and-education": "/category/business-and-education/",
+  "category/children-s-books": "/category/childrens-books/",
+  "keating": "/authors/james-keating/",
+  "kucer": "/authors/peter-samuel-kucer/",
+  "francisetheredge": "/authors/francis-etheredge/",
+  "verschuuren": "/authors/gerard-verschuuren/",
+  "rondachervin": "/authors/ronda-chervin/",
+  "rondachervinhome-htm": "/authors/ronda-chervin/",
+  "itest": "/about/#itest",
+  "fritsalbers": "/authors/frits-albers/",
+  "boland": "/authors/donald-boland/",
+  "billy": "/authors/dennis-billy/",
+  "dianneahern": "/authors/dianne-ahern/",
+  "rondachervincollection": "/authors/ronda-chervin/",
+  "other-titles-by-chervin": "/authors/ronda-chervin/",
+  "collections/frits-albers": "/authors/frits-albers/",
+  "collections/donald-boland": "/authors/donald-boland/",
+  "home": "/",
+  "home-2": "/",
+  "shop": "/books/",
+  "cart": "/list/",
+  "checkout": "/list/",
+  "checkout-2": "/list/",
+  "my-account": "/list/",
+  "purchase-confirmation": "/books/",
+  "purchase-history": "/books/",
+  "transaction-failed": "/contact/",
+  "en-route-books-2015": "/books/",
+  "rightway": "/books/rightwaytolive/",
+  "horses": "/books/nonsense-to-horsesense/",
+  "aiutadante": "/books/helpdantehelpitaly/",
+  "twcfvr": "/about/#itest",
+  "virtualrealityfutures": "/about/#itest",
+  "spiritualityrunningtogod": "/",
+  "tiny-thomists": "/category/childrens-books/"
+ },
+ "pages": {
+  "_note": "Pages of the old site rebuilt here from WordPress. Edit the words in WordPress; the next sync copies them over. route is the address on this site.",
+  "aiusagepolicy": {
+   "route": "ai-policy",
+   "title": "Artificial Intelligence Usage Policy",
+   "group": "For authors",
+   "back": "/submissions/"
+  },
+  "audio-downloads": {
+   "route": "audio/marrying-the-rosary",
+   "title": "Marrying the Rosary: audio readings",
+   "group": "Free",
+   "back": "/free/",
+   "book": "marryingtherosary"
+  },
+  "ada-testimonials": {
+   "route": "aunt-dees-attic",
+   "title": "Aunt Dee’s Attic: what readers say",
+   "group": "Authors",
+   "back": "/authors/dianne-ahern/"
+  },
+  "life-runners-project": {
+   "route": "life-runners",
+   "title": "LIFE Runners Project",
+   "group": "About",
+   "back": "/about/"
+  },
+  "classes": {
+   "route": "classes",
+   "title": "Classes",
+   "group": "About",
+   "back": "/about/"
+  },
+  "researchstrategies": {
+   "route": "workshops/research-strategies",
+   "title": "Research Strategies Workshop for Students",
+   "group": "Media",
+   "back": "/media/",
+   "kind": "post"
+  },
+  "facultyworkshop": {
+   "route": "workshops/teaching-research-processes",
+   "title": "Teaching Research Processes Workshop for Faculty",
+   "group": "Media",
+   "back": "/media/",
+   "kind": "post"
+  },
+  "thenewmediaandreligiouslife": {
+   "route": "courses/the-new-media-and-religious-life",
+   "title": "The New Media and Religious Life",
+   "group": "Media",
+   "back": "/media/",
+   "kind": "post"
+  },
+  "findingourwaytogod": {
+   "route": "courses/finding-our-way-to-god",
+   "title": "Finding Our Way to God: Spiritual Direction and the Moral Life",
+   "group": "Media",
+   "back": "/media/",
+   "kind": "post"
+  }
  }
 }
