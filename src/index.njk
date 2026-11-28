@@ -123,6 +123,21 @@ permalink: /
   </div>
 </section>
 
+<section class="band academic-band" aria-labelledby="h-academic">
+  <div class="wrap academic-grid">
+    <div class="academic-text">
+      <h2 id="h-academic">{{ home.academic.heading }}</h2>
+      <p>{{ home.academic.text }}</p>
+      <a class="btn" href="/academic/">{{ home.academic.more }}</a>
+    </div>
+    <div class="academic-row">
+    {%- for b in home.academic.books | pick(cat.bySlug) | hasCover | limit(6) %}
+      <a class="ac-book" href="/books/{{ b.slug }}/" title="{{ b.fullTitle }}"><img src="{{ b.cover.sm or b.cover.src }}" alt="{{ b.fullTitle }}" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async"><span>{{ b.author }}</span></a>
+    {%- endfor %}
+    </div>
+  </div>
+</section>
+
 <section class="band" aria-labelledby="h-awards">
   <div class="wrap">
     <div class="band-head"><h2 id="h-awards">{{ home.awards.heading }}</h2><a class="textlink" href="/awards/">{{ home.awards.more }}</a></div>

@@ -83,7 +83,7 @@
   },
   "backlist": {
     "heading": "Rediscover the Backlist",
-    "hint": "Discover a book from our backlist.",
+    "hint": "Good books have no expiration date.",
     "button": "Discover More Books"
   },
   "authors": {
@@ -236,5 +236,18 @@
   "newsletter": {
     "heading": "News from En Route",
     "text": "New books, author interviews, curated reading lists, and news from our publishing house."
+  },
+  "academic": {
+    "heading": "Academic Titles",
+    "text": "Scholarly works in philosophy, theology, the sciences, and law. Monographs, edited volumes, translations, and course texts for scholars, students, seminaries, and libraries.",
+    "more": "All academic titles",
+    "books": [
+      "challengetothechurch",
+      "recentcatholicphilosophy",
+      "philosophicalrationality",
+      "scholarsofthesacred",
+      "doctrinaldevelopment",
+      "inquestofscience"
+    ]
   }
 }
