@@ -47,7 +47,25 @@ permalink: /
   </div>
 </section>
 
-<section class="band" aria-labelledby="h-subjects">
+<section class="band" aria-labelledby="h-authors">
+  <div class="wrap">
+    <div class="band-head"><h2 id="h-authors">{{ home.authors.heading }}</h2><a class="textlink" href="/authors/">{{ home.authors.more }}</a></div>
+    <div class="rail portraits-rail" data-rail>
+      <div class="rail-track" tabindex="0" role="group" aria-label="{{ home.authors.heading }}">
+      {%- for a in home.authors.people | rotate(today, home.authors.lead or 6) %}{% set p = cat.person[a.slug] %}{% if p %}
+        <a class="portrait" href="/authors/{{ p.slug }}/">
+          <span class="portrait-photo">{% if p.photo %}<img src="{{ p.photo }}" alt="" width="480" height="480" loading="lazy" decoding="async">{% else %}<span class="monogram" aria-hidden="true">{{ p.sort | truncate(1, true, "") }}</span>{% endif %}</span>
+          <strong>{{ p.name }}</strong><span class="line">{{ a.line }}</span>
+        </a>
+      {%- endif %}{% endfor %}
+      </div>
+      <button class="rail-nav prev" type="button" aria-label="Scroll back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="rail-nav next" type="button" aria-label="Scroll forward" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="band white subjects-band" aria-labelledby="h-subjects">
   <div class="wrap">
     <div class="band-head"><h2 id="h-subjects">{{ home.subjects.heading }}</h2><a class="textlink" href="/books/">{{ home.subjects.more }}</a></div>
     <div class="subjects">
@@ -63,20 +81,15 @@ permalink: /
   </div>
 </section>
 
-<section class="band white" aria-labelledby="h-authors">
+<section class="band shelf-band" aria-labelledby="h-backlist">
   <div class="wrap">
-    <div class="band-head"><h2 id="h-authors">{{ home.authors.heading }}</h2><a class="textlink" href="/authors/">{{ home.authors.more }}</a></div>
-    <div class="rail portraits-rail" data-rail>
-      <div class="rail-track" tabindex="0" role="group" aria-label="{{ home.authors.heading }}">
-      {%- for a in home.authors.people | rotate(today, home.authors.lead or 6) %}{% set p = cat.person[a.slug] %}{% if p %}
-        <a class="portrait" href="/authors/{{ p.slug }}/">
-          <span class="portrait-photo">{% if p.photo %}<img src="{{ p.photo }}" alt="" width="480" height="480" loading="lazy" decoding="async">{% else %}<span class="monogram" aria-hidden="true">{{ p.sort | truncate(1, true, "") }}</span>{% endif %}</span>
-          <strong>{{ p.name }}</strong><span class="line">{{ a.line }}</span>
-        </a>
-      {%- endif %}{% endfor %}
+    <div class="backlist" data-backlist>
+      <div class="band-head"><div><h2 id="h-backlist">{{ home.backlist.heading }}</h2><p class="band-note">{{ home.backlist.hint }}</p></div><button class="btn ghost small" type="button" data-reshuffle>{{ home.backlist.button }}</button></div>
+      <div class="spines" data-spines role="list">
+      {%- for b in books | backlist(44, buildId) %}
+        <a class="spine{% if b.ink == 'd' %} dark-ink{% endif %}" role="listitem" href="/books/{{ b.slug }}/" style="--tone:{{ b.tone }};--h:{{ b.sh }}%;--w:{{ b.sw }}px;--i:{{ loop.index0 }}"{% if b.cover %} data-c="{{ b.cover.sm or b.cover.src }}"{% endif %} data-a="{{ b.author }}" title="{{ b.title }}{% if b.author %}, by {{ b.author }}{% endif %}"><span>{{ b.title }}</span></a>
+      {%- endfor %}
       </div>
-      <button class="rail-nav prev" type="button" aria-label="Scroll back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="rail-nav next" type="button" aria-label="Scroll forward" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </section>
@@ -128,20 +141,7 @@ permalink: /
   </div>
 </section>
 
-<section class="band shelf-band" aria-labelledby="h-backlist">
-  <div class="wrap">
-    <div class="backlist" data-backlist>
-      <div class="band-head"><div><h2 id="h-backlist">{{ home.backlist.heading }}</h2><p class="band-note">{{ home.backlist.hint }}</p></div><button class="btn ghost small" type="button" data-reshuffle>{{ home.backlist.button }}</button></div>
-      <div class="spines" data-spines role="list">
-      {%- for b in books | backlist(44, buildId) %}
-        <a class="spine{% if b.ink == 'd' %} dark-ink{% endif %}" role="listitem" href="/books/{{ b.slug }}/" style="--tone:{{ b.tone }};--h:{{ b.sh }}%;--w:{{ b.sw }}px;--i:{{ loop.index0 }}"{% if b.cover %} data-c="{{ b.cover.sm or b.cover.src }}"{% endif %} data-a="{{ b.author }}" title="{{ b.title }}{% if b.author %}, by {{ b.author }}{% endif %}"><span>{{ b.title }}</span></a>
-      {%- endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="h-conv">
+<section class="band white" aria-labelledby="h-conv">
   <div class="wrap">
     <div class="band-head"><div><h2 id="h-conv">{{ home.conversation.heading }}</h2><p class="band-note">{{ home.conversation.text }}</p></div><div class="head-links"><a class="textlink" href="/media/">{{ home.conversation.more }}</a><a class="textlink" href="/radio/">{{ home.conversation.radio }}</a></div></div>
     <div class="talks">

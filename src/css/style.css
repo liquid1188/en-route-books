@@ -1637,3 +1637,6 @@ pre { white-space: pre-wrap; }
 .series-covers img:nth-child(4) { transform: rotate(7deg); z-index: 4; }
 .series-covers img:only-child { transform: none; }
 .series-card:hover .series-covers img { transform: translateY(-6px); }
+/* Homepage order: subjects sit on white with tinted cards; the shelf is pale again between subjects and the dark collections band. */
+.subjects-band .subject { background: var(--paper); }
+.shelf-band { background: var(--paper-2); --bg: var(--paper-2); }
