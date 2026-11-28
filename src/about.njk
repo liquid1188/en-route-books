@@ -10,12 +10,12 @@ crumbs: [{ name: "About", url: "/about/" }]
 <section class="band" id="story">
   <div class="wrap about-story">
     <div class="prose">
-      {{ about.body | md | safe }}
+      {{ about.body | fill({ approx: (catalog.titles | approx) }) | md | safe }}
       <figure class="crest-fig"><img src="/images/crest.png" alt="The En Route crest: a ship under a Chi-Rho sail, flying the papal flag, over an open book" width="781" height="972" loading="lazy"><figcaption><span>{{ about.crestCaption }}</span><span>{{ about.logoCredit }}</span></figcaption></figure>
     </div>
     <aside class="facts" aria-label="At a glance">
       <dl>
-        {%- for f in about.facts %}<dt>{{ f.label }}</dt><dd>{{ f.value }}</dd>{% endfor %}
+        {%- for f in about.facts %}<dt>{{ f.label }}</dt><dd>{{ f.value | fill({ titles: catalog.titles }) }}</dd>{% endfor %}
       </dl>
     </aside>
   </div>
@@ -35,7 +35,7 @@ crumbs: [{ name: "About", url: "/about/" }]
   <div class="wrap">
     <ol class="timeline">
     {%- for t in about.timeline %}
-      <li><span class="year">{{ t.year }}</span><p>{{ t.text }}</p></li>
+      <li><span class="year">{{ t.year }}</span><p>{{ t.text | fill({ approx: (catalog.titles | approx) }) }}</p></li>
     {%- endfor %}
     </ol>
   </div>

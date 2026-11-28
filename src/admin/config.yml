@@ -401,6 +401,7 @@ collections:
         file: src/_data/submissions.json
         fields:
           - { name: website, label: Author websites card, widget: object, collapsed: true, required: false, fields: [ { name: enabled, label: Show the card, widget: boolean, default: true }, { name: heading, label: Heading }, { name: text, label: Text, widget: text }, { name: partner, label: Line above the logo, required: false }, { name: cta, label: Button text }, { name: url, label: Button link }, { name: note, label: Small print, widget: text } ] }
+          - { name: consult, label: Theological review card (off until Sebastian approves), widget: object, collapsed: true, required: false, fields: [ { name: enabled, label: Show the card, widget: boolean, default: false }, { name: heading, label: Heading }, { name: text, label: Text, widget: text }, { name: cta, label: Button text }, { name: url, label: Button link }, { name: note, label: Small print, widget: text } ] }
           - { name: lede, label: Line under the heading, widget: text }
           - name: steps
             label: The four steps

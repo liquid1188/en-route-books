@@ -75,3 +75,36 @@ hourly copy has stopped, open the Actions tab and switch it back on.
   Covers are linked from WordPress, so it has to stay online.
 - Point the old domain at the new site. Every current book, author, subject and collection address
   already has a redirect page here.
+
+## Moving the domain, and moving it back
+
+The switch is a DNS change, so it can be undone the same way.
+
+1. A week before: lower the TTL on the `enroutebooksandmedia.com` and `www` records to 5 minutes, and
+   write down the current records (screenshot the DNS page). Those are the way back.
+2. Give WordPress its own address and set `WP_ORIGIN` (above). Let one hourly copy run and check that
+   covers and photos load from the new address.
+3. Add the domain to the new host (Cloudflare Pages) and point the two records at it. Leave
+   WordPress, its hosting and its plugins exactly as they are.
+4. Check, in this order: the homepage, five book pages from the old site's address (`/tohisface/`
+   style), the contact form, a manuscript test, the editor sign-in at `/admin/`, and the next hourly
+   copy.
+5. To go back: restore the records from step 1 and set WordPress's address back to the domain. With
+   the short TTL most visitors see the old site again within minutes. Nothing on the WordPress side
+   was removed, so it works as it did the day before.
+
+Keep WordPress hosting paid for at least three months after the move, and raise the TTL back to an
+hour once the new site has run cleanly for a week.
+
+## When WordPress sends something wrong
+
+- If a book that was already on the site comes back with its description, cover, purchase links,
+  praise or credits emptied, the copy keeps the last good version (`retain.py`) and lists it once in
+  the "Books missing details" issue.
+- If many books change or disappear at once, nothing is saved (`guard.py`) and GitHub emails the
+  owner. Run the workflow by hand with "Save even if many books changed" only for a change made on
+  purpose.
+- To undo a bad copy that did get saved: in GitHub, open the commit named "Catalog sync: ..." and
+  choose Revert. The site rebuilds from the earlier data within a few minutes.
+- After 50 days with no change in WordPress the workflow makes an empty commit, because GitHub stops
+  hourly workflows in a repository with no commits for 60 days.

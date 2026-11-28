@@ -29,6 +29,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("without", (arr, slug) => (arr || []).filter((b) => b.slug !== slug));
   eleventyConfig.addFilter("hasCover", (arr) => (arr || []).filter((b) => b.cover && b.cover.src));
   eleventyConfig.addFilter("fill", (s, map) => String(s || "").replace(/\{(\w+)\}/g, (m, k) => (map && map[k] != null ? map[k] : m)));
+  // "more than 800" from the live count, so About copy never falls behind the hourly catalog copy
+  eleventyConfig.addFilter("approx", (n) => { const r = Math.floor(n / 100) * 100; return n > r ? `more than ${r}` : String(n); });
   eleventyConfig.addFilter("roundDown", (n, step = 10) => `${Math.floor(n / step) * step}+`);
   eleventyConfig.addFilter("jsonld", (o) => JSON.stringify(o).replace(/</g, "\\u003c"));
   eleventyConfig.addFilter("abs", (u, base) => (/^https?:/.test(u || "") ? u : (base || "") + (u || "")));

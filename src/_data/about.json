@@ -1,6 +1,6 @@
 {
   "lede": "A Catholic publishing house in St. Louis, Missouri, founded in 2014 by Dr. Ronda Chervin and Dr. Sebastian Mahfood, OP, to promote the Catholic spiritual journey by publishing books that serve it.",
-  "body": "Since the founding in 2014, En Route has published nearly 800 titles in theology, philosophy, spirituality, poetry, literature, biography, business, science, and children’s books. In 2016 it partnered with WCAT Radio, which now hosts more than a hundred programs and thousands of podcast episodes and gives every author a place to be heard.\n\nWe are grateful to our authors, readers, and listeners for helping us continue this mission of sharing the richness of the Catholic intellectual and spiritual tradition.",
+  "body": "Since the founding in 2014, En Route has published {approx} titles in theology, philosophy, spirituality, poetry, literature, biography, business, science, and children’s books. In 2016 it partnered with WCAT Radio, which now hosts more than a hundred programs and thousands of podcast episodes and gives every author a place to be heard.\n\nWe are grateful to our authors, readers, and listeners for helping us continue this mission of sharing the richness of the Catholic intellectual and spiritual tradition.",
   "welcome": {
     "text": "A warm welcome to all visitors as we celebrate our 12th anniversary as a publishing house and 10th as a radio station. Founded in 2014 by Ronda Chervin and Sebastian Mahfood, with the support of dedicated collaborators, En Route Books and Media was created to promote Catholic spirituality and wisdom. In 2016, we launched WCAT Radio to extend this mission. Today, it features more than 100 programs and thousands of podcast episodes, reaching a global audience and surpassing 200,000 annual downloads. We are deeply grateful to our authors, readers, hosts, and listeners for helping us share the richness of the Catholic faith with the world.",
     "by": "Dr. Sebastian Mahfood, OP",
@@ -22,7 +22,7 @@
     },
     {
       "year": "2026",
-      "text": "The house marks its 12th year, with nearly 800 titles in the catalog."
+      "text": "The house marks its 12th year, with {approx} titles in the catalog."
     }
   ],
   "model": {
@@ -115,7 +115,7 @@
     },
     {
       "label": "Titles",
-      "value": "Nearly 800"
+      "value": "{titles}"
     },
     {
       "label": "Model",

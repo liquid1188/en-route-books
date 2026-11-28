@@ -50,6 +50,14 @@ crumbs: [{ name: "For authors", url: "/submissions/" }]
         <p class="small">{{ submissions.website.note }}</p>
       </div>
       {%- endif %}
+      {%- if submissions.consult and submissions.consult.enabled %}
+      <div class="side-card plain">
+        <h2 class="h3">{{ submissions.consult.heading }}</h2>
+        <p>{{ submissions.consult.text }}</p>
+        <a class="btn ghost small" href="{{ submissions.consult.url }}" rel="noopener">{{ submissions.consult.cta }}</a>
+        <p class="small">{{ submissions.consult.note }}</p>
+      </div>
+      {%- endif %}
       <div class="side-card plain">
         <h2 class="h3">Read First</h2>
         <ul class="res-list">

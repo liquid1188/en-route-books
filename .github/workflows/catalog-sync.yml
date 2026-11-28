@@ -96,7 +96,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A src/_data src/search.json src/images/authors
+          git add -A src/_data src/search.json src/images/authors scripts/catalog-sync/retained-reported.txt
           if git diff --cached --quiet; then
             echo "Nothing changed in WordPress since the last run."
             exit 0
@@ -110,6 +110,19 @@ jobs:
           git push origin HEAD:main
           # a push made by a workflow does not start other workflows, so start the Pages copy by hand
           gh workflow run deploy.yml --ref main || echo "Could not start the GitHub Pages deploy; the Vercel site is not affected."
+
+      # GitHub switches off hourly workflows in a public repository after 60 days with no commits. A quiet
+      # stretch in WordPress would stop the copy without anyone noticing, so after 50 quiet days this
+      # makes an empty commit to keep it running.
+      - name: Keep the hourly copy switched on
+        if: steps.save.outputs.changed != 'true'
+        run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -lt $(( 50 * 86400 )) ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Keep the hourly catalog copy running (no changes in WordPress for 50 days)"
+          git push origin HEAD:main
 
       # Most hourly runs find nothing new, and the downloads they started with are still good, so
       # they are kept again only when something changed or there were none to start from.

@@ -33,6 +33,20 @@ for b in new:
     g = gaps(b)
     if g and (not o or set(g) - set(gaps(o))):
         lines.append(f"- [{b['title']}]({b.get('legacy') or ''}): {', '.join(g)}. New site page: /books/{b['slug']}/")
+# Fields retain.py held on to. Each is reported once: retained-reported.txt (committed with the data)
+# lists the ones already in the issue, and a book drops off it once WordPress has the field again.
+try:
+    held = [l.rstrip("\n") for l in open("retained.md") if l.strip()]
+except FileNotFoundError:
+    held = []
+key = lambda l: re.search(r"<!-- (\S+) -->", l).group(1)
+rep_f = paths.here("retained-reported.txt")
+try:
+    reported = set(open(rep_f).read().split())
+except FileNotFoundError:
+    reported = set()
+lines += [re.sub(r" <!--.*-->", "", l) for l in held if key(l) not in reported]
+open(rep_f, "w").write("".join(sorted(key(l) + "\n" for l in held)))
 open("attention.md", "w").write(
     ("These books were added or changed in WordPress and are missing something the new site needs. "
      "Fix them in WordPress; the next hourly copy picks up the change.\n\n" + "\n".join(lines) + "\n") if lines else "")

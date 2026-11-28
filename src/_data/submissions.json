@@ -124,5 +124,13 @@
     "url": "https://lickitysplitweb.com/author-website-design",
     "note": "An optional service, arranged directly with Lickity Split Web Design. It has no bearing on whether En Route accepts a manuscript.",
     "partner": "In partnership with"
+  },
+  "consult": {
+    "enabled": false,
+    "heading": "Theological Review",
+    "text": "An optional read of a manuscript for doctrinal clarity before it goes to the editors, with Andrew Likoudis, MA in Catholic Studies.",
+    "cta": "Ask about a review",
+    "url": "https://andrewlikoudis.com",
+    "note": "An optional service, arranged directly with Andrew Likoudis. It is not an imprimatur and has no bearing on whether En Route accepts a manuscript."
   }
 }

@@ -5,7 +5,7 @@ new site is built from. WordPress stays the place books, authors and standing pa
 
 ## It runs by itself every hour
 
-`.github/workflows/catalog-sync.yml` runs the sync at 23 minutes past each hour, then `guard.py`, then a build and
+`.github/workflows/catalog-sync.yml` runs the sync at 23 minutes past each hour (its last step, `retain.py`, keeps a book's last good description, cover, links, praise or credits when WordPress sends one back empty), then `guard.py`, then a build and
 `scripts/check-build.mjs`, and saves the result to `main` only when all of that passes and something
 changed. To run it sooner, use Run workflow on the Actions tab. The two boxes there:
 

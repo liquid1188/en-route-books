@@ -24,6 +24,7 @@ run photos.py
 run write_site_data.py
 if [ "$MODE" = "--offline" ]; then run pages.py --offline; else run pages.py; fi
 if [ "$MODE" = "--offline" ]; then run yt_meta.py --offline; else run yt_meta.py; fi
+run retain.py
 echo "Done. Summary:"
-grep -E "^(cleanup|pages|yt_meta|books.json|people.json|search.json)" "$LOG" | cut -c1-240
+grep -E "^(cleanup|pages|yt_meta|retain|books.json|people.json|search.json)" "$LOG" | cut -c1-240
 echo "Full log: scripts/catalog-sync/$LOG"
