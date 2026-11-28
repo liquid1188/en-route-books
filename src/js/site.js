@@ -559,9 +559,9 @@
       setTimeout(() => {
         img.srcset = d.r || ""; img.src = d.i; img.alt = d.f; img.width = d.w; img.height = d.h;
         links.forEach((a) => { a.href = bookUrl(d.s); }); cover.dataset.slug = d.s;
-        part("title").textContent = d.t; const sub = part("sub"); sub.textContent = d.u; sub.hidden = !d.u;
-        part("by").textContent = d.a; part("blurb").textContent = d.d;
-        stage.style.setProperty("--tone", d.c); stage.classList.toggle("dark-ink", !!d.k);
+        part("title").textContent = d.t; const sub = part("sub"); if (sub) { sub.textContent = d.u; sub.hidden = !d.u; }
+        part("by").textContent = d.a; const blurb = part("blurb"); if (blurb) blurb.textContent = d.d;
+        stage.style.setProperty("--tone", d.c);
         picks.forEach((p, n) => { p.classList.toggle("on", n === i); if (n === i) p.setAttribute("aria-current", "true"); else p.removeAttribute("aria-current"); });
         cur = i; let ended = false;
         const done = () => { if (ended) return; ended = true; stage.classList.remove("swap"); busy = false; };

@@ -71,7 +71,7 @@ eleventyComputed:
       {%- set fnames = b.formats | formatNames %}{% if fnames.length %}<dt>Formats</dt><dd>{{ fnames | join(", ") }}</dd>{% endif %}
       {%- for i in isbns %}<dt>ISBN{% if isbns.length > 1 %} <small>({{ i.label | lower }})</small>{% endif %}</dt><dd>{{ i.isbn }}</dd>{% endfor %}
       <dt>Publisher</dt><dd>En Route Books and Media</dd>
-      {%- if imprints.enabled and ([b] | inSection(imprints.academic)).length %}<dt>Imprint</dt><dd><a href="/academic/">{{ imprints.academic.imprintName }}</a></dd>{% endif %}
+      {%- if imprints.enabled and ([b] | inSection(imprints.academic)).length %}<dt>List</dt><dd><a href="/academic/">{{ imprints.academic.imprintName }}</a></dd>{% endif %}
     </dl>
   </div>
 

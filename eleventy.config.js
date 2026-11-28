@@ -62,6 +62,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("distinctAuthors", (arr, skip = []) => { const seen = new Set(); return (arr || []).filter((b) => { const k = b.authorSlug || b.author || b.slug; if (skip.includes(b.slug) || seen.has(k)) return false; seen.add(k); return true; }); });
   eleventyConfig.addFilter("pairs", (arr, a, b) => (arr || []).map((x) => [x[a], x[b]]));
   eleventyConfig.addFilter("notIn", (arr, slugs = []) => (arr || []).filter((b) => !slugs.includes(b.slug)));
+  // covers of ordinary upright proportions, so a group of them stands at one height
+  eleventyConfig.addFilter("upright", (arr) => (arr || []).filter((b) => b.cover && b.cover.w && b.cover.h && b.cover.h / b.cover.w >= 1.36 && b.cover.h / b.cover.w <= 1.72));
   // the first n books that each have a different lead author
   eleventyConfig.addFilter("spread", (arr, n = 3) => { const seen = new Set(); const out = []; for (const b of arr || []) { const k = b.authorSlug || b.author || b.slug; if (seen.has(k)) continue; seen.add(k); out.push(b); if (out.length >= n) break; } return out; });
   // Start a list at a different place each day, so a long row of featured names does not always lead with the same faces.

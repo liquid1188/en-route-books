@@ -29,18 +29,16 @@ eleventyComputed:
     </ol>
   </div>
 </section>
-{%- set seen = [] %}{% set ppl = [] %}{% for b in list %}{% if b.authorSlug and b.authorSlug not in seen and cat.person[b.authorSlug].listed %}{% set seen = (seen.push(b.authorSlug), seen) %}{% set ppl = (ppl.push(cat.person[b.authorSlug]), ppl) %}{% endif %}{% endfor %}
-{%- if ppl.length > 1 %}
-<section class="band white">
+<section class="band paper-2 more-lists" aria-labelledby="h-morelists">
   <div class="wrap">
-    <div class="band-head"><h2>Authors on this list</h2></div>
-    <div class="people wide">{% for p in ppl | limit(9) %}{% set line = "" %}{% include "personcard.njk" %}{% endfor %}</div>
-  </div>
-</section>
-{%- endif %}
-<section class="band paper-2">
-  <div class="wrap">
-    <div class="band-head"><h2>More reading lists</h2><a class="textlink" href="/collections/">All collections</a></div>
-    <div class="subject-chips">{% for c in readinglists.collections %}{% if c.slug != col.slug %}<a href="/collections/{{ c.slug }}/">{{ c.name }}</a>{% endif %}{% endfor %}</div>
+    <div class="band-head"><h2 id="h-morelists">More Reading Lists</h2><a class="textlink" href="/collections/">All collections</a></div>
+    <div class="col-strip light">
+    {%- for c in readinglists.collections | without(col.slug) | limit(5) %}
+      <a class="col-chip" href="/collections/{{ c.slug }}/">
+        <span class="col-chip-covers" aria-hidden="true">{% for b in c.books | pick(cat.bySlug) | upright | limit(3) %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
+        <span class="col-chip-text"><strong>{{ c.name }}</strong><span>{{ c.books.length }} titles</span></span>
+      </a>
+    {%- endfor %}
+    </div>
   </div>
 </section>

@@ -373,6 +373,11 @@ json.dump(people, open(f"{out}/people.json", "w"), ensure_ascii=False, separator
 json.dump(subjects, open(f"{out}/categories.json", "w"), ensure_ascii=False, indent=1)
 json.dump(legacy, open(f"{out}/legacy.json", "w"), ensure_ascii=False, indent=0)
 json.dump(stats, open(f"{out}/catalog.json", "w"), ensure_ascii=False, indent=1)
+# picker.json feeds the search boxes in the editor at /admin/: every book and author, by a label a person would recognise.
+picker = {"books": [{"slug": r["slug"], "label": r["title"] + (", by " + r["author"] if r["author"] else "") + ("" if r["lang"] == "en" else f" ({r['langName']})")} for r in sorted(final, key=lambda r: strip_accents(r["title"]).lower())],
+          "people": [{"slug": p["slug"], "label": p["name"]} for p in people if p["listed"]],
+          "subjects": [{"name": s["name"]} for s in subjects]}
+json.dump(picker, open(f"{out}/picker.json", "w"), ensure_ascii=False, indent=0)
 # search.json: people is [slug, name, sort key, title count, photo path]; a book's "p" lists positions in that array.
 search = {"v": 2, "people": [[p["slug"], p["name"], p["sort"], p["count"], p["photo"] or ""] for p in listed_people], "books": index}
 json.dump(search, open(f"{REPO}/src/search.json", "w"), ensure_ascii=False, separators=(",", ":"))

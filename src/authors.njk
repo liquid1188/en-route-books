@@ -23,7 +23,7 @@ crumbs: [{ name: "Authors", url: "/authors/" }]
     <div class="set-cards">
     {%- for c in showcase.collections %}{% set p = cat.person[c.person] %}{% if p %}
       <a class="set-card" href="/authors/{{ p.slug }}/">
-        <span class="set-covers" aria-hidden="true">{% for b in p.books | pick(cat.bySlug) | hasCover | limit(4) %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
+        <span class="set-covers" aria-hidden="true">{% for b in p.books | pick(cat.bySlug) | upright | limit(4) %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
         <span class="set-text">{% if p.photo %}<img src="{{ p.photo | replace('/images/authors/', '/images/authors/thumbs/') }}" alt="" width="96" height="96" loading="lazy">{% endif %}<span><strong>{{ c.name }}</strong><em>{{ p.count }} books</em></span></span>
       </a>
     {%- endif %}{% endfor %}

@@ -1,0 +1,4939 @@
+{
+"books": [
+{
+"slug": "andshewilllive",
+"label": ". . . And She Will Live!, by Robin Arthur"
+},
+{
+"slug": "10steps",
+"label": "10 Steps to Lasting Healing, by L K Miller"
+},
+{
+"slug": "10stepsjournal",
+"label": "10 Steps to Lasting Healing Journal & Workbook, by L K Miller"
+},
+{
+"slug": "21centuries",
+"label": "21 Centuries of Church History in 21 Pages, by Albert Domm"
+},
+{
+"slug": "33days",
+"label": "33 Days . . . with Saint Joseph, by Fr. Nicholas Cachia"
+},
+{
+"slug": "lentenreflections",
+"label": "40 Short Lenten Reflections, by Fr. Peter Grover, OMV"
+},
+{
+"slug": "60catholics",
+"label": "60 Catholics Who Changed the World, by Gerard M. Verschuuren"
+},
+{
+"slug": "soundbytes",
+"label": "77 Soundbytes of Love, by Ronda Chervin"
+},
+{
+"slug": "99ways",
+"label": "99 Ways to Teach Like the Master, by T.J. Burdick"
+},
+{
+"slug": "beautifulmindandsoul",
+"label": "A Beautiful Mind and Soul, by Gerard Verschuuren"
+},
+{
+"slug": "abeginnersguide",
+"label": "A Beginner’s Guide to Understanding St. Thomas Aquinas’s Teaching about the Actual Composition of Essence and Esse in Created Beings, by Dr. Peter Anthony Achilles Redpath"
+},
+{
+"slug": "mariandevotion",
+"label": "A Brief Historical Survey of Marian Devotion and Theology, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "deification",
+"label": "A Catechesis on Deification, Transfiguration & the Luminous Mysteries, by Matthew A. Tsakanikas, STD"
+},
+{
+"slug": "achristianvision",
+"label": "A Christian Vision of Science and Technology in Teilhard de Chardin, S.J., by Agustín Udías, S.J."
+},
+{
+"slug": "grammarofassent",
+"label": "A Companion to Reading Newman’s Grammar of Assent, by Richard Geraghty"
+},
+{
+"slug": "ahundredyears",
+"label": "A Concise History of a Hundred Years of Papal Teaching on Catholic Education, by Fr. Nicholas Gregoris, STD, EdD"
+},
+{
+"slug": "bernardlonergan",
+"label": "A Concise Introduction to Bernard Lonergan, S.J., by Rev. John P. Cush, STD"
+},
+{
+"slug": "adearfriendvol1",
+"label": "A Dear Friend, Volume 1, by Daniel Mahoney"
+},
+{
+"slug": "adearfriendvol2",
+"label": "A Dear Friend, Volume 2, by Daniel Mahoney"
+},
+{
+"slug": "drawingbook",
+"label": "A Drawing Book Hermeneutics, by Fr. Eugen J. Pentiuc"
+},
+{
+"slug": "foolserrand",
+"label": "A Fool’s Errand, by Matthew D’Antuono"
+},
+{
+"slug": "gospelpathtoracialhealing",
+"label": "A Gospel Path to Racial Healing, by Archbishop Emeritus Alfred Hughes and Deacon Larry Oney"
+},
+{
+"slug": "liturgyofholyweek",
+"label": "A Guide to the Liturgy of Holy Week, by Rev. Nicholas L. Gregoris, STD, EdD"
+},
+{
+"slug": "prudentialcommonsense",
+"label": "A Handbook on How Prudential Common Sense Can Save the World from Imminent Collapse, by Dr. Peter Anthony Achilles Redpath"
+},
+{
+"slug": "embryoadoption",
+"label": "A Handbook on the Moral Arguments in the Embryo Adoption Debate, by Dr. Elizabeth B. Rex and Dr. Charles Robertson"
+},
+{
+"slug": "frozen",
+"label": "A Heart Frozen in the Wilderness, by Mary Kloska"
+},
+{
+"slug": "westerncivpartone",
+"label": "A History of Western Civilization from the Three Earliest Civilizations to the Completion of the Reconquista, by Fr. Charles Bak, MSA"
+},
+{
+"slug": "sombra",
+"label": "A La Sombra de Nuestra Señora, by Mary Kloska (Spanish)"
+},
+{
+"slug": "alookatlifevol2",
+"label": "A Look at Life, by Belinda Terro Mooney"
+},
+{
+"slug": "alookatlife",
+"label": "A Look at Life, by Belinda Terro Mooney"
+},
+{
+"slug": "loveletter",
+"label": "A Love Letter to Mary, by Keith Berubé"
+},
+{
+"slug": "anewcapstonevol1",
+"label": "A New Capstone for Decision Making, by Juan Pablo Stegmann, Ph.D."
+},
+{
+"slug": "anewcapstonevol2",
+"label": "A New Capstone for Decision Making, Volume 2, by Juan Pablo Stegmann, Ph.D."
+},
+{
+"slug": "conceivingconception",
+"label": "A New Way of Conceiving Conception, by Francis Etheredge"
+},
+{
+"slug": "nsecmvol1",
+"label": "A Not-So-Elementary Christian Metaphysics, Volume 1, by Dr. Peter Redpath"
+},
+{
+"slug": "nsecmvol2",
+"label": "A Not-So-Elementary Christian Metaphysics, Volume 2, by Dr. Peter Redpath"
+},
+{
+"slug": "ontherosary",
+"label": "A Philosopher Reflects on the Rosary, by Raymond Dennehy"
+},
+{
+"slug": "primer",
+"label": "A Primer in the Philosophy of John Paul II–In His Own Words, by Dr. Michael J. Healy"
+},
+{
+"slug": "corazonamar",
+"label": "A Quienes El Corazón Decidió Amar, by Padre Lorenzo Eduardo Tucker, SOLT (Spanish)"
+},
+{
+"slug": "araceredeemed",
+"label": "A Race Redeemed, by Juan Novo"
+},
+{
+"slug": "arationalcaseforlife",
+"label": "A Rational Case for Life, by Randal L. N. Mandock"
+},
+{
+"slug": "recentcatholicphilosophyreader",
+"label": "A Reader in Recent Catholic Philosophy, by Alan Vincelette"
+},
+{
+"slug": "contemplativerosary",
+"label": "A Rosary for Religious and Restless Minds, by Stephen W. Rouhana, Ph.D."
+},
+{
+"slug": "scienceprimer",
+"label": "A Science Primer for the Faithful, by Robert J. Kurland"
+},
+{
+"slug": "shepherdbythecross",
+"label": "A Shepherd by the Cross, by Dr. Mary Elizabeth Anne Kloska, Fiat+"
+},
+{
+"slug": "ashortlifeofsaintjoseph",
+"label": "A Short Life of Saint Joseph, by Frits Albers"
+},
+{
+"slug": "ashorterbioethics",
+"label": "A Shorter Bioethics, by Francis Etheredge"
+},
+{
+"slug": "spaceofmineown",
+"label": "A Space of Mine Own, by Lawrence Hopperton"
+},
+{
+"slug": "spiritualplan",
+"label": "A Spiritual Plan for Families, by Fr. Jacob Dankasa"
+},
+{
+"slug": "johnpaulheil",
+"label": "A Study of the New Testament, by Rev. John Paul Heil, S.S.D."
+},
+{
+"slug": "aswordwillpierce",
+"label": "A Sword Will Pierce, by L. Blosser-Medley"
+},
+{
+"slug": "atimewillcome",
+"label": "A Time Will Come, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "awidowsspiritualjourney",
+"label": "A Widow’s Spiritual Journey, by Dianne Coyle"
+},
+{
+"slug": "acrosticsfordeborah",
+"label": "Acrostics for Deborah, by Glenn Morrow"
+},
+{
+"slug": "admare",
+"label": "Ad Maré, by Grace Bourget"
+},
+{
+"slug": "addressinglossofbelief",
+"label": "Addressing Loss of Belief in the Real Presence, by Richard May"
+},
+{
+"slug": "addressingmoralconfusion",
+"label": "Addressing Moral Confusion, by Richard May"
+},
+{
+"slug": "adiccion",
+"label": "Adicción a la Pantalla, by Sor Marysia Weber, RSM (Spanish)"
+},
+{
+"slug": "adventuresingodscountry",
+"label": "Adventures in God’s Country, by Amanda Evinger"
+},
+{
+"slug": "adventures",
+"label": "Adventures in the Father’s Joy, by Fr. Lawrence Tucker, SOLT"
+},
+{
+"slug": "holyspirit",
+"label": "Adventures with the Holy Spirit, by Deacon Charles Louis Durban"
+},
+{
+"slug": "afraidofnothing",
+"label": "Afraid of Nothing, by Michael Irizarry"
+},
+{
+"slug": "afterjustice",
+"label": "After Justice, by Thomas A. Michaud, Ph.D."
+},
+{
+"slug": "aiandsin",
+"label": "AI and Sin, by Christopher Reilly, Th.D."
+},
+{
+"slug": "aiandthecatholicperspective",
+"label": "AI and the Catholic Perspective, by Jane F. Adolphe and Łukasz Mirosław"
+},
+{
+"slug": "allisgrace",
+"label": "All is Grace! My Life, by Fr. Julius D. Lelóczky, O.Cist"
+},
+{
+"slug": "altaragainstaltar",
+"label": "Altar Against Altar, by Andrew Mioni"
+},
+{
+"slug": "alwaysanewbeginning",
+"label": "Always a New Beginning! A Conversation between Broken Catholic Spiritual Warriors, by Ronda Chervin, Ph.D. and David E. Dowd"
+},
+{
+"slug": "marvelousthings",
+"label": "Among the Marvelous Things, by Dr. Sebastian Mahfood, OP"
+},
+{
+"slug": "anunlikelygardener",
+"label": "An Unlikely Gardener, by Francis Etheredge"
+},
+{
+"slug": "teilhard",
+"label": "Analysing the Errors and Exposing the Real Agenda of Pierre Teilhard de Chardin, S.J., by Frits Albers"
+},
+{
+"slug": "motherofthechurch",
+"label": "Apologia Pro Sancta Maria–Mater Pulchrae Dilectionis (Mother of Fair Love), by Joseph P. Michael, Th.D."
+},
+{
+"slug": "sacramentsofcharity",
+"label": "Apologia Pro Sancta Maria–Mater Pulchrae Dilectionis (Mother of Fair Love), by Joseph P. Michael, Th.D."
+},
+{
+"slug": "motherofthecityofgod",
+"label": "Apologia Pro Sancta Maria–Mater Pulchrae Dilectionis (Mother of Fair Love), by Joseph P. Michael, Th.D."
+},
+{
+"slug": "assertions-and-refutations",
+"label": "Assertions and Refutations, by Frank Calneggia"
+},
+{
+"slug": "secularage",
+"label": "Assertions and Refutations II, by Dr. Donald G. Boland"
+},
+{
+"slug": "assessingmoney",
+"label": "Assertions and Refutations III, by Dr. Donald G. Boland"
+},
+{
+"slug": "poupardsolution",
+"label": "Assertions and Refutations VI, by Frits Albers"
+},
+{
+"slug": "germaingrisez",
+"label": "Assessment of the Work of Germain Grisez on the (New) Natural Law, by Dr. Donald G. Boland"
+},
+{
+"slug": "atmasswithjesus",
+"label": "At Mass with Jesus on Calvary, by Fr. Gene Martens, SJ"
+},
+{
+"slug": "atheisticmaterialism",
+"label": "Atheistic Materialism’s Unseen Errors, by Dennis Bonnette, Ph.D."
+},
+{
+"slug": "avemaria",
+"label": "Ave Maria, by Richard Ruesch"
+},
+{
+"slug": "awakewithchrist",
+"label": "Awake with Christ, by Annabelle Moseley"
+},
+{
+"slug": "awakeninglove",
+"label": "Awakening Love, by Fr. Gregory Cleveland, OMV"
+},
+{
+"slug": "beasaint",
+"label": "Be a Saint in the Making, by Kristi Dentinger"
+},
+{
+"slug": "becomingahandmaid",
+"label": "Becoming a Handmaid of the Lord, by Ronda Chervin"
+},
+{
+"slug": "becomingmagdalene",
+"label": "Becoming Magdalene, by Jennifer Ristine"
+},
+{
+"slug": "becomingwhole",
+"label": "Becoming Whole, by Thom Sisson"
+},
+{
+"slug": "beingamerican",
+"label": "Being American after the Destruction of Gaza, by Dr. Donald G. Boland"
+},
+{
+"slug": "beingcatholic",
+"label": "Being Catholic and Other Meanings of Murder, by Dr. Donald G. Boland"
+},
+{
+"slug": "beingtheboss",
+"label": "Being the Boss, by Ian Wilders and Joan Kingsland"
+},
+{
+"slug": "belovedlover",
+"label": "Beloved Lover, by Fr. Gregory Cleveland, OMV"
+},
+{
+"slug": "bereavement-miracles",
+"label": "Bereavement Miracles, by Michael Frey"
+},
+{
+"slug": "biblicalwisdom",
+"label": "Biblical Wisdom to Transform Your Marriage, by Dr. Marcus B. Peter"
+},
+{
+"slug": "bloodandbeads",
+"label": "Blood and Beads, by Ryan Starrett and Reilly Starrett"
+},
+{
+"slug": "brainsoul",
+"label": "Brain, Soul, Artificial Intelligence, and Quantum Mystery, by Terrence D. Lagerlund, MD, PhD"
+},
+{
+"slug": "breakinatthebasilica",
+"label": "Break-In at the Basilica, by Dianne Ahern"
+},
+{
+"slug": "brokenhearts",
+"label": "Broken Hearts in a Broken World, by Gerard M. Verschuuren"
+},
+{
+"slug": "bumpingthedock",
+"label": "Bumping the Dock, by Annette Wilcox"
+},
+{
+"slug": "scienceandreligion",
+"label": "Can Science and Religion Live Together? What Science Can and Cannot Do, by Gerard M. Verschuuren"
+},
+{
+"slug": "canticleofreturning",
+"label": "Canticle of Returning, by William J. Brown"
+},
+{
+"slug": "cardelina",
+"label": "Cardelina, by Danielle Catherine Mesa"
+},
+{
+"slug": "catchtowatch",
+"label": "Catch to Watch, by Reverend Vincent A. Salamoni, M.S.A."
+},
+{
+"slug": "catholicapologetics",
+"label": "Catholic Apologetics, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "catholicchurchhistory",
+"label": "Catholic Church History, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "catholicrealism",
+"label": "Catholic Realism, by Dr. Sebastian Mahfood, OP and Dr. Ronda Chervin"
+},
+{
+"slug": "centercamaraderie",
+"label": "Center Camaraderie, by Angelyn Spignesi Kopylec Arden"
+},
+{
+"slug": "challengetothechurch",
+"label": "Challenge to the Church, by Yves Congar, OP"
+},
+{
+"slug": "chasingnoah",
+"label": "Chasing Noah, by Debra Abrams"
+},
+{
+"slug": "childrenofpain",
+"label": "Children of Pain, by Elizabeth Bryan"
+},
+{
+"slug": "childrenofslate",
+"label": "Children of Slate, by Thom Brucie"
+},
+{
+"slug": "childrenofthebreath",
+"label": "Children of the Breath, by Martin Chervin"
+},
+{
+"slug": "choosingjoy",
+"label": "Choosing Joy, by Nancy Olson"
+},
+{
+"slug": "chosen-one",
+"label": "Chosen One, by Fr. Bob Shaldone, SOLT"
+},
+{
+"slug": "churchoflove",
+"label": "Church of Love, by Ronda Chervin"
+},
+{
+"slug": "cinnamon",
+"label": "Cinnamon, by Annette F. Wilcox"
+},
+{
+"slug": "citiesoftheabsurd",
+"label": "Cities of the Absurd, by Kenneth Francis"
+},
+{
+"slug": "clarisse",
+"label": "Clarisse, or The Folly of Caprice, by Dr. Sebastian Mahfood, OP"
+},
+{
+"slug": "foundationalconversation",
+"label": "Clerical Sexual Misconduct, Vol 2, by Jane F. Adolphe and Robert L. Fastiggi"
+},
+{
+"slug": "cloudofwitnesses",
+"label": "Cloud of Witnesses, by Joni J. Seith"
+},
+{
+"slug": "coda",
+"label": "Coda, by Dick Bishirjian"
+},
+{
+"slug": "comealiveinjesus",
+"label": "Come Alive in Jesus! Solemn Novena to Our Lady of Mount Carmel, by Bishop Robert J. Hermann"
+},
+{
+"slug": "commonsense",
+"label": "Common Sense for a World of Common Nonsense, by Dr. Donald DeMarco"
+},
+{
+"slug": "companion",
+"label": "Companion to Becoming Magdalene, by Jennifer Ristine"
+},
+{
+"slug": "conception",
+"label": "Conception, by Francis Etheredge"
+},
+{
+"slug": "conscienceandpower",
+"label": "Conscience and Power, by Dr. Richard Bishirjian"
+},
+{
+"slug": "conscientiousobjection",
+"label": "Conscientious Objection in Medical Practice, by Eric Manuel Torres"
+},
+{
+"slug": "consciousenergy",
+"label": "Conscious Energy and the Evolution of Philosophy, by Joe P. Provenzano"
+},
+{
+"slug": "consecrationtochrist",
+"label": "Consecration to Christ the Bridegroom, by Laura Ercolino"
+},
+{
+"slug": "consumedbylove",
+"label": "Consumed by Love, by Mary Elizabeth Anne Kloska, Fiat+"
+},
+{
+"slug": "consuminglove",
+"label": "Consuming Love, by Fr. Gregory Cleveland, OMV"
+},
+{
+"slug": "contemporarysacred",
+"label": "Contemporary Sacred Art, by Dr. Michela Beatrice Ferri"
+},
+{
+"slug": "car",
+"label": "Content Area Reading, by Paula Witkowski and Dianne Swenson Koehnecke"
+},
+{
+"slug": "contracttheory",
+"label": "Contract Theory and the Status of the Individual in Suarez (1548˗1617) and Locke (1632-1704), by Jean-Paul Coujou"
+},
+{
+"slug": "corridorsoftheabsurd",
+"label": "Corridors of the Absurd, by Kenneth Francis"
+},
+{
+"slug": "covid19",
+"label": "Covid 19 and the War Against Reality, by Thaddeus Kozinski, Ph.D."
+},
+{
+"slug": "crossofsecrets",
+"label": "Cross of Secrets, by Thérèse Judeana"
+},
+{
+"slug": "crucifiedlove",
+"label": "Crucified Love, by Dr. Mary Elizabeth Anne Kloska, Fiat+"
+},
+{
+"slug": "cryoneness",
+"label": "Cry Oneness, by Joe Avalos"
+},
+{
+"slug": "culture",
+"label": "Culture, Truth and Knowledge, by Thomas Storck"
+},
+{
+"slug": "curacion",
+"label": "Curación y Sanación, by Eric Manuel Torres (Spanish)"
+},
+{
+"slug": "curingandhealing",
+"label": "Curing and Healing, by Eric Manuel Torres"
+},
+{
+"slug": "currentsofwater",
+"label": "Currents of Water, by Wendy Forest"
+},
+{
+"slug": "curseofthecoins",
+"label": "Curse of the Coins, by Dianne Ahern"
+},
+{
+"slug": "lawrence",
+"label": "D.H. Lawrence, Traditionalist, by John Michael Klink"
+},
+{
+"slug": "dailyjournal",
+"label": "Daily Journal, by Gina Witt"
+},
+{
+"slug": "damnatio-memoriae",
+"label": "Damnatio Memoriae, by Chai Mahfood"
+},
+{
+"slug": "daysandnights",
+"label": "Days and Nights in Suburbia, by Kenneth Francis"
+},
+{
+"slug": "domesticabuse",
+"label": "Dealing Effectively with Domestic Abuse, by Sr. Adaku Helen Ogbuji, CCVI, PhD"
+},
+{
+"slug": "dearmomma",
+"label": "Dear Momma, by Alex Gotay"
+},
+{
+"slug": "dearmrputin",
+"label": "Dear Mr Putin, by Peter Breen"
+},
+{
+"slug": "defendinghumandignity",
+"label": "Defending Human Dignity, by Marie Brousseau"
+},
+{
+"slug": "defiantshepherds",
+"label": "Defiant Shepherds, by Peter Csillag"
+},
+{
+"slug": "demeureetpassage",
+"label": "Demeure et Passage, by Laurent Fourquet (French)"
+},
+{
+"slug": "derbauer",
+"label": "Der Bauer, der Bergmann und der Handwerker, by Ben Bongers (German)"
+},
+{
+"slug": "devocionesdiarias",
+"label": "Devociones Diarias de LIFE Runners, by Dr. Patrick Castle and Bernadette Costello (Spanish)"
+},
+{
+"slug": "dewey",
+"label": "Dewey, A Novel, by Edward Castronova"
+},
+{
+"slug": "diaconalsilence",
+"label": "Diaconal Silence, by Deacon James Keating, Ph.D."
+},
+{
+"slug": "dialogueanddoublespeak",
+"label": "Dialogue and Doublespeak, by Dr. Donald G. Boland"
+},
+{
+"slug": "diamondsintherough",
+"label": "Diamonds in the Rough, by Sister Paula J. Miller, FSE"
+},
+{
+"slug": "diaryofacountrymother",
+"label": "Diary of a Country Mother, by Cynthia A. Montanaro"
+},
+{
+"slug": "dignitaspersonae",
+"label": "Dignitas personae, by The Congregation for the Doctrine of the Faith"
+},
+{
+"slug": "discerningstirrings",
+"label": "Discerning Stirrings, by Francis V. Tiso"
+},
+{
+"slug": "fullnessofreality",
+"label": "Discovering the Fullness of Reality, by Dr. David J. Keys"
+},
+{
+"slug": "disputedcatholiclandmarks",
+"label": "Disputed Catholic Landmarks, by Gerard Verschuuren"
+},
+{
+"slug": "doesgodexist",
+"label": "Does God Exist? A Socratic Dialogue on the Five Ways of Thomas Aquinas, by Matt Fradd and Robert Delfino"
+},
+{
+"slug": "donumvitae",
+"label": "Donum vitae, by The Congregation for the Doctrine of the Faith"
+},
+{
+"slug": "seedsamongthorns",
+"label": "Don’t Plant Your Seeds Among Thorns, by Jenny duBay"
+},
+{
+"slug": "eastandsoutheastasianhistory",
+"label": "East and South East Asian History, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "easterncivilization",
+"label": "Eastern Civilization from a Catholic Viewpoint, by Fr. Peter Samuel Kucer, MSA, STD"
+},
+{
+"slug": "economicscience",
+"label": "Economic Science and St. Thomas Aquinas, by Dr. Donald Boland"
+},
+{
+"slug": "elementsofchristianity",
+"label": "Elements of Christianity, by Tonino Vicari"
+},
+{
+"slug": "embraced",
+"label": "Embraced, by Sr. M. Gianna Casino, LIHM"
+},
+{
+"slug": "emotionalimpacts",
+"label": "Emotional Impacts of Life Beyond Convent Walls, by Sr. Adaku Helen Ogbuji, CCVI, PhD"
+},
+{
+"slug": "ladignitehumaine",
+"label": "En Défense de la Dignité Humaine, by Marie Brousseau (French)"
+},
+{
+"slug": "ennoblingencounters",
+"label": "Ennobling Encounters, by Dr. Richard Bishirjian"
+},
+{
+"slug": "eritis-mihi-testes",
+"label": "Eritis Mihi Testes, by Fr. Eugene Azorji"
+},
+{
+"slug": "escapinganxiety",
+"label": "Escaping Anxiety, by Albert E. Hughes and Ronda Chervin"
+},
+{
+"slug": "espososespirituales",
+"label": "Esposos Espirituales – Padres Espirituales, by Obispo Felipe J. Estévez, S.T.D. and Obispo Andrew H. Cozzens, S.T.D. (Spanish)"
+},
+{
+"slug": "gilson",
+"label": "Essays on the Life and Work of Étienne Gilson, by Dr. Peter Anthony Achilles Redpath"
+},
+{
+"slug": "ethicstoday",
+"label": "Ethics Today and Saint Thomas Aquinas, by Dr. Donald G. Boland"
+},
+{
+"slug": "etrelepatron",
+"label": "Être le patron, by Ian Wilders and Joan Kingsland (French)"
+},
+{
+"slug": "eugeniozolli",
+"label": "Eugenio Zolli, by Judith Cabaud"
+},
+{
+"slug": "eventoday",
+"label": "Even Today, by Fr. Dennis Billy, C.Ss.R."
+},
+{
+"slug": "pendulum",
+"label": "Eventually, the Pendulum will Swing, by Bob Sizemore"
+},
+{
+"slug": "everdeepeningascent",
+"label": "Ever Deepening Ascent, by Fr. Gregory Cleveland, OMV"
+},
+{
+"slug": "everywhen",
+"label": "Everywhen, by Dr. Thomas P. Sheahen"
+},
+{
+"slug": "experiencinggod",
+"label": "Experiencing God, by Robin Arthur"
+},
+{
+"slug": "therealpresence",
+"label": "Exploring the Belief in the Real Presence (Second Edition), by Dr. David J. Keys"
+},
+{
+"slug": "spiritualexperiences",
+"label": "Expressing Spiritual Experiences through Images, Poems, and Prayers, by Sr. Adaku Helen Ogbuji, CCVI, PhD"
+},
+{
+"slug": "eyeofthetiber",
+"label": "Eye of the Tiber, by S.C. Naoum"
+},
+{
+"slug": "eyewitnesses",
+"label": "Eyewitnesses, by Fr. John Horn, S.J."
+},
+{
+"slug": "faithandfacebook",
+"label": "Faith and Facebook, by Fr. Dominic Ibok, D.Min."
+},
+{
+"slug": "faithandreason",
+"label": "Faith and Reason, by Dr. Gerard M. Verschuuren"
+},
+{
+"slug": "faithincrisis",
+"label": "Faith in Crisis, by Andrew Likoudis"
+},
+{
+"slug": "faith",
+"label": "Faith That Makes You Think, by Gerard Verschuuren"
+},
+{
+"slug": "faithnotconvenience",
+"label": "Faith, Not Convenience, by Fr. Jacob Dankasa"
+},
+{
+"slug": "fardistantshores",
+"label": "Far Distant Shores and Other Stories, by Fiorella De Maria"
+},
+{
+"slug": "feminine-free-and-faithful",
+"label": "Feminine, Free and Faithful, by Dr. Ronda Chervin"
+},
+{
+"slug": "fiat",
+"label": "Fiat, by Rev. Alfredo I. Hernández"
+},
+{
+"slug": "figures",
+"label": "Figures in Orbits of Symphony, by Angelyn Spignesi Kopylec Arden"
+},
+{
+"slug": "findingflannery",
+"label": "Finding Flannery, by Christina Brajkovich, Karen Anne Mahoney, and Roxane B. Salonen"
+},
+{
+"slug": "findinggodintheworld",
+"label": "Finding God in the World, by Fr. Christopher Seith"
+},
+{
+"slug": "findingserenity",
+"label": "Finding Serenity, by Joseph J Hurley"
+},
+{
+"slug": "fisherofmen",
+"label": "Fisher of Men, by Irvin Kloska"
+},
+{
+"slug": "floating",
+"label": "Floating to the Shore of Eternity, by Ronda Chervin"
+},
+{
+"slug": "flowgentlydays",
+"label": "Flow Gently Days, by Rachel Heise"
+},
+{
+"slug": "followthescience",
+"label": "Follow the Science, by Dr. George Mychaskiw II"
+},
+{
+"slug": "fortheloveofgod",
+"label": "For the Love of God, by Kristina R. Olsen"
+},
+{
+"slug": "formationactivities",
+"label": "Formation Activities and Catholic Seminarians, by Rev. Alfredo I. Hernández"
+},
+{
+"slug": "formingpriests",
+"label": "Forming Priests as Animators of Evangelization, by Deacon James Keating, Ph.D."
+},
+{
+"slug": "foundationalprinciples",
+"label": "Foundational Principles of a Disciple of Jesus, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "foundations",
+"label": "Foundations for Universal Certitudes, by Dennis Bonnette, Ph.D."
+},
+{
+"slug": "fourcatholicphilosophers",
+"label": "Four Catholic Philosophers, by Richard A. Spinello"
+},
+{
+"slug": "fourseasons",
+"label": "Four Seasons, by Regina Cousino and 3 others"
+},
+{
+"slug": "franciscanism",
+"label": "Franciscanism, by Bob Sizemore"
+},
+{
+"slug": "freedomandtruth",
+"label": "Freedom and Truth in Suffering, by Sydney March, BA (Theology), BSN, MS (Bioethics), MA (Moral Theology), RN, PHN"
+},
+{
+"slug": "transcendentwillingness",
+"label": "From Functionalistic Willfulness to Transcendent Willingness, by Msgr. Albert Kuuire"
+},
+{
+"slug": "internationallaw",
+"label": "From the Law of Nations to the Emergence of International Law, by Jean-Paul Coujou"
+},
+{
+"slug": "fromwhereshallcomeourhelp",
+"label": "From Where Shall Come Our Help? The Lament of Abused Persons, by Henry Onwusoro Ogbuji"
+},
+{
+"slug": "fueradelastinieblas",
+"label": "Fuera de las Tinieblas, by Mary Kloska (Spanish)"
+},
+{
+"slug": "funisnotenough",
+"label": "Fun is Not Enough, by Fr. Francis Canavan, SJ"
+},
+{
+"slug": "galahad",
+"label": "Galahad, by Michael Walker"
+},
+{
+"slug": "gandydancers",
+"label": "Gandy Dancers, by Phillip E. Mahfood"
+},
+{
+"slug": "genderideology",
+"label": "Gender Ideology and Pastoral Practice, by Theresa Farnan, Susan Selner-Wright, and Robert L. Fastiggi"
+},
+{
+"slug": "giftsofprovidence",
+"label": "Gifts of Providence, by John Klink"
+},
+{
+"slug": "givemeyourheart",
+"label": "Give Me Your Heart, by Charles Rich"
+},
+{
+"slug": "glimpsesoflight",
+"label": "Glimpses of Light, by Theresa Hickey"
+},
+{
+"slug": "globalhealing",
+"label": "Global Healing, by Robin Arthur"
+},
+{
+"slug": "goat-song",
+"label": "Goat-Song and Other Stories, by David Ross"
+},
+{
+"slug": "godasfather",
+"label": "God as Father and Priests as Fathers, Brothers, Bridegrooms, and Disciples, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "godchristthechurch",
+"label": "God, Christ, the Church, by Arturo Cattaneo"
+},
+{
+"slug": "godscreation",
+"label": "God’s Creation, by Mary E. Grenchus"
+},
+{
+"slug": "godsmemoir",
+"label": "God’s Memoir, by Kristina Olsen, OCDS, PhD"
+},
+{
+"slug": "godsnature",
+"label": "God’s Nature and Relation to Creatures, by Dennis Bonnette, Ph.D."
+},
+{
+"slug": "goingforth",
+"label": "Going Forth, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "goingsolo",
+"label": "Going Solo, by Anne Stokes"
+},
+{
+"slug": "granadanoir",
+"label": "Granada Noir, by James Harold Storbakken"
+},
+{
+"slug": "catholicreligious",
+"label": "Handbook for Catholic Religious, by Fr. Bevil Bramwell, OMI"
+},
+{
+"slug": "haymarkettownv2",
+"label": "Haymarket Town, by Albert E. Stimac"
+},
+{
+"slug": "haymarkettownv1",
+"label": "Haymarket Town, by Albert E. Stimac"
+},
+{
+"slug": "healingmeditations",
+"label": "Healing Meditations from the Gospel of St. John, by Dr. Ross Porter and Ronda Chervin"
+},
+{
+"slug": "healingofrejection",
+"label": "Healing of Rejection with the Help of the Lord, A Survivor’s Guide, by Dr. Ronda Chervin"
+},
+{
+"slug": "healingprayer",
+"label": "Healing Prayer, by Fr. John Horn, S.J."
+},
+{
+"slug": "hearingvoices",
+"label": "Hearing Voices, by Barbara Ruth Saunders"
+},
+{
+"slug": "heartspeakstoheart",
+"label": "Heart Speaks to Heart, by Fr. John Horn, S.J."
+},
+{
+"slug": "helpdantehelpitaly",
+"label": "Help Dante Help Italy, by Daniel Fitzpatrick"
+},
+{
+"slug": "heresia",
+"label": "Heresia Disfarçada de Tradição, by Pedro Gabriel (Portuguese)"
+},
+{
+"slug": "heresy",
+"label": "Heresy Disguised as Tradition, by Pedro Gabriel"
+},
+{
+"slug": "hisdivinepresence",
+"label": "His Divine Presence, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "hisspokenwords",
+"label": "His Spoken Words, by Richard Ruesch"
+},
+{
+"slug": "historicalbooks",
+"label": "Historical Books, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "historyofpeter",
+"label": "History of Peter, by Roger Skrenes"
+},
+{
+"slug": "historyofeucharist",
+"label": "History of the Eucharist, by Roger Skrenes"
+},
+{
+"slug": "holding-hands-with-god",
+"label": "Holding Hands with God, by Dr. Ronda Chervin"
+},
+{
+"slug": "hundredacrewood",
+"label": "Holiness in the Hundred-Acre Wood (or What Tiggers Like Best!), by Fr. Lawrence Maria Waszkiewicz"
+},
+{
+"slug": "holyexercises",
+"label": "Holy Exercises, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "holylandchronicle",
+"label": "Holy Land Chronicle, by Fr. Jeffrey “Skip” Thompson, MSA"
+},
+{
+"slug": "homeforthehomily",
+"label": "Home for the Homily, by Kiki Latimer"
+},
+{
+"slug": "homework",
+"label": "Homework, by Phillip Emile Mahfood and Sebastian Phillip Mahfood"
+},
+{
+"slug": "homilettes",
+"label": "Homilettes, by Fr. Timothy Horner, OSB"
+},
+{
+"slug": "honestrustandgold",
+"label": "Honest Rust and Gold, by Francis Etheredge"
+},
+{
+"slug": "houseofgold",
+"label": "House of Gold, by Mary Elizabeth Anne Kloska, Fiat+"
+},
+{
+"slug": "evolution",
+"label": "How is God Involved in Evolution?, by Joe P. Provenzano, Ron D. Morgan, and Dan R. Provenzano"
+},
+{
+"slug": "music",
+"label": "How Music is Like Other Things You Never Imagined, by Michael Kurek"
+},
+{
+"slug": "howsaintschange",
+"label": "How Saints Change, by Kristina R. Olsen, Ph.D., OCDS"
+},
+{
+"slug": "howtoflourish",
+"label": "How to Flourish in a Fallen World, by Dr. Donald DeMarco"
+},
+{
+"slug": "howtohear",
+"label": "How to Hear the Holy Spirit, by Terry Modica"
+},
+{
+"slug": "howtolisten",
+"label": "How to Listen & How to Speak, by Dr. Peter Redpath"
+},
+{
+"slug": "howtopray",
+"label": "How to Pray in the Power of the Holy Spirit, by Terry Modica"
+},
+{
+"slug": "thegreatideas",
+"label": "How to Think about The Great Ideas, by Mortimer Adler"
+},
+{
+"slug": "how-you-can-build",
+"label": "How YOU Can Build the World’s Largest Second-Hand, Catholic Bookstore, by Bruce Mac Vicar and Sebastian Mahfood"
+},
+{
+"slug": "humannature",
+"label": "Human Nature, by Francis Etheredge"
+},
+{
+"slug": "humansexuality",
+"label": "Human Sexuality, by Fr. Dominic Anaeto"
+},
+{
+"slug": "hunterfindsahome",
+"label": "Hunter Finds a Home, by Nancy Olson"
+},
+{
+"slug": "bambini",
+"label": "I bambini della cappella e il Primo Natale, by E. G. Enga (Italian)"
+},
+{
+"slug": "talktogod",
+"label": "I Talk to God about You, by Sr. M. Gianna Casino, LIHM"
+},
+{
+"slug": "thealtarofgod",
+"label": "I Will Go Unto the Altar of God, by Gary Campbell"
+},
+{
+"slug": "icefog",
+"label": "Ice Fog, Spirit Fire and the Narrow Gate, by Albert E. Hughes"
+},
+{
+"slug": "ignoranceofthingsdivine",
+"label": "Ignorance of Things Divine, by Andrew Mioni"
+},
+{
+"slug": "imaginethejoy",
+"label": "Imagine the Joy! Reveries on Divine Revelation, by Freddie Stewart, Jr."
+},
+{
+"slug": "shadow",
+"label": "In Our Lady’s Shadow, by Mary Kloska"
+},
+{
+"slug": "inpraiseoflife",
+"label": "In Praise of Life, by Dr. Donald DeMarco"
+},
+{
+"slug": "inquestofscience",
+"label": "In Quest of Science, by Dr. Peter Anthony Achilles Redpath"
+},
+{
+"slug": "deadbeetle",
+"label": "In the Belly of a Dead Beetle, by Kenneth Francis"
+},
+{
+"slug": "inwhomiamwellpleased",
+"label": "In Whom I Am Well Pleased, by Edward T. Byrne"
+},
+{
+"slug": "incarnationalspirituality",
+"label": "Incarnational Spirituality, by Sr. Adaku Helen Ogbuji, CCVI, PhD"
+},
+{
+"slug": "inculturation",
+"label": "Inculturation, by Brian Keith"
+},
+{
+"slug": "influenceofchildhoodexperiences",
+"label": "Influence of Childhood Experiences on Faith Development, by Sr. Adaku Helen Ogbuji, CCVI, PhD"
+},
+{
+"slug": "observations",
+"label": "Inspirational Observations of Our Catholic Faith, by Dominic Tarquin"
+},
+{
+"slug": "intotheheart",
+"label": "Into the Heart of Saint Joseph, by Jason Schreder"
+},
+{
+"slug": "soulthatsings",
+"label": "It is My Soul that Sings, by Charles Gordon Rex, Jr."
+},
+{
+"slug": "everybodysworld",
+"label": "It’s Everybody’s World, by Robin Arthur"
+},
+{
+"slug": "jacobswood",
+"label": "Jacob’s Wood, by Fr. Dennis Billy, C.Ss.R."
+},
+{
+"slug": "janielearnsthewayofthecross",
+"label": "Janie Learns the Way of the Cross, by Joy Ruli Domangue"
+},
+{
+"slug": "jesuschrist",
+"label": "Jesus Christ, by Fr. Paul Ezinando"
+},
+{
+"slug": "scandalofparticularity",
+"label": "Jesus Christ, Scandal of Particularity, by Eduardo J. Echeverria"
+},
+{
+"slug": "jesusrisingvol2",
+"label": "Jesus Rising™, by Zach Engelbert"
+},
+{
+"slug": "jesusrisingvol1",
+"label": "Jesus Rising™, by Zach Engelbert"
+},
+{
+"slug": "ministryofliberation",
+"label": "Jesus’ Ministry of Liberation, by Fr. Aaron Agorsor"
+},
+{
+"slug": "jimmathysodyssey",
+"label": "Jimmathy’s Odyssey, by Elsie Schwarz and 3 others"
+},
+{
+"slug": "jimmathysodyssey2",
+"label": "Jimmathy’s Odyssey 2, by Simon Sidorski and 3 others"
+},
+{
+"slug": "jimmathysodyssey3",
+"label": "Jimmathy’s Odyssey 3, by Violet Alton and 3 others"
+},
+{
+"slug": "johnsgospel",
+"label": "John’s Gospel, by Fr. Peter Grover, OMV"
+},
+{
+"slug": "josephofnazareth",
+"label": "Joseph of Nazareth, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "journeytoforgiveness",
+"label": "Journey to Forgiveness, by Regina Civiletti"
+},
+{
+"slug": "journeyingtowardsselfmastery",
+"label": "Journeying towards Self-Mastery, by Fr. Benjamin Bala"
+},
+{
+"slug": "journeysinfaith",
+"label": "Journeys in Faith with Anne DeSantis, by Anne DeSantis"
+},
+{
+"slug": "kakamaka",
+"label": "Kakamaka and 99 Other Words We Should Bring Back into Everyday Use, by Dr. Sebastian Mahfood, OP"
+},
+{
+"slug": "casket",
+"label": "Keep the Basket away from the Casket, by Fr. Eugen Nkardzedze"
+},
+{
+"slug": "knowinggodswill",
+"label": "Knowing God’s Will and Doing it Well, by Terry Modica"
+},
+{
+"slug": "known",
+"label": "Known, by Cathy Garland and Dr. Randy Colver"
+},
+{
+"slug": "lacattivacondotta",
+"label": "La Cattiva Condotta Sessuale del Clero, by Jane F. Adolphe and Ronald J. Rychlak (Italian)"
+},
+{
+"slug": "lacrisisenlaiglesia",
+"label": "La Crisis en la Iglesia, by Ronda Chervin (Spanish)"
+},
+{
+"slug": "ladisciplinaspirituale",
+"label": "La disciplina spirituale, by James S. Cutsinger (Italian)"
+},
+{
+"slug": "ladouleurdelagrace",
+"label": "La Douleur de la Grâce, by Joni J. Seith (French)"
+},
+{
+"slug": "navidad",
+"label": "La Navidad, by Mario Ramos-Reyes (Spanish)"
+},
+{
+"slug": "redencion",
+"label": "La Redención de San Isidro, by Padre Lorenzo Eduardo Tucker, SOLT (Spanish)"
+},
+{
+"slug": "carismaticarevisada",
+"label": "La Renovación Carismática Católica , Revisada, by Fr. Ray Introvigne, M.Div. and William Ayles, D.D. (Spanish)"
+},
+{
+"slug": "saintete",
+"label": "La Sainteté de la Féminité, by Mary Kloska (French)"
+},
+{
+"slug": "lasantidaddelamujer",
+"label": "La Santidad de la Mujer, by Mary Kloska (Spanish)"
+},
+{
+"slug": "lavisioncristiana",
+"label": "La visión cristiana de la ciencia y la tecnología en Teilhard de Chardin, by Agustín Udías, S.J. (Spanish)"
+},
+{
+"slug": "lauraslocker",
+"label": "Laura’s Locker, by Michael LaPenna"
+},
+{
+"slug": "lavishedinlove",
+"label": "Lavished in Love, by Dr. Marcus B. Peter"
+},
+{
+"slug": "leadership-vol4",
+"label": "Leadership, by Juan Pablo Stegmann, Ph.D."
+},
+{
+"slug": "leadership-vol3",
+"label": "Leadership, by Juan Pablo Stegmann, Ph.D."
+},
+{
+"slug": "leadership-vol2",
+"label": "Leadership, by Juan Pablo Stegmann, Ph.D."
+},
+{
+"slug": "leadership-vol1",
+"label": "Leadership, by Juan Pablo Stegmann, Ph.D."
+},
+{
+"slug": "learntocoach",
+"label": "Learn to Coach, Learn to Lead, by Sean Kelley"
+},
+{
+"slug": "learning",
+"label": "Learning, by Vicente F. Estrada"
+},
+{
+"slug": "ledbythespirit",
+"label": "Led by the Spirit, by Dennis J. Billy, C.Ss.R."
+},
+{
+"slug": "leonieslabyrinth",
+"label": "Leonie’s Labyrinth, by Patricia Hershwitzky, Ed.S."
+},
+{
+"slug": "les-deux-principales-sources",
+"label": "Les deux principales sources de la prière de Marie de l’Incarnation, by Père Michel Legault, MSA (French)"
+},
+{
+"slug": "liderazgo-vol-4",
+"label": "Liderazgo, by Juan Pablo Stegmann, Ph.D. (Spanish)"
+},
+{
+"slug": "liderazgo-vol-3",
+"label": "Liderazgo, by Juan Pablo Stegmann, Ph.D. (Spanish)"
+},
+{
+"slug": "liderazgo-vol-2",
+"label": "Liderazgo, by Juan Pablo Stegmann, Ph.D. (Spanish)"
+},
+{
+"slug": "liderazgo-vol-1",
+"label": "Liderazgo, by Juan Pablo Stegmann, Ph.D. (Spanish)"
+},
+{
+"slug": "lifeatthemargins",
+"label": "Life at the Margins, by Carmel Duca"
+},
+{
+"slug": "soulmaking",
+"label": "Life is a Vale of Soul-Making, by Dr. Donald DeMarco"
+},
+{
+"slug": "liferunners",
+"label": "LIFE Runners Daily Devotions, by Dr. Patrick Castle and Bernadette Costello"
+},
+{
+"slug": "lightforthejourney",
+"label": "Light for the Journey, by the Association of St. Teresa"
+},
+{
+"slug": "lightoffaith",
+"label": "Light of Faith, by Grace Bourget"
+},
+{
+"slug": "lightoftheworld",
+"label": "Light of the World, by Lynda Rozell"
+},
+{
+"slug": "lightingiseverything",
+"label": "Lighting is Everything, by Glenn Morrow"
+},
+{
+"slug": "littlepilgrimofhope",
+"label": "Little Pilgrim of Hope, by Laura Fredrickson"
+},
+{
+"slug": "livedexperience",
+"label": "Lived Experience and the Search for Truth, by Deborah Savage and Robert L. Fastiggi"
+},
+{
+"slug": "living",
+"label": "Living as Long as I Can as Well as I Can, by James Pomeroy"
+},
+{
+"slug": "livingfiatcrucifiedlove",
+"label": "Living Fiat Crucified Love, by Dr. Mary Elizabeth Anne Kloska, Fiat+"
+},
+{
+"slug": "livinginthepower",
+"label": "Living in the Power of the Holy Spirit, by Terry Modica"
+},
+{
+"slug": "livingmyfaith",
+"label": "Living My Faith, by Pat Arch"
+},
+{
+"slug": "locustsandwildhoney",
+"label": "Locusts and Wild Honey, by Fr. Dennis Billy, C.Ss.R."
+},
+{
+"slug": "logicscience",
+"label": "Logic, Science, and St. Thomas Aquinas, by Dr. Donald G. Boland"
+},
+{
+"slug": "doyoumeanme",
+"label": "Lord, Do You Mean Me? A father-Catechist!, by Francis Etheredge"
+},
+{
+"slug": "losprincipiosdelcambio",
+"label": "Los principios del cambio, by Kristina R. Olsen (Spanish)"
+},
+{
+"slug": "lostandfound",
+"label": "Lost and Found, by Sarah Jane Faidi"
+},
+{
+"slug": "lostinpeterstomb",
+"label": "Lost in Peter’s Tomb, by Dianne Ahern"
+},
+{
+"slug": "loveandlife",
+"label": "Love and Life, by Dr. Donald DeMarco"
+},
+{
+"slug": "magnificahumanitas",
+"label": "Magnifica Humanitas-A Critique of the Foundations on which the Encyclical is Constructed, by Dr. Donald G. Boland"
+},
+{
+"slug": "magnifylove",
+"label": "Magnify Love, by Nicole Berlucchi"
+},
+{
+"slug": "makeyourhomeinme",
+"label": "Make Your Home in Me, by Father Éamonn Bourke"
+},
+{
+"slug": "makingtheimpossiblepossible",
+"label": "Making the Impossible Possible, by Fr. Peter Grover, OMV"
+},
+{
+"slug": "manningup",
+"label": "Manning Up! Lessons from St. Joseph and Jesus, by Fr. Michael Nixon"
+},
+{
+"slug": "mansnature",
+"label": "Man’s Nature–Spiritual, Immortal, and Free, by Dennis Bonnette, Ph.D."
+},
+{
+"slug": "marialanuevamujer",
+"label": "María, la Nueva Mujer, by Diego G. Passadore (Spanish)"
+},
+{
+"slug": "mariasdynasty",
+"label": "Maria’s Dynasty and Songs of her Family, by George Luvisi"
+},
+{
+"slug": "markontheline",
+"label": "Mark on the Line, by Lawrence Hopperton"
+},
+{
+"slug": "marryingtherosary",
+"label": "Marrying the Rosary to the Divine Mercy Chaplet, by Shane Kapler"
+},
+{
+"slug": "maryanddragons",
+"label": "Mary, by Keith Berubé"
+},
+{
+"slug": "maryandbioethics",
+"label": "Mary and Bioethics, by Francis Etheredge"
+},
+{
+"slug": "marymymother",
+"label": "Mary, My Mother, by Agustín Giménez González"
+},
+{
+"slug": "marystar",
+"label": "Mary, Star of the New Evangelization, by James Likoudis"
+},
+{
+"slug": "marythebeloved",
+"label": "Mary, the Beloved, by Keith Berubé"
+},
+{
+"slug": "marythenewwoman",
+"label": "Mary, the New Woman, by Diego G. Passadore"
+},
+{
+"slug": "massdivisions",
+"label": "Mass Divisions, by Roc O’Connor, SJ"
+},
+{
+"slug": "masteringthetools",
+"label": "Mastering the Tools of Thought and Expression, by T. R. Wrye Kozinski, M.A.L.A., Dr. Thaddeus Kozinski, and Maryann Hedstrom"
+},
+{
+"slug": "mastersofinteriorspace",
+"label": "Masters of Interior Space, by Fr. Lawrence Tucker, SOLT"
+},
+{
+"slug": "meditations",
+"label": "Meditations on Deification and the Luminous Mysteries, by Matthew A. Tsakanikas, STD"
+},
+{
+"slug": "meditationsonmylife",
+"label": "Meditations on My Life as a Brooklyn Existentialist, Philosophical Paladin, and Samurai Thomist, by Dr. Peter Anthony Achilles Redpath"
+},
+{
+"slug": "medjugorje-fr",
+"label": "Medjugorje, by Penny Abbruzzese (French)"
+},
+{
+"slug": "medjugorje",
+"label": "Medjugorje, by Penny Abbruzzese"
+},
+{
+"slug": "memoirofgrace",
+"label": "Memoir of Grace (Children of the Cross), by Aqif Shahzad"
+},
+{
+"slug": "memorizelatinmass",
+"label": "Memorize the Latin Mass!, by Kevin Vost, Psy.D."
+},
+{
+"slug": "memorize-the-mass",
+"label": "Memorize the Mass!, by Dr. Kevin Vost"
+},
+{
+"slug": "mercyinallthings",
+"label": "Mercy in All Things, by Father Éamonn Bourke"
+},
+{
+"slug": "metaphysicstruthandstthomasaquinas",
+"label": "Metaphysics, Truth and St. Thomas Aquinas, by Dr. Donald G. Boland"
+},
+{
+"slug": "metaphysics-ontology",
+"label": "Metaphysics/Ontology and St. Thomas Aquinas, by Dr. Donald G. Boland"
+},
+{
+"slug": "miadibescares",
+"label": "Miadibes Cares, by Kelly Mahfood"
+},
+{
+"slug": "mindingmom",
+"label": "Minding Mom, by Lisa Livezey"
+},
+{
+"slug": "minorsetback",
+"label": "Minor Setback or Major Disaster? The Rise and Demise of Minor Seminaries in the United States, 1958-1983, by Fr. Robert Anello, MSA"
+},
+{
+"slug": "miraclemission",
+"label": "Miracle Mission to Medjugorje, by Barbara Lorenzo"
+},
+{
+"slug": "missionarypriests",
+"label": "Missionary Priests in the Homeland, by Dr. Sebastian Mahfood, OP and Bishop Richard Henning"
+},
+{
+"slug": "modernchains",
+"label": "Modern Chains, by Neal Flesher"
+},
+{
+"slug": "moderndaycensorship",
+"label": "Modern-Day Censorship, by Jane F. Adolphe, Robert L. Fastiggi, and Daniel B. Gallagher"
+},
+{
+"slug": "moneymarketsandmorals",
+"label": "Money, Markets and Morals, by Thomas Storck"
+},
+{
+"slug": "morningswithmary",
+"label": "Mornings with Mary (A Rosary Prayer Book), by Mary Kloska"
+},
+{
+"slug": "mountdoom",
+"label": "Mount Doom, by Paul List and Ali Ghaffari"
+},
+{
+"slug": "moylettsconfessions",
+"label": "Moylett’s Confessions, by Matthew Richards"
+},
+{
+"slug": "mycatholicconversion",
+"label": "My Catholic Conversion, by Kristina R. Olsen"
+},
+{
+"slug": "myjourneysend",
+"label": "My Journey’s End, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "myrestlessheart",
+"label": "My Restless Heart Finds Rest in You, by Edward Schallert"
+},
+{
+"slug": "mysealonhisheart",
+"label": "My Seal on His Heart, by Fr. Gregory Cleveland, OMV"
+},
+{
+"slug": "mysheephearmyvoice",
+"label": "My Sheep Hear My Voice, by Michael Vacca and Sarah Vacca"
+},
+{
+"slug": "mysoulshallbehealed",
+"label": "My Soul Shall Be Healed, by Terry Modica"
+},
+{
+"slug": "mystory",
+"label": "My Story, by Richard J Bishirjian, Ph.D."
+},
+{
+"slug": "mysteries",
+"label": "Mysteries, by Robert J. Kurland"
+},
+{
+"slug": "natural-law-australian-style",
+"label": "Natural Law – Australian Style, by Dr. Donald G. Boland"
+},
+{
+"slug": "naturalphilosophy",
+"label": "Natural Philosophy, Modern Science and Saint Thomas Aquinas, by Dr. Donald G. Boland"
+},
+{
+"slug": "neveralone",
+"label": "Never Alone, by Dominic X. Pichotta"
+},
+{
+"slug": "newinsight",
+"label": "New Insight into Seeing the Holy Spirit at Work in Your Life, by Annette Hills"
+},
+{
+"slug": "newpaths",
+"label": "New Paths to God and the Soul, by Roger Skrenes"
+},
+{
+"slug": "nkar",
+"label": "Nkar, by Fr. Eugen Nkardzedze"
+},
+{
+"slug": "nolongeri",
+"label": "No Longer I, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "noparanosotros",
+"label": "Non Nobis Domine, by Marge Giangiulio (Spanish)"
+},
+{
+"slug": "nonnobisdomine",
+"label": "Non Nobis Domine, by Marge Giangiulio"
+},
+{
+"slug": "nonsense-to-horsesense",
+"label": "Nonsense to Horse-Sense, by P. D. “Dave” Basconi"
+},
+{
+"slug": "nudussequens",
+"label": "Nudus Sequens?, by Sr. Anne Frances Ai Le, OP, PhD, MATS"
+},
+{
+"slug": "nuggetsofwisdom",
+"label": "Nuggets of Wisdom, by Bob Sizemore and Ronda Chervin"
+},
+{
+"slug": "obsidianmirth",
+"label": "Obsidian Mirth, by Thom Brucie"
+},
+{
+"slug": "judging",
+"label": "On Judging, Conscience and Predestination, by Frits Albers"
+},
+{
+"slug": "ontheendtimes",
+"label": "On the End Times, or The First Return of Christ, by Jacques Cabaud"
+},
+{
+"slug": "thirdpartsecret",
+"label": "On the Third Part of the Secret of Fatima, Second Edition, by Kevin J. Symonds"
+},
+{
+"slug": "oneclassroommanual",
+"label": "One Classroom Manual, 2nd Edition, by Colleen Mooney"
+},
+{
+"slug": "onlytheloversings",
+"label": "Only the Lover Sings, by Daniel Fitzpatrick"
+},
+{
+"slug": "onlywhatshecangive",
+"label": "Only What She Can Give, by Dennis Alberts"
+},
+{
+"slug": "ourbefriendinggod",
+"label": "Our Befriending God, by Fr. Dennis Billy, C.Ss.R."
+},
+{
+"slug": "sacredheart",
+"label": "Our House of the Sacred Heart, by Annabelle Moseley"
+},
+{
+"slug": "oursorrowfulmother",
+"label": "Our Sorrowful Mother, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "outofthedarkness",
+"label": "Out of the Darkness, by Mary Kloska"
+},
+{
+"slug": "wisdomcomes",
+"label": "Out of the Lips of Infants, Wisdom Comes, by Sr. Adaku Helen Ogbuji, CCVI, PhD"
+},
+{
+"slug": "paschaljoy",
+"label": "Overcome with Paschal Joy, by Rev. Matthew Pohlman"
+},
+{
+"slug": "painofgrace",
+"label": "Pain of Grace, by Joni J. Seith"
+},
+{
+"slug": "paradiseforgod",
+"label": "Paradise for God, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "paradoxes",
+"label": "Paradoxes of Faith and Reason, by Dr. Shalina Stilley"
+},
+{
+"slug": "pmo",
+"label": "Parish Management and Operations, by Michael A. Brinda"
+},
+{
+"slug": "pastorallessons",
+"label": "Pastoral Lessons, by Fr. Richard O Connor, D.D."
+},
+{
+"slug": "pastoraltipoftheday",
+"label": "Pastoral Tip of the Day, by Rev. Shane Deman, S.T.D."
+},
+{
+"slug": "pavementprayers",
+"label": "Pavement Prayers, by Ivan Arthur"
+},
+{
+"slug": "pentateuch",
+"label": "Pentateuch, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "peregrino-prodigo",
+"label": "Peregrino Pródigo, by Peter Breen (Spanish)"
+},
+{
+"slug": "peterandwendy",
+"label": "Peter and Wendy, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "philomena",
+"label": "Philomena, by Dr. Keith Berube"
+},
+{
+"slug": "doorwaytowisdom",
+"label": "Philosophy as the Doorway to Wisdom, by Dr. Donald DeMarco"
+},
+{
+"slug": "philosophybeginsinwonder",
+"label": "Philosophy Begins in Wonder, by Stephen D. Schwarz and Kiki Latimer"
+},
+{
+"slug": "philosophyfridays",
+"label": "Philosophy Fridays, by Matthew D’Antuono"
+},
+{
+"slug": "politicalscienceandsaintthomasaquinas",
+"label": "Political Science and Saint Thomas Aquinas, by Dr. Donald G Boland"
+},
+{
+"slug": "politicalscience",
+"label": "Political Science from a Catholic Perspective, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "politicslawreligion",
+"label": "Politics, Law & Religion in Times of COVID, by Jane F. Adolphe, Fulvio Di Blasi, and Robert L. Fastiggi"
+},
+{
+"slug": "piusxii",
+"label": "Pope Pius XII and Modern Science, by Frits Albers"
+},
+{
+"slug": "pars",
+"label": "Posttraumatic Abortion-Related Stress in Psychiatric Outpatients, by David C. Hanley and 5 others"
+},
+{
+"slug": "developmentalpsychologysecondaryschool",
+"label": "Power of Developmental Psychology for Secondary School Teachers and Students, by Sr. Elizabeth Ngozi Okpalaenwe, Ph.D."
+},
+{
+"slug": "practicaldevelopmentalpsychology",
+"label": "Practical Developmental Psychology for Primary School Pupils, by Sr. Elizabeth Ngozi Okpalaenwe, Ph.D."
+},
+{
+"slug": "prayerfulstitchers",
+"label": "Prayerful Stitchers, by Helen Hoffner"
+},
+{
+"slug": "priestvictimsurrender",
+"label": "Priest, Victim, Surrender, by Fr. Eugène Prévost and Mother St. Teresa of Jesus"
+},
+{
+"slug": "princessofthenaseberrytree",
+"label": "Princess of the Naseberry Tree, by Kelly Mahfood"
+},
+{
+"slug": "principlesofchange",
+"label": "Principles of Change, by Kristina R. Olsen"
+},
+{
+"slug": "prolife",
+"label": "Pro-Life, Pro-Woman, Pro-Science, by Bonita Pratt"
+},
+{
+"slug": "prodigalpilgrim",
+"label": "Prodigal Pilgrim, by Peter Breen"
+},
+{
+"slug": "proofsforgod",
+"label": "Proofs for God–Some New Approaches, by Dennis Bonnette, Ph.D."
+},
+{
+"slug": "propheticliterature",
+"label": "Prophetic Literature, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "providential",
+"label": "Providential, by Steve Mamanella"
+},
+{
+"slug": "puffelenespanol",
+"label": "Puffel, by Hna. M. Gianna Casino, LIHM (Spanish)"
+},
+{
+"slug": "puffel",
+"label": "Puffel, by Sr. M. Gianna Casino, LIHM"
+},
+{
+"slug": "narwhal",
+"label": "Puffel Meets a Narwhal, by Sr. M. Gianna Casino, LIHM"
+},
+{
+"slug": "purgatory",
+"label": "Purgatory in the Words of Jesus, by Roger Skrenes"
+},
+{
+"slug": "quotablesaints",
+"label": "Quotable Saints, by Ronda Chervin"
+},
+{
+"slug": "radicalsurrender",
+"label": "Radical Surrender, by Fr. Michael Najim"
+},
+{
+"slug": "childrenofthecross",
+"label": "Raising ‘Children of the Cross’ (the Spiritual Formation of Children), by Mary Kloska"
+},
+{
+"slug": "rationalresponses",
+"label": "Rational Responses to Skepticism, by Dennis Bonnette, Ph.D."
+},
+{
+"slug": "reachingforheaven",
+"label": "Reaching for Heaven, by Dcn. Tony Surozenski"
+},
+{
+"slug": "reachingfortheresurrection",
+"label": "Reaching for the Resurrection, by Francis Etheredge"
+},
+{
+"slug": "recentcatholicphilosophy",
+"label": "Recent Catholic Philosophy, by Alan Vincelette"
+},
+{
+"slug": "redeemedbybeauty",
+"label": "Redeemed by Beauty, by Carmel Duca"
+},
+{
+"slug": "redeemingreason_part1",
+"label": "Redeeming Reason, by Eduardo J. Echeverria"
+},
+{
+"slug": "redeemingsex",
+"label": "Redeeming Sex, by Eduardo J. Echeverria"
+},
+{
+"slug": "refractionsoflight",
+"label": "Refractions of Light, by Kevin Symonds"
+},
+{
+"slug": "rekindlingwonder",
+"label": "Rekindling Wonder, by Fr. Chris Seith"
+},
+{
+"slug": "restoringthetempleofyourbody",
+"label": "Restoring the Temple of Your Body, by Laura Ercolino"
+},
+{
+"slug": "returntome",
+"label": "Return to Me, by Lynda Rozell"
+},
+{
+"slug": "returninghome",
+"label": "Returning Home, by Fr. Dennis J. Billy, C.Ss.R."
+},
+{
+"slug": "woodbury",
+"label": "Rev. Fr. Austin M. Woodbury, SM, PhD, STD and the Aquinas Academy (1945 – 1975), by Dr. Donald G. Boland"
+},
+{
+"slug": "revealedmysteries",
+"label": "Revealed Mysteries Rationally Defended, by Dennis Bonnette, Ph.D."
+},
+{
+"slug": "revelationship",
+"label": "Revelationship, by Cathy Garland and Dr. Randy Colver"
+},
+{
+"slug": "revelationshipdevotional",
+"label": "Revelationship Devotional & Study Guide, by Cathy Garland and Dr. Randy Colver"
+},
+{
+"slug": "rhymesofacceptance",
+"label": "Rhymes of Acceptance, by Michael Sansone"
+},
+{
+"slug": "rhymesofrepentance",
+"label": "Rhymes of Repentance, by Michael Sansone"
+},
+{
+"slug": "rigidez",
+"label": "Rigidez, by Pedro Gabriel (Portuguese)"
+},
+{
+"slug": "rigidity",
+"label": "Rigidity, by Pedro Gabriel"
+},
+{
+"slug": "riseandfall",
+"label": "Rise and Fall of the American Empire, by Dr. Richard Bishirjian"
+},
+{
+"slug": "romansbypaul",
+"label": "Romans by Paul, by Richard L. Akins"
+},
+{
+"slug": "rosaryconsecration",
+"label": "Rosary Consecration, by T.J. Burdick"
+},
+{
+"slug": "sacredbraille",
+"label": "Sacred Braille, by Annabelle Moseley"
+},
+{
+"slug": "sacredimages",
+"label": "Sacred Images and the Belief in the Real Presence, by Lisette A. Arguello"
+},
+{
+"slug": "truemyth",
+"label": "Sacred Scripture as the True Myth, by Richard Kaleb Hammond"
+},
+{
+"slug": "sadsongs",
+"label": "Sad Songs, by David E. Dowd"
+},
+{
+"slug": "saintsandstruggle",
+"label": "Saints and the Struggle for a Christian Society, by Paul Likoudis"
+},
+{
+"slug": "salvationhistory",
+"label": "Salvation History, by Dcn. Jim McFadden"
+},
+{
+"slug": "sanctity",
+"label": "Sanctity, by Michael Bluvas"
+},
+{
+"slug": "saturdays",
+"label": "Saturdays with Father Schall, by Fr. Stefanus Hendrianto, SJ, PhD"
+},
+{
+"slug": "sayntlachmi",
+"label": "Saynt Lachmi, by Ivan Arthur"
+},
+{
+"slug": "scholarsofthesacred",
+"label": "Scholars of the Sacred, by James Likoudis"
+},
+{
+"slug": "godelusion",
+"label": "Science and the God Elusion, by Robin Arthur"
+},
+{
+"slug": "scienceoftheday",
+"label": "Science of the Day versus Everlasting Science, by Dr. Donald G. Boland"
+},
+{
+"slug": "scienceunderthemicroscope",
+"label": "Science Under the Microscope, by Gerard Verschuuren"
+},
+{
+"slug": "psychology",
+"label": "Science, Psychology and St. Thomas Aquinas, by Dr. Donald G. Boland"
+},
+{
+"slug": "screenaddiction",
+"label": "Screen Addiction, by Sister Marysia Weber, RSM"
+},
+{
+"slug": "seasonsofthesoul",
+"label": "Seasons of the Soul, by Sr. Carla Mae Streeter, OP"
+},
+{
+"slug": "seatofwisdom",
+"label": "Seat of Wisdom, by Fr. Dennis Billy, C.Ss.R."
+},
+{
+"slug": "secretsofsiena",
+"label": "Secrets of Siena, by Dianne Ahern"
+},
+{
+"slug": "see",
+"label": "SEE SEVEN SEAS and FOLLOWING SEAS, by Vincent Salamoni"
+},
+{
+"slug": "seeinggodsface",
+"label": "Seeing God’s Face, by Kiki Latimer"
+},
+{
+"slug": "seekingchrist",
+"label": "Seeking Christ in the Crosses & Joys of Aging, by Dr. Ronda Chervin"
+},
+{
+"slug": "albersvol4",
+"label": "Selected Works of Frits Albers, Volume 4, by Frits Albers"
+},
+{
+"slug": "seminaryjournalspring2023",
+"label": "Seminary Journal, Vol. 21, No. 1, Spring 2023, by Dr. Sebastian Mahfood, OP and Fr. Dennis Billy, CSsR"
+},
+{
+"slug": "seminaryjournalspring2025",
+"label": "Seminary Journal, Vol. 22, No. 1, Spring 2025, by Dr. Sebastian Mahfood, OP and Fr. Dennis Billy, CSsR"
+},
+{
+"slug": "servantofgod",
+"label": "Servant of God, Gwen Coniker, by Nancy E. Martin"
+},
+{
+"slug": "shardsofcrystal",
+"label": "Shards of Crystal, by Thérèse Judeana"
+},
+{
+"slug": "sharedmiraclestories",
+"label": "Shared Miracle Stories of the Dominican Community of Mary Mother of Dominic and Friends of Cedaredge, by Mrs. Helen R. Hawkins, OP"
+},
+{
+"slug": "sharon",
+"label": "Sharon, by Annette F. Wilcox"
+},
+{
+"slug": "sheepandgoat",
+"label": "Sheep and Goat Go to the Ice Cream Parlor, by Timothy Maurer"
+},
+{
+"slug": "shorttakes",
+"label": "Short Takes on Catholic Life, by Dr. Ronda Chervin"
+},
+{
+"slug": "siendoeljefe",
+"label": "Siendo el Jefe, by Ian Wilders and Joan Kingsland (Spanish)"
+},
+{
+"slug": "signsofresurrection",
+"label": "Signs of Resurrection, by Roger Skrenes"
+},
+{
+"slug": "silenciodiaconal",
+"label": "Silencio Diaconal, by Deacon James Keating, Ph.D. (Spanish)"
+},
+{
+"slug": "silentsorrows",
+"label": "Silent Sorrows, by Katherine Breckenridge"
+},
+{
+"slug": "simpleholiness",
+"label": "Simple Holiness, by Albert E. Hughes and Ronda Chervin"
+},
+{
+"slug": "simplycatholic",
+"label": "Simply Catholic, by Dr. Raymond J. Yeager, Ph.D. and Fr. Michael W. Bissex, Ph.L., S.Th.D."
+},
+{
+"slug": "sinsoffathers",
+"label": "Sins of Fathers, by Dr. Donald G. Boland"
+},
+{
+"slug": "sisterskaramazov",
+"label": "Sisters Karamazov, by Natalie Karamazov"
+},
+{
+"slug": "slowdancingwithjesus",
+"label": "Slow Dancing with Jesus, by Miss Robyne L. Ferri"
+},
+{
+"slug": "smellinglikethesheep",
+"label": "Smelling Like the Sheep as We Minister to God’s People, by Fr. Bill Waters, OSA"
+},
+{
+"slug": "socialmediamagisterium",
+"label": "Social Media Magisterium, by Shaun McAfee"
+},
+{
+"slug": "solidarityandsalvation",
+"label": "Solidarity and Salvation in Christ in the Light of “Gaudium et Spes”, by Msgr. Albert Kuuire"
+},
+{
+"slug": "leadership",
+"label": "Soulful Organizational Leadership, by Arthur William McVey"
+},
+{
+"slug": "speaking-ones-soul",
+"label": "Speaking One’s Soul, by Patti Hershwitzky, Ed.S. and Mary Sobel Ott"
+},
+{
+"slug": "spiritualdirection",
+"label": "Spiritual Direction, by Fr. Dominic Anaeto"
+},
+{
+"slug": "spiritualfathers",
+"label": "Spiritual Fathers, by Deacon James Keating, Ph.D."
+},
+{
+"slug": "spiritualhusbands",
+"label": "Spiritual Husbands-Spiritual Fathers, by Bishop Felipe J. Estévez, S.T.D. and Bishop Andrew H. Cozzens, S.T.D."
+},
+{
+"slug": "spiritualityforalltimes",
+"label": "Spirituality for All Times, by Ronda Chervin and Kathleen Brouillette"
+},
+{
+"slug": "stcyprian",
+"label": "St. Cyprian, Bishop of Carthage, by Anne Stokes"
+},
+{
+"slug": "stfrancisbarandgrill",
+"label": "St. Francis Bar and Grill, by David Craig"
+},
+{
+"slug": "catholicheart",
+"label": "St. John Henry Newman, by Sister Mary Catherine Blanding, IHM"
+},
+{
+"slug": "newmansdefense",
+"label": "St. John Henry Newman’s Defense of the Immaculate Conception, by Paul Maxey, MA, MDiv"
+},
+{
+"slug": "stmonicaministrymanual",
+"label": "St. Monica Ministry Manual, by Celeste Behe"
+},
+{
+"slug": "bellarmine",
+"label": "St. Robert Bellarmine, by Shaun McAfee"
+},
+{
+"slug": "steppingup",
+"label": "Stepping Up!, by Caitie Crowley"
+},
+{
+"slug": "stilltocome",
+"label": "Still to Come, by Fr. Dennis Billy, C.Ss.R."
+},
+{
+"slug": "stoppushing",
+"label": "Stop Pushing, by Fr. Eugen Nkardzedze"
+},
+{
+"slug": "storiesfromheaven",
+"label": "Stories from Heaven, by Earll Erving Supnet"
+},
+{
+"slug": "suchcommonstories",
+"label": "Such Common Stories, by Lawrence Hopperton"
+},
+{
+"slug": "survivor",
+"label": "Survivor, by Cynthia Toolin-Wilson"
+},
+{
+"slug": "swietosckobiecosci",
+"label": "Świętość Kobiecości, by Mary Kloska (Polish)"
+},
+{
+"slug": "tabernacleartcoloringbook",
+"label": "Tabernacle Art Coloring Book, by Lynda Rozell"
+},
+{
+"slug": "tableforthree",
+"label": "Table for Three, by Lawrence Hopperton"
+},
+{
+"slug": "talkaholics",
+"label": "Talkaholics, by Ronda Chervin"
+},
+{
+"slug": "talkingtomyself",
+"label": "Talking to Myself, by Teresa Arthur"
+},
+{
+"slug": "tamingthelion",
+"label": "Taming the Lion Within, by Dr. Ronda Chervin"
+},
+{
+"slug": "targetheaven",
+"label": "Target Heaven, by Good Counsel, Inc."
+},
+{
+"slug": "ageofcovid",
+"label": "Teaching and Learning in the Age of COVID19, by Sebastian Mahfood, OP, Ph.D., Timothy Westbrook, Ph.D., and Victoria Dunnam, Ph.D."
+},
+{
+"slug": "teachingresearch",
+"label": "Teaching Research Processes, by William Badke"
+},
+{
+"slug": "cityofgod",
+"label": "Teaching the City of God in the City of Man, by Patricia Hershwitzky, Ed.S."
+},
+{
+"slug": "teenagerscience",
+"label": "Teenager Science and the Curse of the Creative Imagination, by Dr. Donald G. Boland"
+},
+{
+"slug": "thatthefiguremayremainwhole",
+"label": "That the Figure May Remain Whole, by Basil, Obl. O.S.B."
+},
+{
+"slug": "practicalsteps",
+"label": "The Art of Accompaniment, by Sister Marysia Weber, RSM, DO, MA"
+},
+{
+"slug": "artofaccompaniment",
+"label": "The Art of Accompaniment, by Sister Marysia Weber, RSM"
+},
+{
+"slug": "artoflistening",
+"label": "The Art of Listening to Young People, by Amoris Christi"
+},
+{
+"slug": "langleydangley",
+"label": "The Ballad of Langley-Dangley, by Gen Ponce"
+},
+{
+"slug": "battle",
+"label": "The Battle for the 20th-Century Mind, by Ronda Chervin"
+},
+{
+"slug": "beyerhauseffect",
+"label": "The Beyerhaus Effect, by Frits Albers"
+},
+{
+"slug": "biblicalquran",
+"label": "The Biblical Qur’an, by Michael Healy, Jr."
+},
+{
+"slug": "blessingsofthebeatitudes",
+"label": "The Blessings of the Beatitudes, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "thebookoflove",
+"label": "The Book of Love, by Rick Clements"
+},
+{
+"slug": "thebreaththatneverages",
+"label": "The Breath that Never Ages, by Basil, Obl. O.S.B."
+},
+{
+"slug": "thecallformary",
+"label": "The Call for Mary, by Frits Albers"
+},
+{
+"slug": "thecalltoprayer",
+"label": "The Call to Prayer, by Forrest Hemphill Yanke, D.PHIL., LCSW, LMFT"
+},
+{
+"slug": "thecapeandtheurn",
+"label": "The Cape and the Urn, by Teresa Arthur"
+},
+{
+"slug": "thecatholicauthorsroadmap",
+"label": "The Catholic Author’s Roadmap, by Dr. Sebastian Phillip Mahfood, OP"
+},
+{
+"slug": "charismaticrenewal",
+"label": "The Catholic Charismatic Renewal, Revisited, by Fr. Ray Introvigne, M.Div. and William Ayles, D.D."
+},
+{
+"slug": "thecatholicmass",
+"label": "The Catholic Mass, by Frits Albers"
+},
+{
+"slug": "childrenofthechapel",
+"label": "The Children of the Chapel and the First Christmas, by E. G. Enga"
+},
+{
+"slug": "thechroniclesoflaw",
+"label": "The Chronicles of Law, by Gen Ponce"
+},
+{
+"slug": "comiccatholic",
+"label": "The Comic Catholic, by Ronda Chervin"
+},
+{
+"slug": "crisis",
+"label": "The Crisis in the Church, by Ronda Chervin"
+},
+{
+"slug": "darkside",
+"label": "The Dark Side of the Valley, by Virginia Lee Bliss"
+},
+{
+"slug": "darkspireconspiracy",
+"label": "The Darkspire Conspiracy, by Joseph Chaput"
+},
+{
+"slug": "datedparallelharmony",
+"label": "The Dated Parallel Harmony of the Gospels, by David J. Webster"
+},
+{
+"slug": "daughteroftheking",
+"label": "The Daughter of the King, by Dorothy Cusick"
+},
+{
+"slug": "deaconanddoctor",
+"label": "The Deacon and The Doctor, by Deacon Gerard-Marie Anthony and Dr. Sabine Heisman"
+},
+{
+"slug": "thedelightoflove",
+"label": "The Delight of Love, by Madeleine Rivest"
+},
+{
+"slug": "destructivedoctrines",
+"label": "The Destructive Doctrines of Our Age, by Gerard M. Verschuuren"
+},
+{
+"slug": "politicaltheory",
+"label": "The Development of Political Theory, by Richard Bishirjian"
+},
+{
+"slug": "thedevilutionofsociety",
+"label": "The Devil -ution of Society, by Paul Murano"
+},
+{
+"slug": "disciplechristdeserves",
+"label": "The Disciple Christ Deserves, by Rev. Michael J. Stalla, DMin"
+},
+{
+"slug": "divinemosaic",
+"label": "The Divine Mosaic, by James Likoudis"
+},
+{
+"slug": "divinetragedy",
+"label": "The Divine Tragedy, by Chai Mahfood"
+},
+{
+"slug": "divinizedperson",
+"label": "The Divinized Person, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "dramaofmetaphysics",
+"label": "The Drama of Metaphysics, by Stephen Alexander Beach"
+},
+{
+"slug": "eclipseofgod",
+"label": "The Eclipse of God, by Gerard Verschuuren"
+},
+{
+"slug": "embryoofchrist",
+"label": "The Embryo of Christ & The Mystery of Man, by Francis Etheredge and Elizabeth Rex"
+},
+{
+"slug": "byrne",
+"label": "The Episcopacy of Christopher Edward Byrne, Fourth Bishop of Galveston (1918-1950), by Sr. Madeleine Grace, CVI, Ph.D."
+},
+{
+"slug": "eucharisticrevival",
+"label": "The Eucharistic Revival Project, by Phillip Hadden and Jonathon Fessenden"
+},
+{
+"slug": "the-fabric-of-our-lives",
+"label": "The Fabric of Our Lives, by Ronda Chervin"
+},
+{
+"slug": "thefaceofjesus",
+"label": "The Face of Jesus, the Martyr and the Reciprocity of Abiding Love, by J. Marianne Siegmund"
+},
+{
+"slug": "fallenangelmodel",
+"label": "The Fallen Angel Model, by Joe P. Provenzano, Ron D. Morgan, and Dan R. Provenzano"
+},
+{
+"slug": "familyonpilgrimage",
+"label": "The Family on Pilgrimage, by Francis Etheredge"
+},
+{
+"slug": "farmerminerartisan",
+"label": "The Farmer, the Miner and the Artisan, by Ben Bongers"
+},
+{
+"slug": "thefathersheartbookone",
+"label": "The Father’s Heart, by Terry Modica"
+},
+{
+"slug": "thefinalturn",
+"label": "The Final Turn, by Ken Younger"
+},
+{
+"slug": "firstchristians",
+"label": "The First Christians, by Gerard Verschuuren"
+},
+{
+"slug": "thefirstsilence",
+"label": "The First Silence, by Michael J. Morris"
+},
+{
+"slug": "ourcatholicfaith",
+"label": "The Foundations of Our Catholic Faith and The Hedge of the Vine, by Frits Albers"
+},
+{
+"slug": "fourteenholyhelpers",
+"label": "The Fourteen Holy Helpers, by Allison Lunsford"
+},
+{
+"slug": "fullnessoflife",
+"label": "The Fullness of Life, by Martin Dybicz"
+},
+{
+"slug": "genderlink",
+"label": "The Gender Link to the Human Soul, by Kimberly Bruce"
+},
+{
+"slug": "thegenderrevolution",
+"label": "The Gender Revolution, by Marguerite A. Peeters, Ph.D."
+},
+{
+"slug": "giftofmotherhood",
+"label": "The Gift of Motherhood, by A. Young Mother"
+},
+{
+"slug": "thegirlwhobecameacat",
+"label": "The Girl Who Became a Cat, by Ronda Chervin"
+},
+{
+"slug": "globalization",
+"label": "The Globalization of the Western Cultural Revolution, by Marguerite A. Peeters, Ph.D."
+},
+{
+"slug": "gloriousfreedom",
+"label": "The Glorious Freedom of the Children of God, by Fr. Matthew Rolling"
+},
+{
+"slug": "gospelinkidspeak",
+"label": "The Gospel in Kid Speak, by T.J. Burdick"
+},
+{
+"slug": "guestofnight",
+"label": "The Guest of Night, by Lucy Underwood-Healy"
+},
+{
+"slug": "theguilty",
+"label": "The Guilty, by Ivan Arthur"
+},
+{
+"slug": "thehaikupsalms",
+"label": "The Haiku Psalms, by Tom Medlar"
+},
+{
+"slug": "thehiddenself",
+"label": "The Hidden Self Grown Strong in God, by Fr. George Aschenbrenner, S.J."
+},
+{
+"slug": "holinessofwomanhood",
+"label": "The Holiness of Womanhood, by Mary Kloska"
+},
+{
+"slug": "theholyheart",
+"label": "The Holy Heart, by Holly Garman"
+},
+{
+"slug": "thehostofgethsemane",
+"label": "The Host of Gethsemane, by Dr. Annabelle Moseley, Th.D."
+},
+{
+"slug": "thehumanequation",
+"label": "The Human Equation, by Roger Skrenes"
+},
+{
+"slug": "bioethicalword",
+"label": "The Human Person, by Francis Etheredge"
+},
+{
+"slug": "imageofgod",
+"label": "The Image of God, by Augustine Kelechi Ikegwu, O.SS.T."
+},
+{
+"slug": "indispensabilityofvirtue",
+"label": "The Indispensability of Virtue, by Dr. Donald DeMarco"
+},
+{
+"slug": "philosophicalrationality",
+"label": "The Invention of Philosophical Rationality, by Fulvio di Blasi"
+},
+{
+"slug": "thejesuscode",
+"label": "The Jesus Code, by Roger Skrenes"
+},
+{
+"slug": "marquez",
+"label": "The Joyous, Consequential Life of Dr. Francisco Marquez, by Ryan Starrett"
+},
+{
+"slug": "theking",
+"label": "The King, by Mary Gillespie"
+},
+{
+"slug": "thekingandqueenarenaked",
+"label": "The King and Queen are Naked, by Stephen W. Rouhana, Ph.D."
+},
+{
+"slug": "kirwin",
+"label": "The Legacy of Monsignor James Kirwin (1872-1926), by Sr. Madeleine Grace, CVI, Ph.D."
+},
+{
+"slug": "liferunnersca",
+"label": "The LIFE Runners of Central Asia, by Aqif Shahzad"
+},
+{
+"slug": "thelongingheart",
+"label": "The Longing Heart, by Brother Mario Parisi, O.S.B."
+},
+{
+"slug": "lordoftherings",
+"label": "The Lord of the Rings and Catholicism, by Madeleine Dobrowski"
+},
+{
+"slug": "mariandimension",
+"label": "The Marian Dimension in the Apocalypse of St. John, by Frits Albers"
+},
+{
+"slug": "themassunveiled",
+"label": "The Mass Unveiled, by Augustine Kelechi Ikegwu"
+},
+{
+"slug": "meaningoftheeucharist",
+"label": "The Meaning of the Eucharist, by Fr. Dennis Billy, C.Ss.R."
+},
+{
+"slug": "themercyocean",
+"label": "The Mercy Ocean, by Reverend Vincent A. Salamoni, M.S.A."
+},
+{
+"slug": "metrocafe",
+"label": "The Messiah of the Metro Café, by Ronda Chervin"
+},
+{
+"slug": "metaphysicsofmartyrdom",
+"label": "The Metaphysics of Martyrdom, by J. Marianne Siegmund"
+},
+{
+"slug": "missingchalice",
+"label": "The Missing Chalice, by David C. Hanley"
+},
+{
+"slug": "moralpsychology",
+"label": "The Moral Psychology of St. Thomas Aquinas, by Dr. Peter Redpath"
+},
+{
+"slug": "themosaicoflife",
+"label": "The Mosaic of Life, by Fr. Vasyl Chepelskyy"
+},
+{
+"slug": "narrativespirituality",
+"label": "The Narrative Spirituality of Dante’s Divine Comedy, by Dr. Sebastian Mahfood, OP"
+},
+{
+"slug": "necessityofknowledge",
+"label": "The Necessity of Knowledge for Love and Its Application, by Fr. Paul Ezinando"
+},
+{
+"slug": "marrieddeacons",
+"label": "The Obligation of Perfect and Perpetual Continence and Married Deacons in the Latin Church, by Rev. Anthony McLaughlin, J.C.D."
+},
+{
+"slug": "theonetruechurch",
+"label": "The One True Church Rooted in Bible Scriptures, by Robert J. Ferretti, M.D."
+},
+{
+"slug": "thepaintedpulpit",
+"label": "The Painted Pulpit, by Fr. Dominic G. Ciriaco"
+},
+{
+"slug": "thepassage",
+"label": "The Passage, by Phillip E. Mahfood"
+},
+{
+"slug": "spiritualhappiness",
+"label": "The Path of Spiritual Happiness, by Dr. Heather M. Erb"
+},
+{
+"slug": "powerofhumor",
+"label": "The Power of Humor, by Fr. Eugene Azorji"
+},
+{
+"slug": "pojc",
+"label": "The Prayer of Jesus Crucified, by Fr. Larry Tucker, SOLT"
+},
+{
+"slug": "theprayerfulkiss",
+"label": "The Prayerful Kiss (A Collection of Poetry and Prose), by Francis Etheredge"
+},
+{
+"slug": "nicodemus",
+"label": "The Rebirth of Nicodemus, by Rick Akins"
+},
+{
+"slug": "belladodd",
+"label": "The Recorded Lectures of Dr. Bella Dodd, by Kevin J. Symonds"
+},
+{
+"slug": "redemption",
+"label": "The Redemption of San Isidro, by Fr. Lawrence Tucker, SOLT"
+},
+{
+"slug": "therestofthegospelstory",
+"label": "The Rest of the Gospel Story, by David J. Webster"
+},
+{
+"slug": "rightwaytolive",
+"label": "The Right Way to Live, by Richard Geraghty"
+},
+{
+"slug": "rosaryinkidspeak",
+"label": "The Rosary in Kidspeak, by TJ Burdick"
+},
+{
+"slug": "sacramentalityofpersonhood",
+"label": "The Sacramentality of Personhood, by Msgr. Walter Oxley"
+},
+{
+"slug": "sacrificeofpraise",
+"label": "The Sacrifice of Praise, by Andrew Mioni"
+},
+{
+"slug": "thesaintnicholassociety",
+"label": "The Saint Nicholas Society, by Ben Bongers"
+},
+{
+"slug": "salvationofembryonicperson",
+"label": "The Salvation of the Embryonic Person, by Francis Etheredge"
+},
+{
+"slug": "theschoolie",
+"label": "The Schoolie, by Suzanne Cruz"
+},
+{
+"slug": "thesealordsbookshelf",
+"label": "The Sea Lord’s Bookshelf, by Reverend Vincent A. Salamoni, M.S.A."
+},
+{
+"slug": "bodyimage",
+"label": "The Second Edition of Raising Kids with a Healthy Body Image, by Dr. John C. Acquaviva"
+},
+{
+"slug": "socialencyclicals",
+"label": "The Social Encyclicals and Saint Thomas Aquinas, by Dr. Donald G. Boland"
+},
+{
+"slug": "thespacebetween",
+"label": "The Space Between, by Gerry Turcotte"
+},
+{
+"slug": "squiresjourney",
+"label": "The Squire’s Journey, by Dr. James L. Papandrea"
+},
+{
+"slug": "sspxandctm",
+"label": "The SSPX and the Catholic Traditionalist Movement Book Bibliography, by John D. Horton"
+},
+{
+"slug": "storyofhacs",
+"label": "The Story of Holy Apostles College and Seminary, by Dr. Cynthia Toolin-Wilson and Prof. Robert Hubbard"
+},
+{
+"slug": "storyofourgod",
+"label": "The Story of Our God and Our Catholic Religion, by Dominic Tarquin"
+},
+{
+"slug": "sufferingparadox",
+"label": "The Suffering Paradox, by Keithen Hamilton"
+},
+{
+"slug": "thetable",
+"label": "The Table, by Dcn. Dennis Lambert"
+},
+{
+"slug": "thomisttradition",
+"label": "The Thomist Tradition, by Dr. Donald G Boland"
+},
+{
+"slug": "worldtradecenter",
+"label": "The Three Miracle Cats Visit the World Trade Center, by Danielle Catherine Mesa"
+},
+{
+"slug": "ichigosstory",
+"label": "The Three Miracle Cats, Part 1, by Danielle Catherine Mesa"
+},
+{
+"slug": "kikyosstory",
+"label": "The Three Miracle Cats, Part 2, by Danielle Catherine Mesa"
+},
+{
+"slug": "namisstory",
+"label": "The Three Miracle Cats, Part 3, by Danielle Catherine Mesa"
+},
+{
+"slug": "thethreeways",
+"label": "The Three Ways, by Julie McPhillips, OCDS"
+},
+{
+"slug": "violenceandvalues",
+"label": "The Tie between Violence and Values, by Deacon Jack Sullivan"
+},
+{
+"slug": "toolsofthought",
+"label": "The Tools of Thought, by T. R. Wrye Kozinski, M.A.L.A. and Thaddeus Kozinski, Ph.D."
+},
+{
+"slug": "treasureofconfession",
+"label": "The Treasure of Confession, by Dr. Annabelle Moseley, Th.D."
+},
+{
+"slug": "mainsourcesofprayer",
+"label": "The Two Main Sources of Marie de l’Incarnation’s Prayer, by Fr. Michel Legault, MSA"
+},
+{
+"slug": "theuncreatedfire",
+"label": "The Uncreated Fire, by Basil, Obl. O.S.B."
+},
+{
+"slug": "darknightofnosferatu",
+"label": "The Victim Soul in the Dark Night of Nosferatu, by Dr. Sebastian Mahfood, OP"
+},
+{
+"slug": "virtueofaffability",
+"label": "The Virtue of Affability or Friendliness and its Relevance in Modern Evangelization, by Anne DeSantis, Th.D."
+},
+{
+"slug": "thevisitor",
+"label": "The Visitor, by Sean Kelley"
+},
+{
+"slug": "thevoicesweheardaily",
+"label": "The Voices We Hear Daily, by Fr. Eugene Azorji"
+},
+{
+"slug": "wayoflove",
+"label": "The Way of Love, by Dr. Ronda Chervin"
+},
+{
+"slug": "lucherium",
+"label": "The Way of Lucherium, by Christopher J. Rziha"
+},
+{
+"slug": "wayofthecross",
+"label": "The Way of the Cross for Little Ones, by Sara Beth Meyer, MTh"
+},
+{
+"slug": "waysoflove",
+"label": "The Ways of Love, by Stephen Bujno"
+},
+{
+"slug": "wiseguy",
+"label": "The Wise Guy and the Fool, by Matthew D’Antuono"
+},
+{
+"slug": "thewombofmyheart",
+"label": "The Womb of My Heart Rosary Devotional, by Laura Ercolino"
+},
+{
+"slug": "thewonderoftheeucharist",
+"label": "The Wonder of the Eucharist, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "wonderfulwizard",
+"label": "The Wonderful Wizard of Lies, by Neal Flesher"
+},
+{
+"slug": "wordinyourheart",
+"label": "The Word in Your Heart, by Francis Etheredge"
+},
+{
+"slug": "worldcouncilofchurches",
+"label": "The World Council of Churches, by Frits Albers"
+},
+{
+"slug": "godisincontrol",
+"label": "The World is Confused, but God is in Control, by Dr. Donald DeMarco"
+},
+{
+"slug": "zygoteofchrist",
+"label": "The Zygote of Christ & The Mystery of Man, by Francis Etheredge and Elizabeth Rex"
+},
+{
+"slug": "theologyinfilm",
+"label": "Theology in Film, by Kenneth Francis"
+},
+{
+"slug": "theologyinmusic",
+"label": "Theology in Music, by Kenneth Francis"
+},
+{
+"slug": "theologyinscience",
+"label": "Theology in Science, by Kenneth Francis"
+},
+{
+"slug": "theologyoftheheart",
+"label": "Theology of the Heart, by Sr. M. Gianna Casino, LIHM"
+},
+{
+"slug": "therebehope",
+"label": "There be Hope, by Kiki Latimer"
+},
+{
+"slug": "thingsbeloved",
+"label": "Things Beloved, by Glenn Morrow"
+},
+{
+"slug": "thisisthehour",
+"label": "This is the Hour, by Dr. Marcus B. Peter"
+},
+{
+"slug": "thomasofthecreator",
+"label": "Thomas of the Creator, by Dr. Donald G. Boland"
+},
+{
+"slug": "threeacts",
+"label": "Three Acts, by Brandon Spun"
+},
+{
+"slug": "threewhosawmary",
+"label": "Three Who Saw Mary (A Case for Prayer), by Richard Parnes"
+},
+{
+"slug": "tiesthatbind",
+"label": "Ties that Bind, by Ronda Chervin"
+},
+{
+"slug": "time",
+"label": "Time! Ladies and Gentlemen, by Francis Etheredge"
+},
+{
+"slug": "tinseltalk",
+"label": "Tinsel Talk, by Ronda Chervin"
+},
+{
+"slug": "youngerbrother",
+"label": "To a Younger Brother, by Fr. Eric Gilhooly, LC"
+},
+{
+"slug": "tohisface",
+"label": "To His Face, by Andrew Likoudis"
+},
+{
+"slug": "heartlove",
+"label": "To Whom the Heart Decided to Love, by Fr. Lawrence Tucker, SOLT"
+},
+{
+"slug": "firstcommunion",
+"label": "Today I Made My First Communion, by Dianne Ahern"
+},
+{
+"slug": "firstreconciliation",
+"label": "Today I Made My First Reconciliation, by Dianne Ahern"
+},
+{
+"slug": "baptized",
+"label": "Today I Was Baptized, by Dianne Ahern"
+},
+{
+"slug": "passedaway",
+"label": "Today Someone I Love Passed Away, by Dianne Ahern"
+},
+{
+"slug": "engaged",
+"label": "Today We Became Engaged, by Dianne Ahern"
+},
+{
+"slug": "50000miracles",
+"label": "Tony’s 50,000 Co-Incidence Miracles, by Anthony F. J. Coscia"
+},
+{
+"slug": "50000miracles2",
+"label": "Tony’s 50,000 Co-Incidence Miracles, Book 2, by Anthony F. J. Coscia"
+},
+{
+"slug": "transgenderism",
+"label": "Transgenderism, by Francis Etheredge"
+},
+{
+"slug": "transgenderismthree",
+"label": "Transgenderism Three, by Francis Etheredge"
+},
+{
+"slug": "transgenderismtwo",
+"label": "Transgenderism Two, by Francis Etheredge"
+},
+{
+"slug": "translanguaging",
+"label": "Translanguaging, by Thomas R. Kagumisa"
+},
+{
+"slug": "trialbytime",
+"label": "Trial by Time, by Thérèse Judeana"
+},
+{
+"slug": "trinity",
+"label": "Trinity, by Edward Korczynski"
+},
+{
+"slug": "trinityfootprints",
+"label": "Trinity Footprints, by Roger Skrenes"
+},
+{
+"slug": "doctrinaldevelopment",
+"label": "True Catholic Doctrinal Development, by Dr. Rafael Xavier Gonzalez"
+},
+{
+"slug": "truelove",
+"label": "True Love, by Ben Bongers"
+},
+{
+"slug": "twotowers",
+"label": "Two Towers and a Minaret, by Fr. Piotr Mazurkiewicz"
+},
+{
+"slug": "ultimatehope",
+"label": "Ultimate Hope in a Fallen World, by Kenneth Francis"
+},
+{
+"slug": "unnuevocapstonevol1",
+"label": "Un Nuevo Capstone para la Toma de Decisiones, Volumen 1, by Juan Pablo Stegmann, Ph.D. (Spanish)"
+},
+{
+"slug": "unnuevocapstonevol2",
+"label": "Un Nuevo Capstone para la Toma de Decisiones, Volumen 2, by Juan Pablo Stegmann, Ph.D. (Spanish)"
+},
+{
+"slug": "unarazaredimida",
+"label": "Una Raza Redimida, by Juan Novo (Spanish)"
+},
+{
+"slug": "post-roe",
+"label": "Unfolding a Post-Roe World, by Francis Etheredge"
+},
+{
+"slug": "unpackingpalamism",
+"label": "Unpacking Palamism, by James Likoudis"
+},
+{
+"slug": "vacation",
+"label": "Vacation and Other Tales of Enduring Love, by Glenn Morrow"
+},
+{
+"slug": "valeofhope",
+"label": "Vale of Hope, by Grace Bourget"
+},
+{
+"slug": "moderntrends",
+"label": "Vatican II, Defense of the Novus Ordo Missae, Five Smooth Stones (1 Sam. 17:40) – On Modern Trends and How to Deal with Them, by Frits Albers"
+},
+{
+"slug": "veritatissplendor",
+"label": "Veritatis Splendor Thirty Years Later, by Deacon James Keating, Ph.D."
+},
+{
+"slug": "victoryoverdeath",
+"label": "Victory over Death, by Ronda Chervin"
+},
+{
+"slug": "vietnam",
+"label": "Vietnam, by James A. Erlinger"
+},
+{
+"slug": "voices",
+"label": "Voices from the Upper Room, by Father Dominic Lenk, O.S.B."
+},
+{
+"slug": "vows",
+"label": "Vows, by Cynthia Linkas"
+},
+{
+"slug": "voyage-to-insight",
+"label": "Voyage to Insight, by Dr. Ronda Chervin"
+},
+{
+"slug": "waitingwithpurpose",
+"label": "Waiting with Purpose, by Jeannie Ewing"
+},
+{
+"slug": "walkinghumblywithgod",
+"label": "Walking Humbly with God, by Deacon Gerard-Marie Anthony"
+},
+{
+"slug": "walkingtheparables",
+"label": "Walking the Parables of Jesus, by Deacon Bob Evans"
+},
+{
+"slug": "weedsamongwheat",
+"label": "Weeds Among Wheat, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "weepingwithjesus",
+"label": "Weeping with Jesus, by Dr. Ronda Chervin"
+},
+{
+"slug": "prehistoricaltoreformation",
+"label": "Western Civilization from Prehistorical Times to the Protestant Reformation, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "renaissancetomoderntimes",
+"label": "Western Civilization from the End of the Renaissance to Modern Times, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "whatgodhademptied",
+"label": "What God Had Emptied, by Kathryn Anne Casey"
+},
+{
+"slug": "whatismarriage",
+"label": "What is Marriage?, by Paul Murano"
+},
+{
+"slug": "whatnow",
+"label": "What Now?, by Ronda Chervin and Albert E. Hughes"
+},
+{
+"slug": "orphanedfrozenembryos",
+"label": "What Should Be Done With “Orphaned” Frozen Embryos?, by Dr. Alicia Thompson and Dr. Elizabeth B. Rex"
+},
+{
+"slug": "whenheartspeakstoheart",
+"label": "When Heart Speaks to Heart, by Deacon Jack Sullivan"
+},
+{
+"slug": "whenthetreeisfull",
+"label": "When the Tree is Full, by Brennan Michaels"
+},
+{
+"slug": "whereareyou",
+"label": "Where Are You? Finding Myself in My Greatest Loss, by M. J. Flood"
+},
+{
+"slug": "whisperinghope",
+"label": "Whispering Hope through Hearing Loss, by Bernadette Griffith"
+},
+{
+"slug": "why-atheist",
+"label": "Why Be An Atheist If???, by Sebastian Mahfood and Ronda Chervin"
+},
+{
+"slug": "whycantwewrite",
+"label": "Why Can’t We Write as well as the Devil? Incensed Pieces on the Contradictory Expressions of our Faith, by Ivan Arthur"
+},
+{
+"slug": "whychristianscanwearpants",
+"label": "Why Christians Can Wear Pants, by Fr. Conrad Murphy"
+},
+{
+"slug": "whygod",
+"label": "Why God?, by Dennis J. Petersen"
+},
+{
+"slug": "whyibecameacatholicpriest",
+"label": "Why I Became a Catholic Priest, by Lynn Prepejchal"
+},
+{
+"slug": "beacatholic",
+"label": "Why You Would Want to Be a Catholic, by Gerard Verschuuren"
+},
+{
+"slug": "therealchurch",
+"label": "Will the Real Church Please Stand! A Conversion Journey from Fundamental Baptist to Roman Catholic, by Anne Stokes"
+},
+{
+"slug": "wingswept",
+"label": "Wingswept, by Thérèse Judeana"
+},
+{
+"slug": "wisdomliterature",
+"label": "Wisdom Literature, by Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "withinreachofyou",
+"label": "Within Reach of You, by Francis Etheredge"
+},
+{
+"slug": "withoutgodnothingmakessense",
+"label": "Without God Nothing Makes Sense, by Dr. Donald DeMarco"
+},
+{
+"slug": "wonderworker",
+"label": "Wonder Worker, by Cecily Hallack"
+},
+{
+"slug": "words",
+"label": "Words, Concepts, Reality, by Thaddeus Kozinski, Ph.D."
+},
+{
+"slug": "worldbetweenworlds",
+"label": "World Between Worlds, by Jenny duBay"
+},
+{
+"slug": "worshipintheccr",
+"label": "Worship in the Catholic Charismatic Renewal, by William E. Kangas"
+},
+{
+"slug": "worshipingthesacramentalchrist",
+"label": "Worshiping the Sacramental Christ, by Dennis Billy, C.Ss.R."
+},
+{
+"slug": "yonderinthesun",
+"label": "Yonder in the Sun, by Daniel Fitzpatrick"
+},
+{
+"slug": "yourfaithhassavedyou-yearc",
+"label": "Your Faith Has Saved You, by Rev. John P. Cush"
+},
+{
+"slug": "yourfaithhassavedyou-yearb",
+"label": "Your Faith Has Saved You, by Rev. John P. Cush"
+},
+{
+"slug": "yourfaithhassavedyou-yeara",
+"label": "Your Faith Has Saved You, by Rev. John P. Cush"
+},
+{
+"slug": "z-ciemnosci",
+"label": "Z Ciemności…, by Mary Kloska (Polish)"
+},
+{
+"slug": "quiendicesquesoyyo",
+"label": "¿Quién Dices Que Soy Yo?, by Juan Novo (Spanish)"
+},
+{
+"slug": "iz-tmy",
+"label": "Из Тьмы…, by Mary Kloska (Russian)"
+},
+{
+"slug": "emptynest",
+"label": "“Empty Nest” and Other Stories, by Angelyn Spignesi Kopylec Arden"
+},
+{
+"slug": "goinpeace",
+"label": "“Go in Peace”, by Dcn. Tony Surozenski"
+},
+{
+"slug": "inchristthroughbaptism",
+"label": "“In Christ”, by Mary Angela McMenamin"
+},
+{
+"slug": "mydarlingjoe",
+"label": "“My Darling Joe”, by Sr. Adaku Helen Ogbuji, CCVI, PhD"
+},
+{
+"slug": "thattheymayhavelife",
+"label": "“That They May Have Life” (John 10:10), by Fr. Julius D. Leloczky, O.Cist"
+},
+{
+"slug": "whodoyousayiam",
+"label": "“Who Do You Say I Am?”, by Juan Novo"
+},
+{
+"slug": "tonys50ksimplified",
+"label": "东尼的50,000个 巧合神迹, by Anthony F. J. Coscia (Chinese)"
+},
+{
+"slug": "tonys50ktraditional",
+"label": "東尼的50,000個 巧合神蹟, by Anthony F. J. Coscia (Chinese)"
+}
+],
+"people": [
+{
+"slug": "penny-abbruzzese",
+"label": "Penny Abbruzzese"
+},
+{
+"slug": "debra-abrams",
+"label": "Debra Abrams"
+},
+{
+"slug": "john-acquaviva",
+"label": "Dr. John C. Acquaviva"
+},
+{
+"slug": "mortimer-adler",
+"label": "Mortimer Adler"
+},
+{
+"slug": "jane-adolphe",
+"label": "Jane F. Adolphe"
+},
+{
+"slug": "aaron-agorsor",
+"label": "Fr. Aaron Agorsor"
+},
+{
+"slug": "dianne-ahern",
+"label": "Dianne Ahern"
+},
+{
+"slug": "richard-akins",
+"label": "Richard L. Akins"
+},
+{
+"slug": "frits-albers",
+"label": "Frits Albers"
+},
+{
+"slug": "dennis-alberts",
+"label": "Dennis Alberts"
+},
+{
+"slug": "violet-alton",
+"label": "Violet Alton"
+},
+{
+"slug": "amoris-christi",
+"label": "Amoris Christi"
+},
+{
+"slug": "dominic-anaeto",
+"label": "Fr. Dominic Anaeto"
+},
+{
+"slug": "rachel-anderson",
+"label": "Rachel L. Anderson"
+},
+{
+"slug": "robert-anello",
+"label": "Fr. Robert Anello, MSA"
+},
+{
+"slug": "gerard-marie-anthony",
+"label": "Deacon Gerard-Marie Anthony"
+},
+{
+"slug": "pat-arch",
+"label": "Pat Arch"
+},
+{
+"slug": "angelyn-spignesi-kopylec-arden",
+"label": "Angelyn Spignesi Kopylec Arden"
+},
+{
+"slug": "lisette-arguello",
+"label": "Lisette A. Arguello"
+},
+{
+"slug": "ivan-arthur",
+"label": "Ivan Arthur"
+},
+{
+"slug": "robin-arthur",
+"label": "Robin Arthur"
+},
+{
+"slug": "teresa-arthur",
+"label": "Teresa Arthur"
+},
+{
+"slug": "george-aschenbrenner",
+"label": "Fr. George Aschenbrenner, S.J."
+},
+{
+"slug": "the-association-of-st-teresa",
+"label": "The Association of St. Teresa"
+},
+{
+"slug": "joe-avalos",
+"label": "Joe Avalos"
+},
+{
+"slug": "william-ayles",
+"label": "William Ayles, D.D."
+},
+{
+"slug": "eugene-azorji",
+"label": "Fr. Eugene Azorji"
+},
+{
+"slug": "william-badke",
+"label": "William Badke"
+},
+{
+"slug": "charles-bak",
+"label": "Fr. Charles Bak, MSA"
+},
+{
+"slug": "benjamin-bala",
+"label": "Fr. Benjamin Bala"
+},
+{
+"slug": "pd-basconi",
+"label": "P. D. Basconi"
+},
+{
+"slug": "basil",
+"label": "Basil, Obl. O.S.B."
+},
+{
+"slug": "stephen-alexander-beach",
+"label": "Stephen Alexander Beach"
+},
+{
+"slug": "celeste-behe",
+"label": "Celeste Behe"
+},
+{
+"slug": "joan-bennett",
+"label": "Joan Bennett"
+},
+{
+"slug": "nicole-berlucchi",
+"label": "Nicole Berlucchi"
+},
+{
+"slug": "keith-berube",
+"label": "Keith Berubé"
+},
+{
+"slug": "dennis-billy",
+"label": "Fr. Dennis Billy, C.Ss.R."
+},
+{
+"slug": "richard-bishirjian",
+"label": "Dr. Richard Bishirjian"
+},
+{
+"slug": "michael-bissex",
+"label": "Fr. Michael W. Bissex, Ph.L., S.Th.D."
+},
+{
+"slug": "mary-catherine-blanding",
+"label": "Sister Mary Catherine Blanding, IHM"
+},
+{
+"slug": "virginia-lee-bliss",
+"label": "Virginia Lee Bliss"
+},
+{
+"slug": "l-blosser-medley",
+"label": "L. Blosser-Medley"
+},
+{
+"slug": "michael-bluvas",
+"label": "Michael Bluvas"
+},
+{
+"slug": "courtney-boatwright",
+"label": "Courtney Boatwright"
+},
+{
+"slug": "donald-boland",
+"label": "Dr. Donald G. Boland"
+},
+{
+"slug": "ben-bongers",
+"label": "Ben Bongers"
+},
+{
+"slug": "dennis-bonnette",
+"label": "Dennis Bonnette, Ph.D."
+},
+{
+"slug": "grace-bourget",
+"label": "Grace Bourget"
+},
+{
+"slug": "eamonn-bourke",
+"label": "Father Éamonn Bourke"
+},
+{
+"slug": "christina-brajkovich",
+"label": "Christina Brajkovich"
+},
+{
+"slug": "bevil-bramwell",
+"label": "Fr. Bevil Bramwell, OMI"
+},
+{
+"slug": "katherine-breckenridge",
+"label": "Katherine Breckenridge"
+},
+{
+"slug": "peter-breen",
+"label": "Peter Breen"
+},
+{
+"slug": "michael-brinda",
+"label": "Michael A. Brinda"
+},
+{
+"slug": "kathleen-brouillette",
+"label": "Kathleen Brouillette"
+},
+{
+"slug": "marie-brousseau",
+"label": "Marie Brousseau"
+},
+{
+"slug": "william-brown",
+"label": "William J. Brown"
+},
+{
+"slug": "kimberly-bruce",
+"label": "Kimberly Bruce"
+},
+{
+"slug": "thom-brucie",
+"label": "Thom Brucie"
+},
+{
+"slug": "elizabeth-bryan",
+"label": "Elizabeth Bryan"
+},
+{
+"slug": "stephen-bujno",
+"label": "Stephen Bujno"
+},
+{
+"slug": "tj-burdick",
+"label": "T.J. Burdick"
+},
+{
+"slug": "edward-byrne",
+"label": "Edward T. Byrne"
+},
+{
+"slug": "jacques-cabaud",
+"label": "Jacques Cabaud"
+},
+{
+"slug": "judith-cabaud",
+"label": "Judith Cabaud"
+},
+{
+"slug": "nicholas-cachia",
+"label": "Fr. Nicholas Cachia"
+},
+{
+"slug": "frank-calneggia",
+"label": "Frank Calneggia"
+},
+{
+"slug": "gary-campbell",
+"label": "Gary Campbell"
+},
+{
+"slug": "kathy-campitelli",
+"label": "Kathy Campitelli"
+},
+{
+"slug": "francis-canavan",
+"label": "Fr. Francis Canavan, SJ"
+},
+{
+"slug": "kathryn-anne-casey",
+"label": "Kathryn Anne Casey"
+},
+{
+"slug": "m-gianna-casino",
+"label": "Sr. M. Gianna Casino, LIHM"
+},
+{
+"slug": "patrick-castle",
+"label": "Dr. Patrick Castle"
+},
+{
+"slug": "edward-castronova",
+"label": "Edward Castronova"
+},
+{
+"slug": "arturo-cattaneo",
+"label": "Arturo Cattaneo"
+},
+{
+"slug": "yuna-chan",
+"label": "Yuna Chan"
+},
+{
+"slug": "joseph-chaput",
+"label": "Joseph Chaput"
+},
+{
+"slug": "vasyl-chepelskyy",
+"label": "Fr. Vasyl Chepelskyy"
+},
+{
+"slug": "martin-chervin",
+"label": "Martin Chervin"
+},
+{
+"slug": "ronda-chervin",
+"label": "Ronda Chervin"
+},
+{
+"slug": "dominic-ciriaco",
+"label": "Fr. Dominic G. Ciriaco"
+},
+{
+"slug": "regina-civiletti",
+"label": "Regina Civiletti"
+},
+{
+"slug": "rick-clements",
+"label": "Rick Clements"
+},
+{
+"slug": "gregory-cleveland",
+"label": "Fr. Gregory Cleveland, OMV"
+},
+{
+"slug": "randy-colver",
+"label": "Dr. Randy Colver"
+},
+{
+"slug": "yves-congar",
+"label": "Yves Congar, OP"
+},
+{
+"slug": "the-congregation-for-the-doctrine-of-the-faith",
+"label": "The Congregation for the Doctrine of the Faith"
+},
+{
+"slug": "anthony-coscia",
+"label": "Anthony F. J. Coscia"
+},
+{
+"slug": "bernadette-costello",
+"label": "Bernadette Costello"
+},
+{
+"slug": "jean-paul-coujou",
+"label": "Jean-Paul Coujou"
+},
+{
+"slug": "regina-cousino",
+"label": "Regina Cousino"
+},
+{
+"slug": "dianne-coyle",
+"label": "Dianne Coyle"
+},
+{
+"slug": "andrew-cozzens",
+"label": "Bishop Andrew H. Cozzens, S.T.D."
+},
+{
+"slug": "david-craig",
+"label": "David Craig"
+},
+{
+"slug": "caitie-crowley",
+"label": "Caitie Crowley"
+},
+{
+"slug": "suzanne-cruz",
+"label": "Suzanne Cruz"
+},
+{
+"slug": "peter-csillag",
+"label": "Peter Csillag"
+},
+{
+"slug": "eileen-cunis",
+"label": "Eileen Cunis"
+},
+{
+"slug": "john-cush",
+"label": "Rev. John P. Cush"
+},
+{
+"slug": "dorothy-cusick",
+"label": "Dorothy Cusick"
+},
+{
+"slug": "james-cutsinger",
+"label": "James S. Cutsinger"
+},
+{
+"slug": "jacob-dankasa",
+"label": "Fr. Jacob Dankasa"
+},
+{
+"slug": "fiorella-de-maria",
+"label": "Fiorella De Maria"
+},
+{
+"slug": "robert-delfino",
+"label": "Robert Delfino"
+},
+{
+"slug": "shane-deman",
+"label": "Rev. Shane Deman, S.T.D."
+},
+{
+"slug": "donald-demarco",
+"label": "Dr. Donald DeMarco"
+},
+{
+"slug": "raymond-dennehy",
+"label": "Raymond Dennehy"
+},
+{
+"slug": "kristi-dentinger",
+"label": "Kristi Dentinger"
+},
+{
+"slug": "anne-desantis",
+"label": "Anne DeSantis"
+},
+{
+"slug": "fulvio-di-blasi",
+"label": "Fulvio di Blasi"
+},
+{
+"slug": "genevieve-diaz-rivera",
+"label": "Sr. Genevieve Diaz-Rivera, LIHM"
+},
+{
+"slug": "madeleine-dobrowski",
+"label": "Madeleine Dobrowski"
+},
+{
+"slug": "joy-ruli-domangue",
+"label": "Joy Ruli Domangue"
+},
+{
+"slug": "albert-domm",
+"label": "Albert Domm"
+},
+{
+"slug": "david-dowd",
+"label": "David E. Dowd"
+},
+{
+"slug": "jenny-dubay",
+"label": "Jenny duBay"
+},
+{
+"slug": "carmel-duca",
+"label": "Carmel Duca"
+},
+{
+"slug": "victoria-dunnam",
+"label": "Victoria Dunnam, Ph.D."
+},
+{
+"slug": "charles-louis-durban",
+"label": "Deacon Charles Louis Durban"
+},
+{
+"slug": "martin-dybicz",
+"label": "Martin Dybicz"
+},
+{
+"slug": "matthew-d-antuono",
+"label": "Matthew D’Antuono"
+},
+{
+"slug": "eduardo-echeverria",
+"label": "Eduardo J. Echeverria"
+},
+{
+"slug": "eg-enga",
+"label": "E. G. Enga"
+},
+{
+"slug": "zach-engelbert",
+"label": "Zach Engelbert"
+},
+{
+"slug": "heather-erb",
+"label": "Dr. Heather M. Erb"
+},
+{
+"slug": "laura-ercolino",
+"label": "Laura Ercolino"
+},
+{
+"slug": "james-erlinger",
+"label": "James A. Erlinger"
+},
+{
+"slug": "felipe-estevez",
+"label": "Bishop Felipe J. Estévez, S.T.D."
+},
+{
+"slug": "vicente-estrada",
+"label": "Vicente F. Estrada"
+},
+{
+"slug": "francis-etheredge",
+"label": "Francis Etheredge"
+},
+{
+"slug": "bob-evans",
+"label": "Deacon Bob Evans"
+},
+{
+"slug": "amanda-evinger",
+"label": "Amanda Evinger"
+},
+{
+"slug": "jeannie-ewing",
+"label": "Jeannie Ewing"
+},
+{
+"slug": "paul-ezinando",
+"label": "Fr. Paul Ezinando"
+},
+{
+"slug": "sarah-jane-faidi",
+"label": "Sarah Jane Faidi"
+},
+{
+"slug": "theresa-farnan",
+"label": "Theresa Farnan"
+},
+{
+"slug": "robert-fastiggi",
+"label": "Robert L. Fastiggi"
+},
+{
+"slug": "robert-ferretti",
+"label": "Robert J. Ferretti, M.D."
+},
+{
+"slug": "michela-beatrice-ferri",
+"label": "Dr. Michela Beatrice Ferri"
+},
+{
+"slug": "robyne-ferri",
+"label": "Miss Robyne L. Ferri"
+},
+{
+"slug": "jonathon-fessenden",
+"label": "Jonathon Fessenden"
+},
+{
+"slug": "daniel-fitzpatrick",
+"label": "Daniel Fitzpatrick"
+},
+{
+"slug": "neal-flesher",
+"label": "Neal Flesher"
+},
+{
+"slug": "mj-flood",
+"label": "M. J. Flood"
+},
+{
+"slug": "wendy-forest",
+"label": "Wendy Forest"
+},
+{
+"slug": "laurent-fourquet",
+"label": "Laurent Fourquet"
+},
+{
+"slug": "matt-fradd",
+"label": "Matt Fradd"
+},
+{
+"slug": "kenneth-francis",
+"label": "Kenneth Francis"
+},
+{
+"slug": "laura-fredrickson",
+"label": "Laura Fredrickson"
+},
+{
+"slug": "michael-frey",
+"label": "Michael Frey"
+},
+{
+"slug": "pedro-gabriel",
+"label": "Pedro Gabriel"
+},
+{
+"slug": "daniel-gallagher",
+"label": "Daniel B. Gallagher"
+},
+{
+"slug": "cathy-garland",
+"label": "Cathy Garland"
+},
+{
+"slug": "holly-garman",
+"label": "Holly Garman"
+},
+{
+"slug": "richard-geraghty",
+"label": "Richard Geraghty"
+},
+{
+"slug": "ali-ghaffari",
+"label": "Ali Ghaffari"
+},
+{
+"slug": "marge-giangiulio",
+"label": "Marge Giangiulio"
+},
+{
+"slug": "eric-gilhooly",
+"label": "Fr. Eric Gilhooly, LC"
+},
+{
+"slug": "mary-gillespie",
+"label": "Mary Gillespie"
+},
+{
+"slug": "agustin-gimenez-gonzalez",
+"label": "Agustín Giménez González"
+},
+{
+"slug": "rafael-xavier-gonzalez",
+"label": "Dr. Rafael Xavier Gonzalez"
+},
+{
+"slug": "good-counsel-inc",
+"label": "Good Counsel, Inc."
+},
+{
+"slug": "alex-gotay",
+"label": "Alex Gotay"
+},
+{
+"slug": "madeleine-grace",
+"label": "Sr. Madeleine Grace, CVI, Ph.D."
+},
+{
+"slug": "nicholas-gregoris",
+"label": "Rev. Nicholas L. Gregoris, STD, EdD"
+},
+{
+"slug": "mary-grenchus",
+"label": "Mary E. Grenchus"
+},
+{
+"slug": "bernadette-griffith",
+"label": "Bernadette Griffith"
+},
+{
+"slug": "peter-grover",
+"label": "Fr. Peter Grover, OMV"
+},
+{
+"slug": "phillip-hadden",
+"label": "Phillip Hadden"
+},
+{
+"slug": "cecily-hallack",
+"label": "Cecily Hallack"
+},
+{
+"slug": "keithen-hamilton",
+"label": "Keithen Hamilton"
+},
+{
+"slug": "richard-kaleb-hammond",
+"label": "Richard Kaleb Hammond"
+},
+{
+"slug": "david-hanley",
+"label": "David C. Hanley"
+},
+{
+"slug": "richard-hanley",
+"label": "Richard E. Hanley"
+},
+{
+"slug": "helen-hawkins",
+"label": "Mrs. Helen R. Hawkins, OP"
+},
+{
+"slug": "michael-healy-jr",
+"label": "Michael Healy, Jr."
+},
+{
+"slug": "michael-healy",
+"label": "Dr. Michael J. Healy"
+},
+{
+"slug": "maryann-hedstrom",
+"label": "Maryann Hedstrom"
+},
+{
+"slug": "john-paul-heil",
+"label": "Rev. John Paul Heil, S.S.D."
+},
+{
+"slug": "rachel-heise",
+"label": "Rachel Heise"
+},
+{
+"slug": "sabine-heisman",
+"label": "Dr. Sabine Heisman"
+},
+{
+"slug": "stefanus-hendrianto",
+"label": "Fr. Stefanus Hendrianto, SJ, PhD"
+},
+{
+"slug": "richard-henning",
+"label": "Bishop Richard Henning"
+},
+{
+"slug": "robert-hermann",
+"label": "Bishop Robert J. Hermann"
+},
+{
+"slug": "alfredo-hernandez",
+"label": "Rev. Alfredo I. Hernández"
+},
+{
+"slug": "patricia-hershwitzky",
+"label": "Patricia Hershwitzky, Ed.S."
+},
+{
+"slug": "theresa-hickey",
+"label": "Theresa Hickey"
+},
+{
+"slug": "annette-hills",
+"label": "Annette Hills"
+},
+{
+"slug": "helen-hoffner",
+"label": "Helen Hoffner"
+},
+{
+"slug": "lawrence-hopperton",
+"label": "Lawrence Hopperton"
+},
+{
+"slug": "john-horn",
+"label": "Fr. John Horn, S.J."
+},
+{
+"slug": "timothy-horner",
+"label": "Fr. Timothy Horner, OSB"
+},
+{
+"slug": "john-horton",
+"label": "John D. Horton"
+},
+{
+"slug": "allison-hsu",
+"label": "Allison Hsu, MD"
+},
+{
+"slug": "robert-hubbard",
+"label": "Prof. Robert Hubbard"
+},
+{
+"slug": "albert-hughes",
+"label": "Albert E. Hughes"
+},
+{
+"slug": "alfred-hughes",
+"label": "Archbishop Emeritus Alfred Hughes"
+},
+{
+"slug": "joseph-hurley",
+"label": "Joseph J Hurley"
+},
+{
+"slug": "dominic-ibok",
+"label": "Fr. Dominic Ibok, D.Min."
+},
+{
+"slug": "augustine-kelechi-ikegwu",
+"label": "Augustine Kelechi Ikegwu"
+},
+{
+"slug": "ray-introvigne",
+"label": "Fr. Ray Introvigne, M.Div."
+},
+{
+"slug": "paul-inwood",
+"label": "Paul Inwood"
+},
+{
+"slug": "michael-irizarry",
+"label": "Michael Irizarry"
+},
+{
+"slug": "alicia-izaguirre",
+"label": "Alicia Izaguirre"
+},
+{
+"slug": "nadia-izotova",
+"label": "Nadia Izotova"
+},
+{
+"slug": "st-teresa-of-jesus",
+"label": "Mother St. Teresa of Jesus"
+},
+{
+"slug": "therese-judeana",
+"label": "Thérèse Judeana"
+},
+{
+"slug": "thomas-kagumisa",
+"label": "Thomas R. Kagumisa"
+},
+{
+"slug": "william-kangas",
+"label": "William E. Kangas"
+},
+{
+"slug": "shane-kapler",
+"label": "Shane Kapler"
+},
+{
+"slug": "natalie-karamazov",
+"label": "Natalie Karamazov"
+},
+{
+"slug": "james-keating",
+"label": "Deacon James Keating, Ph.D."
+},
+{
+"slug": "brian-keith",
+"label": "Brian Keith"
+},
+{
+"slug": "sean-kelley",
+"label": "Sean Kelley"
+},
+{
+"slug": "david-keys",
+"label": "Dr. David J. Keys"
+},
+{
+"slug": "d-stephen-king",
+"label": "D. Stephen King"
+},
+{
+"slug": "joan-kingsland",
+"label": "Joan Kingsland"
+},
+{
+"slug": "john-klink",
+"label": "John Michael Klink"
+},
+{
+"slug": "irvin-kloska",
+"label": "Irvin Kloska"
+},
+{
+"slug": "mary-kloska",
+"label": "Mary Kloska"
+},
+{
+"slug": "dianne-swenson-koehnecke",
+"label": "Dianne Swenson Koehnecke"
+},
+{
+"slug": "edward-korczynski",
+"label": "Edward Korczynski"
+},
+{
+"slug": "tr-wrye-kozinski",
+"label": "T. R. Wrye Kozinski, M.A.L.A."
+},
+{
+"slug": "thaddeus-kozinski",
+"label": "Thaddeus Kozinski, Ph.D."
+},
+{
+"slug": "peter-samuel-kucer",
+"label": "Fr. Peter Samuel Kucer, MSA"
+},
+{
+"slug": "michael-kurek",
+"label": "Michael Kurek"
+},
+{
+"slug": "robert-kurland",
+"label": "Robert J. Kurland"
+},
+{
+"slug": "albert-kuuire",
+"label": "Msgr. Albert Kuuire"
+},
+{
+"slug": "pauline-labrecque",
+"label": "Sr. Pauline Labrecque"
+},
+{
+"slug": "terrence-lagerlund",
+"label": "Terrence D. Lagerlund, MD, PhD"
+},
+{
+"slug": "dennis-lambert",
+"label": "Dcn. Dennis Lambert"
+},
+{
+"slug": "michael-lapenna",
+"label": "Michael LaPenna"
+},
+{
+"slug": "david-larson",
+"label": "David B. Larson"
+},
+{
+"slug": "kiki-latimer",
+"label": "Kiki Latimer"
+},
+{
+"slug": "anne-frances-ai-le",
+"label": "Sr. Anne Frances Ai Le, OP"
+},
+{
+"slug": "michel-legault",
+"label": "le Père Michel Legault, MSA"
+},
+{
+"slug": "julius-leloczky",
+"label": "Fr. Julius D. Lelóczky, O.Cist"
+},
+{
+"slug": "dominic-lenk",
+"label": "Father Dominic Lenk, O.S.B."
+},
+{
+"slug": "andrew-likoudis",
+"label": "Andrew Likoudis"
+},
+{
+"slug": "james-likoudis",
+"label": "James Likoudis"
+},
+{
+"slug": "paul-likoudis",
+"label": "Paul Likoudis"
+},
+{
+"slug": "cynthia-linkas",
+"label": "Cynthia Linkas"
+},
+{
+"slug": "paul-list",
+"label": "Paul List"
+},
+{
+"slug": "lisa-livezey",
+"label": "Lisa Livezey"
+},
+{
+"slug": "barbara-lorenzo",
+"label": "Barbara Lorenzo"
+},
+{
+"slug": "holly-loyd",
+"label": "Holly Loyd"
+},
+{
+"slug": "allison-lunsford",
+"label": "Allison Lunsford"
+},
+{
+"slug": "george-luvisi",
+"label": "George Luvisi"
+},
+{
+"slug": "bruce-mac-vicar",
+"label": "Bruce Mac Vicar"
+},
+{
+"slug": "chai-mahfood",
+"label": "Chai Mahfood"
+},
+{
+"slug": "kelly-mahfood",
+"label": "Kelly Mahfood"
+},
+{
+"slug": "phillip-mahfood",
+"label": "Phillip E. Mahfood"
+},
+{
+"slug": "sebastian-mahfood",
+"label": "Dr. Sebastian Mahfood, OP"
+},
+{
+"slug": "daniel-mahoney",
+"label": "Daniel Mahoney"
+},
+{
+"slug": "karen-anne-mahoney",
+"label": "Karen Anne Mahoney"
+},
+{
+"slug": "steve-mamanella",
+"label": "Steve Mamanella"
+},
+{
+"slug": "randal-mandock",
+"label": "Randal L. N. Mandock"
+},
+{
+"slug": "sydney-march",
+"label": "Sydney March"
+},
+{
+"slug": "gene-martens",
+"label": "Fr. Gene Martens, SJ"
+},
+{
+"slug": "nancy-martin",
+"label": "Nancy E. Martin"
+},
+{
+"slug": "timothy-maurer",
+"label": "Timothy Maurer"
+},
+{
+"slug": "paul-maxey",
+"label": "Paul Maxey, MA, MDiv"
+},
+{
+"slug": "richard-may",
+"label": "Richard May"
+},
+{
+"slug": "piotr-mazurkiewicz",
+"label": "Fr. Piotr Mazurkiewicz"
+},
+{
+"slug": "shaun-mcafee",
+"label": "Shaun McAfee"
+},
+{
+"slug": "jim-mcfadden",
+"label": "Dcn. Jim McFadden"
+},
+{
+"slug": "anthony-mclaughlin",
+"label": "Rev. Anthony McLaughlin, J.C.D."
+},
+{
+"slug": "mary-angela-mcmenamin",
+"label": "Mary Angela McMenamin"
+},
+{
+"slug": "julie-mcphillips",
+"label": "Julie McPhillips, OCDS"
+},
+{
+"slug": "arthur-william-mcvey",
+"label": "Arthur William McVey"
+},
+{
+"slug": "tom-medlar",
+"label": "Tom Medlar"
+},
+{
+"slug": "danielle-catherine-mesa",
+"label": "Danielle Catherine Mesa"
+},
+{
+"slug": "sara-beth-meyer",
+"label": "Sara Beth Meyer, MTh"
+},
+{
+"slug": "joseph-michael",
+"label": "Joseph P. Michael, Th.D."
+},
+{
+"slug": "brennan-michaels",
+"label": "Brennan Michaels"
+},
+{
+"slug": "thomas-michaud",
+"label": "Thomas A. Michaud, Ph.D."
+},
+{
+"slug": "lk-miller",
+"label": "L K Miller"
+},
+{
+"slug": "paula-miller",
+"label": "Sister Paula J. Miller, FSE"
+},
+{
+"slug": "andrew-mioni",
+"label": "Andrew Mioni"
+},
+{
+"slug": "lukasz-miroslaw",
+"label": "Łukasz Mirosław"
+},
+{
+"slug": "terry-modica",
+"label": "Terry Modica"
+},
+{
+"slug": "cynthia-montanaro",
+"label": "Cynthia A. Montanaro"
+},
+{
+"slug": "belinda-terro-mooney",
+"label": "Belinda Terro Mooney"
+},
+{
+"slug": "colleen-mooney",
+"label": "Colleen Mooney"
+},
+{
+"slug": "michael-moreno",
+"label": "Michael Moreno"
+},
+{
+"slug": "ron-morgan",
+"label": "Ron D. Morgan"
+},
+{
+"slug": "michael-morris",
+"label": "Michael J. Morris"
+},
+{
+"slug": "glenn-morrow",
+"label": "Glenn Morrow"
+},
+{
+"slug": "annabelle-moseley",
+"label": "Annabelle Moseley"
+},
+{
+"slug": "a-young-mother",
+"label": "A. Young Mother"
+},
+{
+"slug": "paul-murano",
+"label": "Paul Murano"
+},
+{
+"slug": "conrad-murphy",
+"label": "Fr. Conrad Murphy"
+},
+{
+"slug": "george-mychaskiw-ii",
+"label": "Dr. George Mychaskiw II"
+},
+{
+"slug": "michael-najim",
+"label": "Fr. Michael Najim"
+},
+{
+"slug": "sc-naoum",
+"label": "S.C. Naoum"
+},
+{
+"slug": "michael-nixon",
+"label": "Fr. Michael Nixon"
+},
+{
+"slug": "eugen-nkardzedze",
+"label": "Fr. Eugen Nkardzedze"
+},
+{
+"slug": "juan-novo",
+"label": "Juan Novo"
+},
+{
+"slug": "richard-connor",
+"label": "Fr. Richard O Connor, D.D."
+},
+{
+"slug": "adaku-helen-ogbuji",
+"label": "Sr. Adaku Helen Ogbuji, CCVI, PhD"
+},
+{
+"slug": "henry-onwusoro-ogbuji",
+"label": "Henry Onwusoro Ogbuji"
+},
+{
+"slug": "elizabeth-ngozi-okpalaenwe",
+"label": "Sr. Elizabeth Ngozi Okpalaenwe, Ph.D."
+},
+{
+"slug": "kristina-olsen",
+"label": "Kristina R. Olsen"
+},
+{
+"slug": "nancy-olson",
+"label": "Nancy Olson"
+},
+{
+"slug": "larry-oney",
+"label": "Deacon Larry Oney"
+},
+{
+"slug": "mary-sobel-ott",
+"label": "Mary Sobel Ott"
+},
+{
+"slug": "walter-oxley",
+"label": "Msgr. Walter Oxley"
+},
+{
+"slug": "roc-o-connor",
+"label": "Roc O’Connor, SJ"
+},
+{
+"slug": "james-papandrea",
+"label": "Dr. James L. Papandrea"
+},
+{
+"slug": "mario-parisi",
+"label": "Brother Mario Parisi, O.S.B."
+},
+{
+"slug": "richard-parnes",
+"label": "Richard Parnes"
+},
+{
+"slug": "diego-passadore",
+"label": "Diego G. Passadore"
+},
+{
+"slug": "marguerite-peeters",
+"label": "Marguerite A. Peeters, Ph.D."
+},
+{
+"slug": "eugen-pentiuc",
+"label": "Fr. Eugen J. Pentiuc"
+},
+{
+"slug": "marcus-peter",
+"label": "Dr. Marcus B. Peter"
+},
+{
+"slug": "dennis-petersen",
+"label": "Dennis J. Petersen"
+},
+{
+"slug": "dominic-pichotta",
+"label": "Dominic X. Pichotta"
+},
+{
+"slug": "harry-piersma",
+"label": "Harry L. Piersma"
+},
+{
+"slug": "matthew-pohlman",
+"label": "Rev. Matthew Pohlman"
+},
+{
+"slug": "james-pomeroy",
+"label": "James Pomeroy"
+},
+{
+"slug": "gen-ponce",
+"label": "Gen Ponce"
+},
+{
+"slug": "ross-porter",
+"label": "Dr. Ross Porter"
+},
+{
+"slug": "bonita-pratt",
+"label": "Bonita Pratt"
+},
+{
+"slug": "lynn-prepejchal",
+"label": "Lynn Prepejchal"
+},
+{
+"slug": "eugene-prevost",
+"label": "Fr. Eugène Prévost"
+},
+{
+"slug": "dan-provenzano",
+"label": "Dan R. Provenzano"
+},
+{
+"slug": "joe-provenzano",
+"label": "Joe P. Provenzano"
+},
+{
+"slug": "mario-ramos-reyes",
+"label": "Mario Ramos-Reyes"
+},
+{
+"slug": "peter-redpath",
+"label": "Dr. Peter Redpath"
+},
+{
+"slug": "christopher-reilly",
+"label": "Christopher Reilly, Th.D."
+},
+{
+"slug": "charles-gordon-rex-jr",
+"label": "Charles Gordon Rex, Jr."
+},
+{
+"slug": "elizabeth-rex",
+"label": "Dr. Elizabeth B. Rex"
+},
+{
+"slug": "charles-rich",
+"label": "Charles Rich"
+},
+{
+"slug": "matthew-richards",
+"label": "Matthew Richards"
+},
+{
+"slug": "jennifer-ristine",
+"label": "Jennifer Ristine"
+},
+{
+"slug": "madeleine-rivest",
+"label": "Madeleine Rivest"
+},
+{
+"slug": "charles-robertson",
+"label": "Dr. Charles Robertson"
+},
+{
+"slug": "matthew-rolling",
+"label": "Fr. Matthew Rolling"
+},
+{
+"slug": "david-ross",
+"label": "David Ross"
+},
+{
+"slug": "stephen-rouhana",
+"label": "Stephen W. Rouhana, Ph.D."
+},
+{
+"slug": "lynda-rozell",
+"label": "Lynda Rozell"
+},
+{
+"slug": "richard-ruesch",
+"label": "Richard Ruesch"
+},
+{
+"slug": "ronald-rychlak",
+"label": "Ronald J. Rychlak"
+},
+{
+"slug": "christopher-rziha",
+"label": "Christopher J. Rziha"
+},
+{
+"slug": "vincent-salamoni",
+"label": "Reverend Vincent A. Salamoni, M.S.A."
+},
+{
+"slug": "roxane-salonen",
+"label": "Roxane B. Salonen"
+},
+{
+"slug": "michael-sansone",
+"label": "Michael Sansone"
+},
+{
+"slug": "barbara-ruth-saunders",
+"label": "Barbara Ruth Saunders"
+},
+{
+"slug": "deborah-savage",
+"label": "Deborah Savage"
+},
+{
+"slug": "edward-schallert",
+"label": "Edward Schallert"
+},
+{
+"slug": "lora-schaunaman",
+"label": "Lora Schaunaman"
+},
+{
+"slug": "franceska-schifrin",
+"label": "Franceska Schifrin"
+},
+{
+"slug": "jason-schreder",
+"label": "Jason Schreder"
+},
+{
+"slug": "elsie-schwarz",
+"label": "Elsie Schwarz"
+},
+{
+"slug": "stephen-schwarz",
+"label": "Stephen D. Schwarz"
+},
+{
+"slug": "christopher-seith",
+"label": "Fr. Christopher Seith"
+},
+{
+"slug": "joni-seith",
+"label": "Joni J. Seith"
+},
+{
+"slug": "susan-selner-wright",
+"label": "Susan Selner-Wright"
+},
+{
+"slug": "aqif-shahzad",
+"label": "Aqif Shahzad"
+},
+{
+"slug": "bob-shaldone",
+"label": "Fr. Bob Shaldone, SOLT"
+},
+{
+"slug": "thomas-sheahen",
+"label": "Dr. Thomas P. Sheahen"
+},
+{
+"slug": "roger-sider",
+"label": "Roger C. Sider"
+},
+{
+"slug": "simon-sidorski",
+"label": "Simon Sidorski"
+},
+{
+"slug": "j-marianne-siegmund",
+"label": "J. Marianne Siegmund"
+},
+{
+"slug": "thom-sisson",
+"label": "Thom Sisson"
+},
+{
+"slug": "bob-sizemore",
+"label": "Bob Sizemore"
+},
+{
+"slug": "roger-skrenes",
+"label": "Roger Skrenes"
+},
+{
+"slug": "richard-spinello",
+"label": "Richard A. Spinello"
+},
+{
+"slug": "brandon-spun",
+"label": "Brandon Spun"
+},
+{
+"slug": "michael-stalla",
+"label": "Rev. Michael J. Stalla, DMin"
+},
+{
+"slug": "reilly-starrett",
+"label": "Reilly Starrett"
+},
+{
+"slug": "ryan-starrett",
+"label": "Ryan Starrett"
+},
+{
+"slug": "juan-pablo-stegmann",
+"label": "Juan Pablo Stegmann, Ph.D."
+},
+{
+"slug": "freddie-stewart-jr",
+"label": "Freddie Stewart, Jr."
+},
+{
+"slug": "shalina-stilley",
+"label": "Dr. Shalina Stilley"
+},
+{
+"slug": "albert-stimac",
+"label": "Albert E. Stimac"
+},
+{
+"slug": "anne-stokes",
+"label": "Anne Stokes"
+},
+{
+"slug": "james-harold-storbakken",
+"label": "James Harold Storbakken"
+},
+{
+"slug": "thomas-storck",
+"label": "Thomas Storck"
+},
+{
+"slug": "carla-mae-streeter",
+"label": "Sr. Carla Mae Streeter, OP"
+},
+{
+"slug": "jack-sullivan",
+"label": "Deacon Jack Sullivan"
+},
+{
+"slug": "earll-erving-supnet",
+"label": "Earll Erving Supnet"
+},
+{
+"slug": "tony-surozenski",
+"label": "Dcn. Tony Surozenski"
+},
+{
+"slug": "kevin-symonds",
+"label": "Kevin J. Symonds"
+},
+{
+"slug": "dominic-tarquin",
+"label": "Dominic Tarquin"
+},
+{
+"slug": "isaac-tenholder",
+"label": "Isaac Tenholder"
+},
+{
+"slug": "alicia-thompson",
+"label": "Dr. Alicia Thompson"
+},
+{
+"slug": "jeffrey-skip-thompson",
+"label": "Fr. Jeffrey “Skip” Thompson, MSA"
+},
+{
+"slug": "francis-tiso",
+"label": "Francis V. Tiso"
+},
+{
+"slug": "cynthia-toolin-wilson",
+"label": "Dr. Cynthia Toolin-Wilson"
+},
+{
+"slug": "eric-manuel-torres",
+"label": "Eric Manuel Torres"
+},
+{
+"slug": "marco-toti",
+"label": "Marco Toti"
+},
+{
+"slug": "matthew-tsakanikas",
+"label": "Matthew A. Tsakanikas, STD"
+},
+{
+"slug": "lawrence-tucker",
+"label": "Fr. Lawrence Tucker, SOLT"
+},
+{
+"slug": "gerry-turcotte",
+"label": "Gerry Turcotte"
+},
+{
+"slug": "agustin-udias",
+"label": "Agustín Udías, S.J."
+},
+{
+"slug": "lucy-underwood-healy",
+"label": "Lucy Underwood-Healy"
+},
+{
+"slug": "michael-vacca",
+"label": "Michael Vacca"
+},
+{
+"slug": "sarah-vacca",
+"label": "Sarah Vacca"
+},
+{
+"slug": "mary-magdalene-van-slyke",
+"label": "Mary Magdalene Van Slyke"
+},
+{
+"slug": "gerard-verschuuren",
+"label": "Gerard Verschuuren"
+},
+{
+"slug": "tonino-vicari",
+"label": "Tonino Vicari"
+},
+{
+"slug": "alan-vincelette",
+"label": "Alan Vincelette"
+},
+{
+"slug": "kevin-vost",
+"label": "Dr. Kevin Vost"
+},
+{
+"slug": "samuel-wade",
+"label": "Samuel Wade"
+},
+{
+"slug": "michael-walker",
+"label": "Michael Walker"
+},
+{
+"slug": "lawrence-maria-waszkiewicz",
+"label": "Fr. Lawrence Maria Waszkiewicz"
+},
+{
+"slug": "bill-waters",
+"label": "Fr. Bill Waters, OSA"
+},
+{
+"slug": "marysia-weber",
+"label": "Sister Marysia Weber, RSM"
+},
+{
+"slug": "david-webster",
+"label": "David J. Webster"
+},
+{
+"slug": "max-weismann",
+"label": "Max Weismann"
+},
+{
+"slug": "agata-wesolowska",
+"label": "Agata Wesołowska"
+},
+{
+"slug": "timothy-westbrook",
+"label": "Timothy Westbrook, Ph.D."
+},
+{
+"slug": "annette-wilcox",
+"label": "Annette F. Wilcox"
+},
+{
+"slug": "ian-wilders",
+"label": "Ian Wilders"
+},
+{
+"slug": "emily-wilson",
+"label": "Emily Wilson"
+},
+{
+"slug": "monica-wingard",
+"label": "Monica Wingard"
+},
+{
+"slug": "paula-witkowski",
+"label": "Paula Witkowski"
+},
+{
+"slug": "gina-witt",
+"label": "Gina Witt"
+},
+{
+"slug": "forrest-hemphill-yanke",
+"label": "Forrest Hemphill Yanke, D.PHIL., LCSW, LMFT"
+},
+{
+"slug": "raymond-yeager",
+"label": "Dr. Raymond J. Yeager, Ph.D."
+},
+{
+"slug": "ken-younger",
+"label": "Ken Younger"
+}
+],
+"subjects": [
+{
+"name": "Biography and Memoirs"
+},
+{
+"name": "Business and Education"
+},
+{
+"name": "Children’s Books"
+},
+{
+"name": "Faith and Morals"
+},
+{
+"name": "Faith and Science"
+},
+{
+"name": "Literary Works"
+},
+{
+"name": "Mary, Our Blessed Mother"
+},
+{
+"name": "Philosophy"
+},
+{
+"name": "Poetry"
+},
+{
+"name": "Practical Theology"
+},
+{
+"name": "Spirituality"
+},
+{
+"name": "Why Be Catholic?"
+},
+{
+"name": "Young Adult Fiction"
+}
+]
+}

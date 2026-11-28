@@ -2,185 +2,196 @@ backend:
   name: github
   repo: liquid1188/en-route-books
   branch: main
+  commit_messages:
+    create: "Editor: add {{collection}} {{slug}}"
+    update: "Editor: update {{slug}}"
+    delete: "Editor: remove {{slug}}"
+    uploadMedia: "Editor: upload {{path}}"
+    deleteMedia: "Editor: delete {{path}}"
 media_folder: src/images
 public_folder: /images
+site_url: https://en-route-books.vercel.app
+logo_url: /images/crest-512.png
 
-# Book slugs are the last part of a book's web address, for example tohisface in /books/tohisface/.
-# Author slugs work the same way, for example ronda-chervin in /authors/ronda-chervin/.
-# The catalog itself (books, authors, subjects) is not edited here. It is refreshed from the current
-# site by the sync in scripts/catalog-sync.
+# HOW THIS EDITOR IS ORGANIZED
+# Books and authors are never typed in by hand here. Every "Book" or "Author" box is a search box:
+# start typing a title or a name and pick from the list. The catalog itself (titles, covers, prices,
+# author biographies) is edited in WordPress as always; the nightly sync copies it here and adds any
+# new book to these search boxes. Plain-words help is at /admin/guide/.
 
 collections:
   - name: homepage
     label: Homepage
-    description: "What the homepage shows, top to bottom. Made a mistake? Open Site history (/admin/history/) to restore any earlier version, or text Andrew."
+    icon: home
+    description: "What the homepage shows, top to bottom. Changes go live in about a minute. Made a mistake? Open Site history (/admin/history/) to bring back any earlier version."
     files:
       - name: featured
-        label: New and noteworthy, and award winners
+        label: New & Noteworthy and award winners
         file: src/_data/featured.json
         fields:
-          - { name: intro, label: Line under New and noteworthy, widget: string }
-          - { name: featured, label: New and noteworthy (book slugs, in order), widget: list, field: { name: slug, label: Book slug } }
+          - { name: featured, label: "New & Noteworthy books", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." }, hint: "Drag to reorder. The first few show first. Eight to sixteen books works well." }
           - name: awards
             label: Award winners
+            label_singular: award
             widget: list
-            summary: "{{fields.slug}} · {{fields.award}}"
+            summary: "{{fields.award}}"
+            hint: "Shown on the homepage and on the Award-Winning Books page."
             fields:
-              - { name: slug, label: Book slug }
-              - { name: award, label: Award }
+              - { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"] }
+              - { name: award, label: Award, hint: "The distinction, the category and the awarding body. For example: Silver Medal, Memoir, Catholic Media Association 2025." }
+          - { name: intro, label: Optional line under the New & Noteworthy heading, required: false }
       - name: home
-        label: Homepage text and sections
+        label: Homepage sections and text
         file: src/_data/home.json
         fields:
           - name: hero
             label: Top of the page
             widget: object
+            collapsed: true
             fields:
-              - { name: kicker, label: Small line above the heading }
-              - { name: heading, label: Heading }
-              - { name: lede, label: Line under the heading, widget: text }
-              - { name: primary, label: First button, widget: object, fields: [ { name: label, label: Label }, { name: url, label: Link } ] }
-              - { name: secondary, label: Second button, widget: object, fields: [ { name: label, label: Label }, { name: url, label: Link } ] }
-          - { name: noteworthy, label: New and noteworthy, widget: object, fields: [ { name: heading, label: Heading }, { name: more, label: Link text } ] }
-          - name: catalog
-            label: Explore the catalog
-            widget: object
-            fields:
-              - { name: heading, label: Heading }
-              - { name: note, label: Line under the heading }
-              - { name: shelfLabel, label: Small label above the shelf of spines }
-              - { name: shelfHint, label: Line beside it }
+              - { name: since, label: Small line above the motto }
+              - { name: heading, label: Motto }
+              - { name: lede, label: Sentence under the motto, widget: text }
+              - { name: primary, label: First button, widget: object, fields: [ { name: label, label: Words on the button }, { name: url, label: Where it goes } ] }
+              - { name: secondary, label: Second button, widget: object, fields: [ { name: label, label: Words on the button }, { name: url, label: Where it goes } ] }
+              - { name: stageLabel, label: Label over the featured new book, default: Just published }
+              - { name: pinned, required: false, label: "Books to show first in the big spot", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." }, hint: "Leave empty and the six newest books show there on their own. Add a book to put it first." }
+          - { name: noteworthy, label: New & Noteworthy heading, widget: object, collapsed: true, fields: [ { name: heading, label: Heading }, { name: more, label: Link text } ] }
+          - { name: subjects, label: Browse by Subject heading, widget: object, collapsed: true, fields: [ { name: heading, label: Heading }, { name: more, label: Link text } ] }
           - name: shelves
-            label: The six ways in
+            label: Subject tiles
+            label_singular: tile
             widget: list
+            collapsed: true
             summary: "{{fields.name}}"
             fields:
-              - { name: name, label: Name }
-              - { name: subjects, label: Subjects it covers, widget: list, field: { name: subject, label: "Subject (exact name)" } }
+              - { name: name, label: Name on the tile }
+              - { name: subjects, label: Subjects it gathers, widget: list, field: { name: subject, label: Subject, widget: relation, collection: lists, file: picker, value_field: "subjects.*.name", display_fields: ["subjects.*.name"], search_fields: ["subjects.*.name"] } }
+          - { name: collections, label: Curated Collections heading, widget: object, collapsed: true, fields: [ { name: heading, label: Heading }, { name: more, label: Link text } ] }
           - name: feature
-            label: Featured reading list
+            label: Featured collection
             widget: object
+            collapsed: true
             fields:
-              - { name: kicker, label: Small label }
+              - { name: collection, label: Which reading list, widget: relation, collection: shelves, file: readinglists, value_field: "collections.*.slug", display_fields: ["collections.*.name"], search_fields: ["collections.*.name"] }
               - { name: heading, label: Heading }
               - { name: text, label: Text, widget: text }
-              - { name: collection, label: Reading list slug, hint: From Curated collections. }
-              - { name: cta, label: Button text }
-              - { name: secondary, label: Second link, widget: object, required: false, fields: [ { name: label, label: Label }, { name: url, label: Link } ] }
-          - name: also
-            label: Three notices under the featured list
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { name: kicker, label: Small label }
-              - { name: title, label: Title }
-              - { name: text, label: One line }
-              - { name: url, label: Link }
-          - name: authors
-            label: Selected authors
+              - { name: cta, label: Words on the button }
+              - { name: secondary, label: Second link, widget: object, required: false, fields: [ { name: label, label: Words }, { name: url, label: Where it goes } ] }
+          - name: backlist
+            label: Backlist bookshelf
             widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading }
+              - { name: hint, label: Line under the heading }
+              - { name: button, label: Words on the button }
+          - name: authors
+            label: Featured authors
+            widget: object
+            collapsed: true
             fields:
               - { name: heading, label: Heading }
               - { name: more, label: Link text }
               - name: people
-                label: "Authors (the first six show on the homepage, all twelve on the Authors page)"
+                label: Authors
+                label_singular: author
                 widget: list
                 summary: "{{fields.slug}}"
+                hint: "These show on the homepage and at the top of the Authors page. The homepage row starts in a different place each day so the same faces do not always lead."
                 fields:
-                  - { name: slug, label: Author slug }
-                  - { name: line, label: One line about the author, widget: text }
-          - { name: awards, label: Award-winning books, widget: object, fields: [ { name: heading, label: Heading }, { name: more, label: Link text } ] }
-          - name: glance
-            label: En Route at a glance
-            widget: object
-            fields:
-              - { name: heading, label: Heading }
-              - name: items
-                label: Figures
-                widget: list
-                summary: "{{fields.value}} {{fields.label}}"
-                fields:
-                  - { name: value, label: Figure, hint: "{titles}, {people} and {languages} fill in from the catalog." }
-                  - { name: label, label: Label }
+                  - { name: slug, label: Author, widget: relation, collection: lists, file: picker, value_field: "people.*.slug", display_fields: ["people.*.label"], search_fields: ["people.*.label"], hint: "Start typing a name." }
+                  - { name: line, label: One line about them, widget: text, hint: "One plain sentence. Only what their biography supports." }
+          - { name: awards, label: Award-Winning Books heading, widget: object, collapsed: true, fields: [ { name: heading, label: Heading }, { name: more, label: Link text } ] }
           - name: conversation
-            label: In conversation
+            label: Conversations with Our Authors
             widget: object
+            collapsed: true
             fields:
-              - { name: kicker, label: Small label }
               - { name: heading, label: Heading }
               - { name: text, label: Text, widget: text }
               - { name: more, label: First link text }
               - { name: radio, label: Second link text }
           - name: paths
-            label: For authors and for institutions
+            label: The two panels (institutions and authors)
+            label_singular: panel
             widget: list
+            collapsed: true
             summary: "{{fields.heading}}"
             fields:
-              - { name: kicker, label: Small label }
               - { name: heading, label: Heading }
               - { name: text, label: Text, widget: text }
-              - { name: label, label: Link text }
-              - { name: url, label: Link }
-          - { name: newsletter, label: Newsletter, widget: object, fields: [ { name: heading, label: Heading }, { name: text, label: Line under it } ] }
+              - { name: label, label: Words on the button }
+              - { name: url, label: Where it goes }
+          - { name: newsletter, label: Newsletter, widget: object, collapsed: true, fields: [ { name: heading, label: Heading }, { name: text, label: Text, widget: text } ] }
       - name: videos
-        label: Videos (homepage and In conversation)
+        label: Homepage and Conversations videos
         file: src/_data/videos.json
         fields:
-          - { name: heading, label: Heading }
-          - { name: intro, label: Intro line, widget: text, required: false }
+          - { name: heading, label: Heading, required: false }
+          - { name: intro, label: Line under it, required: false }
           - name: items
             label: Videos
+            label_singular: video
             widget: list
             summary: "{{fields.title}}"
+            hint: "The first one shows large."
             fields:
-              - { name: id, label: YouTube video ID, hint: The part after v= in the YouTube link. }
+              - { name: id, label: YouTube video ID, hint: "The letters after v= in the video's address. In youtube.com/watch?v=abc123XYZ the ID is abc123XYZ." }
               - { name: title, label: Title }
-              - { name: note, label: One line, required: false }
-              - { name: book, label: Book slug, required: false, hint: Adds a link to the book. }
+              - { name: note, label: One line under the title, required: false }
+              - { name: book, label: Book it is about, required: false, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"] }
 
   - name: shelves
     label: Collections and series
+    icon: collections_bookmark
+    description: "Reading lists, multi-volume series, author collections, and the free books page."
     files:
       - name: readinglists
-        label: Curated collections
+        label: Curated collections (reading lists)
         file: src/_data/readinglists.json
         fields:
-          - { name: intro, label: Line at the top of the page, widget: text }
+          - { name: intro, label: Line at the top of the Curated Collections page, widget: text }
           - name: collections
             label: Reading lists
+            label_singular: reading list
             widget: list
+            collapsed: true
             summary: "{{fields.name}}"
             fields:
               - { name: name, label: Name }
-              - { name: slug, label: Web address slug }
+              - { name: slug, label: Web address, hint: "Lowercase words joined by hyphens, for example the-spiritual-life. Set once and leave alone, so links keep working." }
               - { name: short, label: Short name, required: false }
-              - { name: intro, label: What the list covers, widget: text }
-              - { name: books, label: Books (slugs, in reading order), widget: list, field: { name: slug, label: Book slug } }
+              - { name: intro, label: What the list covers, widget: text, hint: "Two or three sentences on what ties these books together." }
+              - { name: books, label: "Books, in reading order", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." } }
       - name: series
         label: Series
         file: src/_data/series.json
         fields:
           - name: items
             label: Series
+            label_singular: series
             widget: list
+            collapsed: true
             summary: "{{fields.name}}"
             fields:
               - { name: name, label: Name }
-              - { name: slug, label: Web address slug }
+              - { name: slug, label: Web address, hint: "Lowercase words joined by hyphens. Set once and leave alone." }
               - { name: by, label: Author line, required: false }
               - { name: note, label: One line, required: false }
-              - { name: books, label: Volumes (slugs, in order), widget: list, field: { name: slug, label: Book slug } }
+              - { name: books, label: "Volumes, in order", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." } }
       - name: showcase
         label: Author collections and cover displays
         file: src/_data/showcase.json
         fields:
-          - { name: authors, label: Authors whose page opens with a turning row of covers, widget: list, field: { name: slug, label: Author slug }, hint: Best for authors with three to a dozen books. }
+          - { name: authors, label: Authors whose page opens with a turning row of covers, widget: list, label_singular: author, field: { name: slug, label: Author, widget: relation, collection: lists, file: picker, value_field: "people.*.slug", display_fields: ["people.*.label"], search_fields: ["people.*.label"] }, hint: "Best for authors with three to a dozen books." }
           - name: collections
             label: Author collections (shown on the Authors page)
+            label_singular: collection
             widget: list
             summary: "{{fields.name}}"
             fields:
-              - { name: person, label: Author slug }
+              - { name: person, label: Author, widget: relation, collection: lists, file: picker, value_field: "people.*.slug", display_fields: ["people.*.label"], search_fields: ["people.*.label"] }
               - { name: name, label: Collection name }
       - name: authorsets
         label: Author collection introductions
@@ -188,17 +199,19 @@ collections:
         fields:
           - name: collections
             label: Collections
+            label_singular: collection
             widget: list
+            collapsed: true
             summary: "{{fields.name}}"
             fields:
               - { name: name, label: Collection name }
               - { name: short, label: Short name }
-              - { name: slug, label: Web address slug }
-              - { name: person, label: Author slug, hint: The introduction shows on this author's page. }
-              - { name: banner, label: Banner image, widget: image }
+              - { name: slug, label: Web address }
+              - { name: person, label: Author, widget: relation, collection: lists, file: picker, value_field: "people.*.slug", display_fields: ["people.*.label"], search_fields: ["people.*.label"], hint: "The introduction shows on this author's page." }
+              - { name: banner, label: Banner image, widget: image, required: false }
               - { name: tagline, label: Tagline, widget: text }
               - { name: match, label: Author name match, required: false }
-              - { name: intro, label: Intro paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+              - { name: intro, label: Introduction paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
       - name: free
         label: Free books page
         file: src/_data/free.json
@@ -208,12 +221,14 @@ collections:
           - name: chervin
             label: Free from Ronda Chervin
             widget: object
+            collapsed: true
             fields:
               - { name: heading, label: Heading }
               - { name: text, label: Text, widget: text }
-              - { name: person, label: Author slug }
+              - { name: person, label: Author, widget: relation, collection: lists, file: picker, value_field: "people.*.slug", display_fields: ["people.*.label"], search_fields: ["people.*.label"] }
               - name: items
                 label: Titles
+                label_singular: title
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
@@ -221,15 +236,44 @@ collections:
                   - { name: note, label: One line, widget: text }
                   - name: links
                     label: Files
+                    label_singular: file
                     widget: list
                     summary: "{{fields.label}}"
                     fields:
-                      - { name: label, label: Button text }
+                      - { name: label, label: Words on the button }
                       - { name: url, label: Link to the file }
-          - { name: more, label: Line at the bottom, widget: text }
+          - name: extras
+            label: The two panels at the bottom
+            label_singular: panel
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Heading }
+              - { name: text, label: One line }
+              - { name: url, label: Where it goes }
+              - { name: book, label: Related book, required: false, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"] }
+          - { name: more, label: Extra line at the bottom, widget: text, required: false }
+      - name: imprints
+        label: Academic titles and the imprint option
+        file: src/_data/imprints.json
+        fields:
+          - { name: enabled, label: Use the imprint name on the live page, widget: boolean, default: false, hint: "Off: the page at /academic/ is called Academic Titles, and /en-route-academic/ is a preview of the imprint idea. On: /academic/ carries the imprint name below, and each of its books shows that list in its details." }
+          - { name: views, label: Page addresses (leave as they are), widget: list, collapsed: true, fields: [ { name: path, label: Address }, { name: imprint, label: Shows the imprint name, widget: boolean } ] }
+          - name: academic
+            label: Academic list
+            widget: object
+            fields:
+              - { name: imprintName, label: Imprint name }
+              - { name: imprintNote, label: Line under the imprint name }
+              - { name: sectionName, label: Page name when it is not an imprint }
+              - { name: lede, label: Sentence under the heading, widget: text }
+              - { name: subjects, label: Subjects that belong to it, widget: list, field: { name: subject, label: Subject, widget: relation, collection: lists, file: picker, value_field: "subjects.*.name", display_fields: ["subjects.*.name"], search_fields: ["subjects.*.name"] } }
+              - { name: include, required: false, label: "Books to add from other subjects", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." } }
+              - { name: exclude, required: false, label: "Books to leave out", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." } }
 
   - name: pages
     label: Page text
+    icon: article
     description: "The words on the About, For authors, For institutions and radio pages."
     files:
       - name: about
@@ -253,11 +297,24 @@ collections:
             fields:
               - { name: year, label: Year }
               - { name: text, label: What happened }
+          - name: glance
+            label: The house in numbers
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Name of the strip }
+              - name: items
+                label: Numbers
+                label_singular: number
+                widget: list
+                summary: "{{fields.value}} {{fields.label}}"
+                fields:
+                  - { name: value, label: Number, hint: "{titles}, {people} and {languages} fill themselves in from the catalog." }
+                  - { name: label, label: What it counts }
           - name: model
-            label: Publishing model
+            label: Our Approach to Publishing
             widget: object
             fields:
-              - { name: kicker, label: Small label }
               - { name: heading, label: Heading }
               - { name: body, label: Text, widget: markdown }
               - name: points
@@ -353,6 +410,23 @@ collections:
             fields:
               - { name: q, label: Question }
               - { name: a, label: Answer, widget: text }
+          - name: editor
+            label: Need an editor?
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading }
+              - { name: text, label: Text, widget: text }
+              - { name: cta, label: Words on the button }
+          - name: send
+            label: Send your manuscript (the upload form)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: heading, label: Heading }
+              - { name: text, label: Text beside the form, widget: text }
+              - { name: fileNote, label: Note under the file box, hint: "{email} becomes the submissions address." }
+              - { name: sent, label: Message after a manuscript is sent, widget: text }
       - name: institutions
         label: For institutions
         file: src/_data/institutions.json
@@ -417,8 +491,33 @@ collections:
               - { name: sebastian, label: Hosted by Sebastian, widget: boolean, default: false, required: false }
               - { name: featured, label: Start here (featured), widget: boolean, default: false, required: false }
 
+  - name: prayers
+    label: Divine Mercy Chaplet
+    icon: brightness_7
+    files:
+      - name: chaplet
+        label: The chaplet page
+        file: src/_data/chaplet.json
+        fields:
+          - { name: title, label: Heading }
+          - { name: lede, label: Line under the heading, widget: text }
+          - { name: opening, label: Opening prayers, widget: list, summary: "{{fields.name}}", fields: [ { name: name, label: Name }, { name: text, label: Prayer, widget: text }, { name: times, label: How many times, widget: number, value_type: int, required: false } ] }
+          - name: prayers
+            label: The prayers on the beads
+            widget: object
+            collapsed: true
+            fields:
+              - { name: ourfather, label: Our Father, widget: object, fields: [ { name: name, label: Name }, { name: text, label: Prayer, widget: text } ] }
+              - { name: hailmary, label: Hail Mary, widget: object, fields: [ { name: name, label: Name }, { name: text, label: Prayer, widget: text } ] }
+              - { name: creed, label: Apostles’ Creed, widget: object, fields: [ { name: name, label: Name }, { name: text, label: Prayer, widget: text } ] }
+              - { name: eternal, label: On the large beads, widget: object, fields: [ { name: name, label: Name }, { name: text, label: Prayer, widget: text } ] }
+              - { name: sake, label: On the small beads, widget: object, fields: [ { name: name, label: Name }, { name: text, label: Prayer, widget: text } ] }
+          - { name: closing, label: Closing prayers, widget: list, summary: "{{fields.name}}", fields: [ { name: name, label: Name }, { name: text, label: Prayer, widget: text }, { name: times, label: How many times, widget: number, value_type: int, required: false } ] }
+          - { name: credit, label: Credit line, widget: object, collapsed: true, fields: [ { name: text, label: Words before the name }, { name: name, label: Name }, { name: url, label: Link } ] }
+
   - name: site
     label: Settings
+    icon: settings
     files:
       - name: site
         label: Contact details and launch
@@ -433,5 +532,18 @@ collections:
           - { name: live, label: Web address of the current site }
           - { name: wcat, label: WCAT Radio link }
           - { name: wcattv, label: WCAT TV link }
-          - { name: web3formsKey, label: Contact form key (Web3Forms), required: false, hint: "Leave empty and the contact form opens the visitor's email app instead. With En Route's own Web3Forms key, messages go straight to En Route's inbox." }
+          - { name: web3formsKey, label: Form key (Web3Forms), required: false, hint: "Leave empty and the contact form opens the visitor's email app instead. With En Route's own Web3Forms key, messages go straight to En Route's inbox." }
           - { name: setupMode, label: Design proposal mode, widget: boolean, hint: "On: the proposal banner shows and search engines are asked not to list the site. Turn off at launch." }
+
+  # The lists the search boxes read. Written by the nightly sync. Hidden from the editor on purpose.
+  - name: lists
+    label: Search lists
+    hide: true
+    files:
+      - name: picker
+        label: Books, authors and subjects to pick from
+        file: src/_data/picker.json
+        fields:
+          - { name: books, label: Books, widget: list, fields: [ { name: slug, label: Slug }, { name: label, label: Label } ] }
+          - { name: people, label: People, widget: list, fields: [ { name: slug, label: Slug }, { name: label, label: Label } ] }
+          - { name: subjects, label: Subjects, widget: list, fields: [ { name: name, label: Name } ] }

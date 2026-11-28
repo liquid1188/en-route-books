@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>/* Desktop view on a phone, chosen from the footer: lay the page out 1200 wide and scale it to fit the screen. */try{if(sessionStorage.getItem("lsw-desktop")==="1")document.querySelector('meta[name="viewport"]').setAttribute("content","width=1200, initial-scale="+(Math.min(screen.width,screen.height)/1200).toFixed(4))}catch(e){}</script>
   {%- set pageTitle = ((title | clip(60)) ~ " | " ~ site.name) if title else (site.name ~ " | Independent Catholic Publishing") %}
   {%- set pageDesc = description or "A Catholic publishing house in St. Louis. " ~ catalog.titles ~ " titles in theology, philosophy, spirituality, literature, poetry, and children's books since 2014." %}
   {%- set canon = site.url ~ page.url %}
@@ -107,8 +108,7 @@
 <footer class="site-foot v2">
   <div class="wrap foot-top">
     <div class="fbrand">
-      <img class="fmark" src="/images/crest-white.png" alt="" width="512" height="637" loading="lazy"><p class="foot-brand">En Route Books and Media</p>
-      <p class="foot-motto">Make the time.</p>
+      <div class="flock"><img class="fmark" src="/images/crest-white.png" alt="" width="512" height="637" loading="lazy"><div><p class="foot-brand">En Route Books and Media</p><p class="foot-motto">Make the time.</p></div></div>
       <p class="foot-tag">A Catholic publishing house in St. Louis, Missouri, founded in 2014 by Dr. Ronda Chervin and Dr. Sebastian Mahfood, OP.</p>
     </div>
     <div class="fcol"><h3>Books</h3><a href="/books/">All Books</a><a href="/new/">New &amp; Forthcoming</a><a href="/collections/">Curated Collections</a><a href="/series/">Series</a><a href="/awards/">Award Winners</a><a href="/free/">Free Books</a></div>
@@ -128,12 +128,12 @@
   {%- endif %}
   <div class="wrap foot-bottom">
     <span class="copy">&copy; {{ today | year }} En Route Books and Media, LLC. Member, Association of Catholic Publishers.</span>
-    <span class="util"><a href="/ai-policy/">AI Policy</a><a href="/privacy/">Privacy</a><a href="/admin/">Editor sign-in</a><a href="https://lickitysplitweb.com">Site by Lickity Split Web Design</a><a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m6 14 6-6 6 6"/></svg></a></span>
+    <span class="util"><a href="/ai-policy/">AI Policy</a><a href="/privacy/">Privacy</a><a href="/admin/">Editor sign-in</a><a href="https://lickitysplitweb.com">Site by Lickity Split Web Design</a><a href="#top">Back to top</a></span>
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite" hidden></div>
 <script src="/js/site.js?v={{ buildId }}" defer></script>
 <!-- View desktop version toggle (Lickity Split) -->
-<script>(function(){var K='lsw-desktop',m=document.querySelector('meta[name="viewport"]');if(!m)return;var orig=m.getAttribute('content')||'width=device-width, initial-scale=1',on=sessionStorage.getItem(K)==='1',mobile=window.matchMedia('(max-width: 900px)').matches;if(!mobile&&!on)return;function apply(){m.setAttribute('content',on?'width=1200':orig)}apply();var a=document.createElement('a');a.href='#';a.className='view-desktop';a.textContent=on?'View mobile version':'View desktop version';a.style.cssText='display:block;text-align:center;font:inherit;font-size:.85rem;padding:1rem 1rem 1.25rem;opacity:.7;text-decoration:underline;color:inherit';a.addEventListener('click',function(e){e.preventDefault();on=!on;sessionStorage.setItem(K,on?'1':'0');apply();a.textContent=on?'View mobile version':'View desktop version';window.scrollTo(0,0)});var f=document.querySelector('.site-foot')||document.querySelector('body > footer');(f||document.body).appendChild(a)})();</script>
+<script>(function(){var K='lsw-desktop',on=false;try{on=sessionStorage.getItem(K)==='1'}catch(e){}var mobile=window.matchMedia('(max-width: 900px)').matches||(window.matchMedia('(hover: none)').matches&&Math.min(screen.width,screen.height)<900);if(!mobile&&!on)return;var a=document.createElement('a');a.href='#';a.className='view-desktop';a.textContent=on?'View mobile version':'View desktop version';a.style.cssText='display:block;text-align:center;font:inherit;font-size:.85rem;padding:1rem 1rem 1.25rem;opacity:.7;text-decoration:underline;color:inherit';a.addEventListener('click',function(e){e.preventDefault();try{sessionStorage.setItem(K,on?'0':'1')}catch(err){}window.scrollTo(0,0);location.reload()});var f=document.querySelector('.site-foot')||document.querySelector('body > footer');(f||document.body).appendChild(a)})();</script>
 </body>
 </html>

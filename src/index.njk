@@ -7,28 +7,28 @@ permalink: /
 {%- set heroBooks = pinned.concat(cat.recent | hasCover | distinctAuthors(featured.featured.concat(pinned | slugs))) | limit(6) %}
 {%- set used = featured.featured.concat(heroBooks | slugs) %}
 {%- set lead = heroBooks[0] %}
-<section class="hero2">
-  <div class="hero2-brand">
-    <p class="since">{{ home.hero.since }}</p>
-    <h1>{{ home.hero.heading }}</h1>
-    <p class="lede">{{ home.hero.lede }}</p>
-    <div class="hero-actions"><a class="btn" href="{{ home.hero.primary.url }}">{{ home.hero.primary.label }}</a><a class="btn ghost" href="{{ home.hero.secondary.url }}">{{ home.hero.secondary.label }}</a></div>
-    <form class="search-bar" action="/books/" method="get" role="search"><label class="sr" for="hero-q">Search the catalog</label><input id="hero-q" type="search" name="q" placeholder="Title, author, subject, or ISBN" autocomplete="off"><button class="btn brass" type="submit">Search</button></form>
-    <p class="house-line"><span><b>{{ catalog.titles }}</b> titles</span><span><b>{{ catalog.people | roundDown(10) }}</b> authors</span><span><b>{{ catalog.languages }}</b> languages</span></p>
-  </div>
-  {%- if lead %}
-  <div class="stage{% if lead.ink == 'd' %} dark-ink{% endif %}" data-stage style="--tone:{{ lead.tone or '#123047' }}" aria-roledescription="carousel" aria-label="{{ home.hero.stageLabel }}">
-    <p class="stage-label">{{ home.hero.stageLabel }}</p>
-    <div class="stage-main">
-      <a class="stage-cover" href="/books/{{ lead.slug }}/" data-slug="{{ lead.slug }}" data-stage-link><img data-stage-img src="{{ lead.cover.src }}"{% if lead.cover.set %} srcset="{{ lead.cover.set }}" sizes="(max-width: 700px) 56vw, 300px"{% endif %} alt="{{ lead.fullTitle }}" width="{{ lead.cover.w }}" height="{{ lead.cover.h }}" fetchpriority="high"></a>
+<section class="hero3"{% if lead %} data-stage style="--tone:{{ lead.tone or '#123047' }}"{% endif %}>
+  <div class="wrap hero3-grid">
+    <div class="hero3-text">
+      <p class="since">{{ home.hero.since }}</p>
+      <h1>{{ home.hero.heading }}</h1>
+      <p class="lede">{{ home.hero.lede }}</p>
+      <div class="hero-actions"><a class="btn brass" href="{{ home.hero.primary.url }}">{{ home.hero.primary.label }}</a><a class="btn ghost" href="{{ home.hero.secondary.url }}">{{ home.hero.secondary.label }}</a></div>
+      <form class="search-bar" action="/books/" method="get" role="search"><label class="sr" for="hero-q">Search the catalog</label><input id="hero-q" type="search" name="q" placeholder="Title, author, subject, or ISBN" autocomplete="off"><button class="btn brass" type="submit">Search</button></form>
+    </div>
+    {%- if lead %}
+    <div class="hero3-book" aria-roledescription="carousel" aria-label="{{ home.hero.stageLabel }}">
+      <a class="stage-cover" href="/books/{{ lead.slug }}/" data-slug="{{ lead.slug }}" data-stage-link><img data-stage-img src="{{ lead.cover.src }}"{% if lead.cover.set %} srcset="{{ lead.cover.set }}" sizes="(max-width: 900px) 58vw, 300px"{% endif %} alt="{{ lead.fullTitle }}" width="{{ lead.cover.w }}" height="{{ lead.cover.h }}" fetchpriority="high"></a>
       <div class="stage-text" data-stage-text aria-live="polite">
+        <p class="stage-label">{{ home.hero.stageLabel }}</p>
         <h2 class="stage-title"><a href="/books/{{ lead.slug }}/" data-stage-link data-stage-title>{{ lead.title }}</a></h2>
-        <p class="stage-sub" data-stage-sub{% if not lead.subtitle %} hidden{% endif %}>{{ lead.subtitle }}</p>
         <p class="stage-by" data-stage-by>{{ lead.author }}{% if lead.authorNote %}, {{ lead.authorNote }}{% endif %}</p>
-        <p class="stage-blurb" data-stage-blurb>{{ lead.blurb | clip(190) }}</p>
-        <a class="btn stage-btn" href="/books/{{ lead.slug }}/" data-stage-link>See the book</a>
       </div>
     </div>
+    {%- endif %}
+  </div>
+  {%- if lead %}
+  <div class="wrap">
     <div class="stage-picks" role="group" aria-label="More new books">
     {%- for b in heroBooks %}
       <a class="stage-pick{% if loop.first %} on{% endif %}" href="/books/{{ b.slug }}/" data-pick="{{ b | stage | dump }}"{% if loop.first %} aria-current="true"{% endif %}><img src="{{ b.cover.sm or b.cover.src }}" alt="{{ b.title }}" width="{{ b.cover.w }}" height="{{ b.cover.h }}"{% if not loop.first %} loading="lazy"{% endif %} decoding="async"></a>
@@ -53,14 +53,13 @@ permalink: /
     <div class="subjects">
     {%- for s in home.shelves %}
       {%- set sb = books | inSubjects(s.subjects) %}
-      {%- set fan = sb | hasCover | notIn(used) | spread(3) %}
+      {%- set fan = sb | upright | notIn(used) | spread(3) %}
       <a class="subject" href="/books/?subject={% for x in s.subjects %}{{ x | urlencode }}{% if not loop.last %}|{% endif %}{% endfor %}" style="--tone:{{ fan[0].tone if fan.length else '#e6dfd0' }}">
         <span class="fan" aria-hidden="true">{% for b in fan %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
         <span class="subject-text"><strong>{{ s.name }}</strong><span>{{ sb.length }} titles</span></span>
       </a>
     {%- endfor %}
     </div>
-    <p class="subject-all"><span>Every subject</span> {% for c in categories %}<a href="/category/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}</p>
   </div>
 </section>
 
@@ -71,7 +70,7 @@ permalink: /
     {%- if fcol %}
     <div class="feature2">
       <div class="feature2-covers">
-      {%- for b in fcol.books | pick(cat.bySlug) | hasCover | notIn(used) | limit(5) %}
+      {%- for b in fcol.books | pick(cat.bySlug) | upright | notIn(used) | limit(5) %}
         <a href="/books/{{ b.slug }}/" data-slug="{{ b.slug }}" title="{{ b.fullTitle }}"><img src="{{ b.cover.src }}"{% if b.cover.set %} srcset="{{ b.cover.set }}" sizes="(max-width: 700px) 34vw, 210px"{% endif %} alt="{{ b.fullTitle }}" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async"></a>
       {%- endfor %}
       </div>
@@ -83,21 +82,12 @@ permalink: /
     </div>
     {%- endif %}
     <div class="col-strip">
-    {%- for c in readinglists.collections %}{% if c.slug != home.feature.collection %}
+    {%- for c in readinglists.collections | without(home.feature.collection) | limit(5) %}{% if c.slug != home.feature.collection %}
       <a class="col-chip" href="/collections/{{ c.slug }}/">
-        <span class="col-chip-covers" aria-hidden="true">{% for b in c.books | pick(cat.bySlug) | hasCover | limit(3) %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
+        <span class="col-chip-covers" aria-hidden="true">{% for b in c.books | pick(cat.bySlug) | upright | limit(3) %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
         <span class="col-chip-text"><strong>{{ c.name }}</strong><span>{{ c.books.length }} titles</span></span>
       </a>
     {%- endif %}{% endfor %}
-    {%- for a in home.also %}
-      {%- set parts = a.url.split("/") %}{% set covers = [] %}
-      {%- if parts[1] == "books" and cat.bySlug[parts[2]] %}{% set covers = [cat.bySlug[parts[2]]] | hasCover %}
-      {%- elif parts[1] == "authors" and cat.person[parts[2]] %}{% set covers = cat.person[parts[2]].books | pick(cat.bySlug) | hasCover | limit(3) %}{% endif %}
-      <a class="col-chip" href="{{ a.url }}">
-        <span class="col-chip-covers" aria-hidden="true">{% for b in covers %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
-        <span class="col-chip-text"><strong>{{ a.title }}</strong><span>{{ a.label }}</span></span>
-      </a>
-    {%- endfor %}
     </div>
   </div>
 </section>

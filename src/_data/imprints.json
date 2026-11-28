@@ -11,6 +11,17 @@
       "Faith and Science"
     ],
     "include": [],
-    "exclude": []
-  }
+    "exclude": [],
+    "imprintNote": "The academic list of En Route Books and Media."
+  },
+  "views": [
+    {
+      "path": "/academic/",
+      "imprint": false
+    },
+    {
+      "path": "/en-route-academic/",
+      "imprint": true
+    }
+  ]
 }

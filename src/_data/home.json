@@ -81,26 +81,6 @@
       "url": "/about/#itest"
     }
   },
-  "also": [
-    {
-      "label": "Introducing",
-      "title": "Mater Ecclesiae: Mother of the Church",
-      "text": "By Joseph P. Michael. The first volume of Apologia Pro Sancta Maria.",
-      "url": "/books/motherofthechurch/"
-    },
-    {
-      "label": "Author collection",
-      "title": "The Works of Frits Albers",
-      "text": "Nine stand-alone books and four volumes of selected works.",
-      "url": "/authors/frits-albers/"
-    },
-    {
-      "label": "Author collection",
-      "title": "The Writings of Dr. Donald G. Boland",
-      "text": "Twelve books on the philosophy of St. Thomas Aquinas.",
-      "url": "/authors/donald-boland/"
-    }
-  ],
   "backlist": {
     "heading": "Rediscover the Backlist",
     "hint": "Discover a book from our backlist.",

@@ -1,22 +1,28 @@
 ---
 layout: base.njk
-permalink: /academic/
+pagination:
+  data: imprints.views
+  size: 1
+  alias: view
+permalink: "{{ view.path }}"
 eleventyComputed:
-  title: "{{ (imprints.academic.imprintName if imprints.enabled else imprints.academic.sectionName) | safe }}"
+  title: "{{ (imprints.academic.imprintName if (view.imprint or imprints.enabled) else imprints.academic.sectionName) | safe }}"
   description: "{{ imprints.academic.lede | safe }}"
-crumbs: [{ name: "Books", url: "/books/" }, { name: "Academic", url: "/academic/" }]
+  noindex: "{{ 'yes' if (view.imprint and not imprints.enabled) else '' }}"
 ---
+{%- set asImprint = view.imprint or imprints.enabled %}
 {%- set ac = imprints.academic %}{% set ab = books | inSection(ac) %}
 <div class="wrap page-head">
   <p class="kicker"><a href="/books/">Books</a></p>
-  <h1>{% if imprints.enabled %}{{ ac.imprintName }}{% else %}{{ ac.sectionName }}{% endif %}</h1>
+  <h1>{% if asImprint %}{{ ac.imprintName }}{% else %}{{ ac.sectionName }}{% endif %}</h1>
   <p class="lede">{{ ac.lede }}</p>
-  {%- if imprints.enabled %}<p class="imprint-note">An imprint of En Route Books and Media.</p>{% endif %}
+  {%- if asImprint %}<p class="imprint-note">{{ ac.imprintNote }}</p>{% endif %}
+  {%- if view.imprint and not imprints.enabled %}<p class="proposal-note">A proposal. En Route Academic is not an existing imprint, and none of these books carries it. This page shows how the academic list could be presented under one name.</p>{% endif %}
 </div>
 <section class="band">
   <div class="wrap">
     <div class="subjects four">
-    {%- for name in ac.subjects %}{% set sb = books | inSubjects([name]) %}{% set fan = sb | hasCover | spread(3) %}
+    {%- for name in ac.subjects %}{% set sb = books | inSubjects([name]) %}{% set fan = sb | upright | spread(3) %}
       <a class="subject" href="/category/{{ cat.subjectSlug[name] }}/" style="--tone:{{ fan[0].tone if fan.length else '#e6dfd0' }}">
         <span class="fan" aria-hidden="true">{% for b in fan %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
         <span class="subject-text"><strong>{{ name }}</strong><span>{{ sb.length }} titles</span></span>
