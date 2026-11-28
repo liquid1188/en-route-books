@@ -28,7 +28,7 @@
   <meta property="og:url" content="{{ shareBase }}{{ page.url }}">
   {#- Pictures for link previews that live on this site are served from its second address (site.shareHost), which
       every network can reach even while the main domain's move is still spreading. -#}
-  {%- set shareImg = ogImage or (shareBase ~ '/images/share-card.png') %}
+  {%- set shareImg = ogImage or (shareBase ~ '/images/share-card.png?v=2') %}
   {%- if site.shareHost and not site.setupMode %}{% set shareImg = shareImg | replace(site.url ~ '/images/', site.shareHost ~ '/images/') %}{% endif %}
   <meta property="og:image" content="{{ shareImg }}">
   {%- if not ogImage %}
