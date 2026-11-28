@@ -1677,3 +1677,9 @@ pre { white-space: pre-wrap; }
 .ep-title { margin: .55rem 0 .2rem; font-family: var(--display); font-size: 1.05rem; line-height: 1.3; }
 .book-videos figcaption strong { display: block; }
 .book-videos figcaption span { display: block; font-size: .9rem; color: var(--ink-2); }
+
+/* An author's Substack shows with the Substack mark, as a card people recognise and tap */
+.link-list a.substack-link { display: inline-flex; align-items: center; gap: .7rem; padding: .6rem 1rem .6rem .8rem; min-height: 44px; border: 1px solid var(--paper-2); border-radius: 8px; background: var(--white); color: var(--ink, #1d2430); text-decoration: none; }
+.link-list a.substack-link:hover { border-color: #FF6719; }
+.link-list a.substack-link span { display: grid; line-height: 1.25; }
+.link-list a.substack-link small { font-weight: 400; color: var(--ink-2); font-size: .85rem; }
