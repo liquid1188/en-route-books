@@ -3,16 +3,93 @@
   "academic": {
     "imprintName": "En Route Academic",
     "sectionName": "Academic Titles",
-    "lede": "Theology, philosophy, and the dialogue between faith and science, for scholars, students, seminaries, and libraries.",
-    "subjects": [
-      "Faith and Morals",
-      "Philosophy",
-      "Practical Theology",
-      "Faith and Science"
-    ],
+    "lede": "Scholarly works in philosophy, theology, the sciences, and law: monographs, edited volumes, translations, and course texts, for scholars, students, seminaries, and libraries.",
     "include": [],
     "exclude": [],
-    "imprintNote": "The academic list of En Route Books and Media."
+    "imprintNote": "The academic list of En Route Books and Media.",
+    "groups": [
+      {
+        "name": "Philosophy",
+        "books": [
+          "germaingrisez",
+          "philosophicalrationality",
+          "abeginnersguide",
+          "gilson",
+          "foundations",
+          "mansnature",
+          "revealedmysteries",
+          "proofsforgod",
+          "godsnature",
+          "atheisticmaterialism",
+          "fourcatholicphilosophers",
+          "metaphysicstruthandstthomasaquinas",
+          "metaphysics-ontology",
+          "rationalresponses",
+          "ethicstoday",
+          "primer",
+          "threeacts",
+          "philosophybeginsinwonder",
+          "recentcatholicphilosophyreader",
+          "recentcatholicphilosophy",
+          "grammarofassent",
+          "thomisttradition",
+          "nsecmvol1",
+          "nsecmvol2",
+          "moralpsychology",
+          "doesgodexist"
+        ]
+      },
+      {
+        "name": "Theology and Church History",
+        "books": [
+          "tohisface",
+          "nudussequens",
+          "challengetothechurch",
+          "sacramentalityofpersonhood",
+          "redeemingreason_part1",
+          "goingforth",
+          "metaphysicsofmartyrdom",
+          "bernardlonergan",
+          "faithincrisis",
+          "thefaceofjesus",
+          "seasonsofthesoul",
+          "scandalofparticularity",
+          "unpackingpalamism",
+          "scholarsofthesacred",
+          "doctrinaldevelopment",
+          "solidarityandsalvation",
+          "catholicchurchhistory"
+        ]
+      },
+      {
+        "name": "Faith and Science",
+        "books": [
+          "brainsoul",
+          "inquestofscience",
+          "achristianvision",
+          "naturalphilosophy",
+          "logicscience",
+          "scienceunderthemicroscope"
+        ]
+      },
+      {
+        "name": "Law, Society, and Pastoral Study",
+        "books": [
+          "moderndaycensorship",
+          "aiandthecatholicperspective",
+          "politicaltheory",
+          "conscientiousobjection",
+          "pastorallessons",
+          "livedexperience",
+          "politicslawreligion",
+          "socialencyclicals",
+          "foundationalconversation",
+          "politicalscienceandsaintthomasaquinas",
+          "formationactivities"
+        ]
+      }
+    ],
+    "standard": "A book belongs here when it is written for scholars and students: a monograph, an edited volume of scholarly essays, a translation of an important work, or a text used in teaching, with the notes and sources a scholar expects. Devotional books, memoirs, and general-audience apologetics belong to the main list."
   },
   "views": [
     {

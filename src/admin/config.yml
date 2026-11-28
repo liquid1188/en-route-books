@@ -277,7 +277,16 @@ collections:
               - { name: imprintNote, label: Line under the imprint name }
               - { name: sectionName, label: Page name when it is not an imprint }
               - { name: lede, label: Sentence under the heading, widget: text }
-              - { name: subjects, label: Subjects that belong to it, widget: list, field: { name: subject, label: Subject, widget: relation, collection: lists, file: picker, value_field: "subjects.*.name", display_fields: ["subjects.*.name"], search_fields: ["subjects.*.name"] } }
+              - { name: standard, label: What belongs on the list, widget: text, required: false, hint: "Shown on the page under the group pictures." }
+              - name: groups
+                label: Groups of books
+                label_singular: group
+                widget: list
+                summary: "{{fields.name}}"
+                hint: "Only the books listed here are on the academic list. Add a book under the group it fits."
+                fields:
+                  - { name: name, label: Group name }
+                  - { name: books, label: Books, widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." } }
               - { name: include, required: false, label: "Books to add from other subjects", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." } }
               - { name: exclude, required: false, label: "Books to leave out", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." } }
 

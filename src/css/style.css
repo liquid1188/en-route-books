@@ -1624,3 +1624,4 @@ pre { white-space: pre-wrap; }
 /* The backlist shelf now sits between the pale award band and the institution panels, so it is white. */
 .shelf-band { background: var(--white); --bg: var(--white); }
 .doors { border-top: 1px solid var(--rule); }
+.acad-standard { max-width: 46rem; margin-top: 1.6rem; }

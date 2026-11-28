@@ -22,23 +22,26 @@ eleventyComputed:
 <section class="band">
   <div class="wrap">
     <div class="subjects four">
-    {%- for name in ac.subjects %}{% set sb = books | inSubjects([name]) %}{% set fan = featured.subjectCovers | coversFor(name, cat.bySlug) %}{% if not fan.length %}{% set fan = sb | upright | spread(3) %}{% endif %}
-      <a class="subject" href="/category/{{ cat.subjectSlug[name] }}/" style="--tone:{{ fan[0].tone if fan.length else '#e6dfd0' }}">
+    {%- for g in ac.groups %}{% set gb = g.books | pick(cat.bySlug) %}{% set fan = gb | upright | spread(3) %}
+      <a class="subject" href="#{{ g.name | slug }}" style="--tone:{{ fan[0].tone if fan.length else '#e6dfd0' }}">
         <span class="fan" aria-hidden="true">{% for b in fan %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
-        <span class="subject-text"><strong>{{ name }}</strong><span>{{ sb.length }} titles</span></span>
+        <span class="subject-text"><strong>{{ g.name }}</strong><span>{{ gb.length }} titles</span></span>
       </a>
     {%- endfor %}
     </div>
+    {%- if ac.standard %}<p class="band-note acad-standard">{{ ac.standard }}</p>{% endif %}
   </div>
 </section>
-<section class="band white" aria-labelledby="h-acnew">
+{%- for g in ac.groups %}{% set gb = g.books | pick(cat.bySlug) | hasCover %}
+<section class="band{% if loop.index0 % 2 == 0 %} white{% endif %}" id="{{ g.name | slug }}" aria-labelledby="h-{{ g.name | slug }}">
   <div class="wrap">
-    <div class="band-head"><h2 id="h-acnew">Recently Published</h2><a class="textlink" href="/books/?subject={% for x in ac.subjects %}{{ x | urlencode }}{% if not loop.last %}|{% endif %}{% endfor %}">All {{ ab.length }} titles</a></div>
+    <div class="band-head"><h2 id="h-{{ g.name | slug }}">{{ g.name }}</h2></div>
     <div class="books">
-    {%- for b in ab | hasCover | limit(12) %}{% include "bookcard.njk" %}{% endfor %}
+    {%- for b in gb %}{% include "bookcard.njk" %}{% endfor %}
     </div>
   </div>
 </section>
+{%- endfor %}
 <section class="doors" aria-label="For libraries and courses">
   <a class="door harbor" href="/institutions/#review"><h2>Review Copies and Course Adoption</h2><p>Reviewing a title, considering one for a course, or ordering for a library? Write to us with the title and how you plan to use it.</p><span class="btn brass">How to ask</span></a>
   <a class="door" href="/institutions/"><h2>Books for Your Institution</h2><p>Seminaries, universities, and libraries order direct at a discount, with drop shipping.</p><span class="btn ghost">Institutional orders</span></a>

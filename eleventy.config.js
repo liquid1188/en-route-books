@@ -78,7 +78,8 @@ export default function (eleventyConfig) {
   // What the homepage stage needs to show a book.
   eleventyConfig.addFilter("stage", (b) => ({ s: b.slug, t: b.title, u: b.subtitle || "", a: b.author + (b.authorNote ? `, ${b.authorNote}` : ""), d: clipText(b.blurb, 190), c: b.tone || "#123047", k: b.ink === "d" ? 1 : 0, i: b.cover.src, r: b.cover.set || "", w: b.cover.w, h: b.cover.h, f: b.fullTitle }));
   // Books that belong to a section built from subjects (see imprints.json).
-  eleventyConfig.addFilter("inSection", (books, cfg) => { const inc = new Set(cfg.include || []); const exc = new Set(cfg.exclude || []); return (books || []).filter((b) => !exc.has(b.slug) && (inc.has(b.slug) || b.subjects.some((s) => (cfg.subjects || []).includes(s)))); });
+  // A hand-curated section (cfg.groups) holds exactly the books listed in its groups.
+  eleventyConfig.addFilter("inSection", (books, cfg) => { const inc = new Set((cfg.include || []).concat(...(cfg.groups || []).map((g) => g.books || []))); const exc = new Set(cfg.exclude || []); return (books || []).filter((b) => !exc.has(b.slug) && (inc.has(b.slug) || b.subjects.some((s) => (cfg.subjects || []).includes(s)))); });
   // How one person relates to a set of their books: "by", "edited by", or both.
   eleventyConfig.addFilter("roleHeading", (person, exceptSlug) => {
     const roles = new Set((person.books || []).filter((x) => x.slug !== exceptSlug).map((x) => x.role));
