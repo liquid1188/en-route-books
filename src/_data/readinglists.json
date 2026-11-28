@@ -1,0 +1,187 @@
+{
+ "intro": "Reading lists drawn from across the catalog, each built around a question, a tradition, or a kind of reader.",
+ "collections": [
+  {
+   "slug": "church-tradition-and-vatican-ii",
+   "name": "The Church, Tradition, and Vatican II",
+   "short": "Church and Tradition",
+   "intro": "Books on ecclesiology, Church authority, doctrinal development, Catholic tradition, and the debates that have followed the Council.",
+   "books": [
+    "tohisface",
+    "challengetothechurch",
+    "faithincrisis",
+    "thealtarofgod",
+    "altaragainstaltar",
+    "sacrificeofpraise",
+    "ignoranceofthingsdivine",
+    "heresy",
+    "rigidity",
+    "scandalofparticularity",
+    "moderntrends",
+    "crisis",
+    "sspxandctm"
+   ]
+  },
+  {
+   "slug": "catholic-philosophical-tradition",
+   "name": "The Catholic Philosophical Tradition",
+   "short": "Catholic Philosophy",
+   "intro": "Works on Thomism, metaphysics, natural theology, ethics, philosophical anthropology, and the relationship between reason and revelation.",
+   "books": [
+    "abeginnersguide",
+    "nsecmvol1",
+    "nsecmvol2",
+    "moralpsychology",
+    "gilson",
+    "thomisttradition",
+    "metaphysicstruthandstthomasaquinas",
+    "ethicstoday",
+    "proofsforgod",
+    "godsnature",
+    "mansnature",
+    "doesgodexist",
+    "thegreatideas",
+    "fourcatholicphilosophers",
+    "recentcatholicphilosophy",
+    "primer",
+    "philosophybeginsinwonder",
+    "culture"
+   ]
+  },
+  {
+   "slug": "christian-east-and-west",
+   "name": "The Christian East and West",
+   "short": "East and West",
+   "intro": "Books on Christian unity, Eastern Christianity, Catholic and Orthodox relations, Byzantine theology, and the history of the divisions between the churches.",
+   "books": [
+    "divinemosaic",
+    "scholarsofthesacred",
+    "unpackingpalamism",
+    "worldcouncilofchurches",
+    "beyerhauseffect",
+    "easterncivilization"
+   ]
+  },
+  {
+   "slug": "faith-science-and-the-cosmos",
+   "name": "Faith, Science, and the Cosmos",
+   "short": "Faith and Science",
+   "intro": "Books on scientific inquiry, cosmology, creation, the philosophy of science, and the relationship between scientific knowledge and Christian belief.",
+   "books": [
+    "everywhen",
+    "scienceprimer",
+    "mysteries",
+    "scienceandreligion",
+    "scienceunderthemicroscope",
+    "inquestofscience",
+    "brainsoul",
+    "achristianvision",
+    "thehumanequation",
+    "followthescience",
+    "afraidofnothing",
+    "aiandsin",
+    "aiandthecatholicperspective",
+    "piusxii",
+    "godelusion",
+    "eclipseofgod"
+   ]
+  },
+  {
+   "slug": "seminary-bookshelf",
+   "name": "The Seminary Bookshelf",
+   "short": "Seminary Bookshelf",
+   "intro": "Selected books in priestly formation, pastoral theology, spiritual direction, preaching, and ministry.",
+   "books": [
+    "formingpriests",
+    "fiat",
+    "seatofwisdom",
+    "spiritualhusbands",
+    "spiritualfathers",
+    "radicalsurrender",
+    "pastoraltipoftheday",
+    "artofaccompaniment",
+    "practicalsteps",
+    "belovedlover",
+    "gloriousfreedom",
+    "veritatissplendor",
+    "diaconalsilence",
+    "homeforthehomily",
+    "yourfaithhassavedyou-yeara",
+    "spiritualdirection",
+    "youngerbrother",
+    "thehiddenself"
+   ]
+  },
+  {
+   "slug": "catholic-literature-and-poetry",
+   "name": "Catholic Literature and Poetry",
+   "short": "Literature and Poetry",
+   "intro": "Fiction, poetry, and writing about literature from across the list, from Dante and Tolkien to new novels and first collections.",
+   "books": [
+    "helpdantehelpitaly",
+    "narrativespirituality",
+    "mountdoom",
+    "truemyth",
+    "lordoftherings",
+    "findingflannery",
+    "onlytheloversings",
+    "lucherium",
+    "nicodemus",
+    "redemption",
+    "worldbetweenworlds",
+    "thesaintnicholassociety",
+    "sacredbraille",
+    "stfrancisbarandgrill",
+    "yonderinthesun",
+    "soulthatsings",
+    "thehaikupsalms",
+    "granadanoir"
+   ]
+  },
+  {
+   "slug": "rediscovered-classics",
+   "name": "Rediscovered Classics",
+   "short": "Rediscovered Classics",
+   "intro": "Reissues, new translations, anniversary editions, and older works brought back for today’s readers.",
+   "books": [
+    "challengetothechurch",
+    "wonderworker",
+    "thegreatideas",
+    "helpdantehelpitaly",
+    "priestvictimsurrender",
+    "belladodd",
+    "givemeyourheart",
+    "spiritualityforalltimes",
+    "mainsourcesofprayer",
+    "soulthatsings",
+    "thehiddenself",
+    "donumvitae",
+    "dignitaspersonae"
+   ]
+  },
+  {
+   "slug": "the-spiritual-life",
+   "name": "The Spiritual Life",
+   "short": "The Spiritual Life",
+   "intro": "Books on prayer, contemplation, spiritual formation, the sacraments, and the Christian life.",
+   "books": [
+    "memorize-the-mass",
+    "wayoflove",
+    "everdeepeningascent",
+    "thelongingheart",
+    "contemplativerosary",
+    "meaningoftheeucharist",
+    "mysealonhisheart",
+    "rekindlingwonder",
+    "lightforthejourney",
+    "catholicheart",
+    "returninghome",
+    "principlesofchange",
+    "goingforth",
+    "paradiseforgod",
+    "atmasswithjesus",
+    "spiritualityforalltimes"
+   ]
+  }
+ ]
+}

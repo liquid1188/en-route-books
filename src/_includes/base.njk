@@ -1,37 +1,108 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang or 'en' }}" data-base="{{ '/' | htmlBaseUrl }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
-  <meta name="description" content="{{ description or 'A Catholic publishing house in St. Louis. Nearly 700 titles in theology, philosophy, spirituality, literature, poetry, and children\'s books since 2014.' }}">
-  {% if site.setupMode %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {%- set pageTitle %}{% if title %}{{ title }} · {% endif %}{{ site.name }}{% endset %}
+  {%- set pageDesc = description or "A Catholic publishing house in St. Louis. " ~ catalog.titles ~ " titles in theology, philosophy, spirituality, literature, poetry, and children's books since 2014." %}
+  {%- set canon = site.url ~ page.url %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDesc }}">
+  {% if site.setupMode or noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <link rel="canonical" href="{{ canonical or canon }}">
   <link rel="icon" href="/images/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://enroutebooksandmedia.com">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css?v={{ buildId }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
   <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ pageDesc }}">
+  <meta property="og:url" content="{{ canon }}">
   <meta property="og:image" content="{{ ogImage or (site.url ~ '/images/crest-512.png') }}">
+  <meta name="twitter:card" content="{% if ogImage %}summary_large_image{% else %}summary{% endif %}">
+  <script>/* The book's cover travels between a card and its page. Runs before first paint, in browsers that support it. */
+  addEventListener("pagereveal",function(e){try{var d=document,r=d.documentElement;d.querySelectorAll("[data-vt]").forEach(function(el){el.style.viewTransitionName="";el.removeAttribute("data-vt")});r.classList.remove("vt-card");if(!e.viewTransition||!window.navigation||!navigation.activation||!navigation.activation.from)return;var m=new URL(navigation.activation.from.url).pathname.match(/\/books\/([^\/]+)\/$/);if(!m)return;if(/\/books\/[^\/]+\/$/.test(location.pathname)&&navigation.activation.navigationType!=="traverse")return;var img=d.querySelector('a[data-slug="'+CSS.escape(decodeURIComponent(m[1]))+'"] img');if(!img)return;img.style.viewTransitionName="cover";img.setAttribute("data-vt","");r.classList.add("vt-card");e.viewTransition.finished.finally(function(){img.style.viewTransitionName="";img.removeAttribute("data-vt");r.classList.remove("vt-card")})}catch(x){}});</script>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin/*"}}]},"eagerness":"moderate"}]}</script>
+  {%- if page.url == "/" %}
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"{{ site.url }}/#org","name":{{ site.name | dump | safe }},"url":"{{ site.url }}/","logo":"{{ site.url }}/images/crest-512.png","slogan":{{ site.tagline | dump | safe }},"foundingDate":"2014","email":"{{ site.email }}","telephone":"{{ site.phone }}","address":{"@type":"PostalAddress","addressLocality":"St. Louis","addressRegion":"MO","addressCountry":"US"},"founder":[{"@type":"Person","name":"Ronda Chervin"},{"@type":"Person","name":"Sebastian Mahfood"}],"memberOf":{"@type":"Organization","name":"Association of Catholic Publishers"}},{"@type":"WebSite","@id":"{{ site.url }}/#site","url":"{{ site.url }}/","name":{{ site.name | dump | safe }},"publisher":{"@id":"{{ site.url }}/#org"},"potentialAction":{"@type":"SearchAction","target":"{{ site.url }}/books/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
+  {%- endif %}
+  {%- if crumbs %}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{% for c in crumbs %}{"@type":"ListItem","position":{{ loop.index }},"name":{{ c.name | dump | safe }},"item":"{{ site.url }}{{ c.url }}"}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+  {%- endif %}
 </head>
-<body{% if page.url == "/" %} class="home"{% endif %}>
+<body class="{% if page.url == '/' %}home{% endif %}{% if bodyClass %} {{ bodyClass }}{% endif %}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
+{% if site.setupMode %}<p class="proposal-bar">Design proposal for En Route Books and Media. The current site is <a href="{{ site.live }}">enroutebooksandmedia.com</a>.</p>{% endif %}
+<header class="site-head" id="top">
   <div class="wrap bar">
-    <a class="brand" href="/"><img src="/images/wordmark-white.png" alt="En Route Books and Media. Make the time." width="1707" height="355"></a>
-    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
-    <label for="menu" class="menu-btn"><span></span><span></span></label>
-    <nav class="nav" aria-label="Main">
-      <a href="/books/"{% if '/books' in page.url or '/category' in page.url %} aria-current="page"{% endif %}>Books</a>
-      <a href="/awards/"{% if page.url == '/awards/' %} aria-current="page"{% endif %}>Awards</a>
-      <a href="/authors/"{% if '/authors' in page.url %} aria-current="page"{% endif %}>Authors</a>
-      <a href="/radio/"{% if page.url == '/radio/' %} aria-current="page"{% endif %}>WCAT Radio</a>
-      <a href="/free/"{% if page.url == '/free/' %} aria-current="page"{% endif %}>Free</a>
-      <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
-      <a href="/wholesale/"{% if page.url == '/wholesale/' %} aria-current="page"{% endif %}>Wholesale</a>
-      <form class="nav-search" action="/books/" method="get" role="search"><input type="search" name="q" placeholder="Search books" aria-label="Search books"></form>
-      <a class="btn small" href="/submissions/">Submit a manuscript</a>
+    <a class="brand" href="/" aria-label="En Route Books and Media, home"><img src="/images/wordmark-white.png" alt="En Route Books and Media. Make the time." width="1707" height="355"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul class="nav-list">
+        <li class="has-sub">
+          <a href="/books/"{% if '/books' in page.url or '/category' in page.url or '/collections' in page.url or '/series' in page.url or page.url == '/new/' or page.url == '/awards/' or page.url == '/free/' %} aria-current="true"{% endif %}>Books</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-books"><span class="sr">Books menu</span></button>
+          <div class="submenu wide" id="sub-books">
+            <div class="sub-col">
+              <a href="/books/"><strong>All books</strong><span>{{ catalog.titles }} titles, searchable</span></a>
+              <a href="/new/"><strong>New and forthcoming</strong></a>
+              <a href="/collections/"><strong>Curated collections</strong></a>
+              <a href="/series/"><strong>Series</strong></a>
+              <a href="/awards/"><strong>Award winners</strong></a>
+              <a href="/free/"><strong>Free books</strong></a>
+            </div>
+            <div class="sub-col subjects">
+              <p class="sub-label">Subjects</p>
+              {%- for c in categories %}<a href="/category/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}
+            </div>
+          </div>
+        </li>
+        <li class="has-sub">
+          <a href="/authors/"{% if '/authors' in page.url %} aria-current="true"{% endif %}>Authors</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-authors"><span class="sr">Authors menu</span></button>
+          <div class="submenu" id="sub-authors"><div class="sub-col">
+            <a href="/authors/"><strong>Author directory</strong><span>{{ catalog.people }} authors, editors, and illustrators</span></a>
+            <a href="/authors/#featured"><strong>Featured authors</strong></a>
+            <a href="/authors/#collections"><strong>Author collections</strong></a>
+          </div></div>
+        </li>
+        <li class="has-sub">
+          <a href="/media/"{% if page.url == '/media/' or page.url == '/radio/' %} aria-current="true"{% endif %}>Media</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-media"><span class="sr">Media menu</span></button>
+          <div class="submenu" id="sub-media"><div class="sub-col">
+            <a href="/media/"><strong>In conversation</strong><span>Author interviews, beside their books</span></a>
+            <a href="/radio/"><strong>WCAT Radio and TV</strong></a>
+          </div></div>
+        </li>
+        <li class="has-sub">
+          <a href="/about/"{% if page.url == '/about/' or page.url == '/contact/' %} aria-current="true"{% endif %}>About</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-about"><span class="sr">About menu</span></button>
+          <div class="submenu" id="sub-about"><div class="sub-col">
+            <a href="/about/"><strong>Our story</strong></a>
+            <a href="/about/#model"><strong>Publishing model</strong></a>
+            <a href="/about/#recognition"><strong>Awards and recognition</strong></a>
+            <a href="/about/#itest"><strong>ITEST</strong></a>
+            <a href="/contact/"><strong>Contact</strong></a>
+          </div></div>
+        </li>
+        <li><a href="/submissions/"{% if page.url == '/submissions/' %} aria-current="true"{% endif %}>For authors</a></li>
+        <li><a href="/institutions/"{% if page.url == '/institutions/' %} aria-current="true"{% endif %}>For institutions</a></li>
+      </ul>
     </nav>
+    <div class="tools">
+      <form class="qs" action="/books/" method="get" role="search" autocomplete="off">
+        <label class="sr" for="qs-input">Search books and authors</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="qs-input" type="search" name="q" placeholder="Search the catalog" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="qs-panel" aria-expanded="false">
+        <kbd aria-hidden="true">/</kbd>
+        <div class="qs-panel" id="qs-panel" role="listbox" hidden></div>
+      </form>
+      <button class="tool search-btn" type="button" aria-expanded="false" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <a class="tool list-link" href="/list/" aria-label="Your reading list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="list-count" data-list-count hidden>0</span></a>
+      <button class="tool menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+    </div>
   </div>
 </header>
 <main id="main">{{ content | safe }}</main>
@@ -41,25 +112,30 @@
       <img class="fmark" src="/images/crest-white.png" alt="" width="512" height="637" loading="lazy"><p class="foot-brand">En Route Books and Media</p>
       <p class="foot-motto">Make the time.</p>
       <p class="foot-tag">A Catholic publishing house in St. Louis, Missouri, founded in 2014 by Dr. Ronda Chervin and Dr. Sebastian Mahfood, OP.</p>
-      <div class="foot-ctas"><a class="btn" href="/submissions/">Submit a manuscript</a><a class="btn ghost" href="/wholesale/">Wholesale orders</a></div>
     </div>
-    <div class="fcol"><h3>Read</h3><a href="/books/">All books</a><a href="/authors/">Authors</a><a href="/free/">Free downloads</a><a href="/radio/">WCAT Radio and TV</a></div><div class="fcol"><h3>The house</h3><a href="/about/">About En Route</a><a href="/submissions/">Submissions</a><a href="/wholesale/">Wholesale and bulk orders</a><a href="/contact/">Contact</a></div>
+    <div class="fcol"><h3>Books</h3><a href="/books/">All books</a><a href="/new/">New and forthcoming</a><a href="/collections/">Curated collections</a><a href="/series/">Series</a><a href="/awards/">Award winners</a><a href="/free/">Free books</a></div>
+    <div class="fcol"><h3>The house</h3><a href="/authors/">Authors</a><a href="/media/">In conversation</a><a href="/radio/">WCAT Radio and TV</a><a href="/about/">About En Route</a><a href="/submissions/">For authors</a><a href="/institutions/">For institutions</a></div>
     <div class="fcol fcontact">
       <h3>Contact</h3>
-      <a class="crow" href="mailto:{{ site.email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 6h18v12H3z"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="m3 7 9 6 9-6"/></svg><span>{{ site.email }}</span></a><a class="crow" href="tel:3147061009"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>{{ site.phone }}</span></a><span class="crow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>{{ site.city }}</span></span>
+      <a class="crow" href="mailto:{{ site.email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 6h18v12H3z"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="m3 7 9 6 9-6"/></svg><span>{{ site.email | replace("@", "@<wbr>") | safe }}</span></a><a class="crow" href="tel:{{ site.phone | replace('-', '') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>{{ site.phone }}</span></a><span class="crow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>{{ site.city }}</span></span>
+      <a class="crow" href="/contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4 5h16v11H9l-5 4z"/></svg><span>Send a message</span></a>
       <div class="socials"><a class="soc" href="{{ site.wcattv }}" aria-label="WCAT TV on YouTube" title="WCAT TV on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 8.5C3 6.6 4.5 5 6.4 5h11.2C19.5 5 21 6.6 21 8.5v7c0 1.9-1.5 3.5-3.4 3.5H6.4C4.5 19 3 17.4 3 15.5z"/><path fill="currentColor" d="m10 9 5 3-5 3z"/></svg></a></div>
     </div>
   </div>
+  {%- if page.url != "/" %}
   <div class="wrap foot-news">
-    <div><p class="foot-brand">Hear about new titles.</p><p class="foot-tag">A short note when something worth reading comes out.</p></div>
+    <div><p class="foot-brand">{{ home.newsletter.heading }}</p><p class="foot-tag">{{ home.newsletter.text }}</p></div>
     <form class="news-form" action="https://enroutebooksandmedia.us17.list-manage.com/subscribe/post?u=d20c088b919959327cd23b128&amp;id=91e11833c4&amp;f_id=005edfe3f0" method="post" target="_blank"><label class="sr" for="mc-email">Email</label><input id="mc-email" type="email" name="EMAIL" placeholder="you@example.com" required><input type="text" name="b_d20c088b919959327cd23b128_91e11833c4" tabindex="-1" value="" style="position:absolute;left:-5000px" aria-hidden="true"><button class="btn" type="submit">Subscribe</button></form>
   </div>
+  {%- endif %}
   <div class="wrap foot-bottom">
     <span class="copy">&copy; {{ today | year }} En Route Books and Media, LLC. Member, Association of Catholic Publishers.</span>
-    <span class="util"><a href="/admin/">Sign in</a><a href="https://lickitysplitweb.com">Site by Lickity Split Web Design</a><a class="totop" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m6 14 6-6 6 6"/></svg></a></span>
+    <span class="util"><a href="/admin/">Sign in</a><a href="https://lickitysplitweb.com">Site by Lickity Split Web Design</a><a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m6 14 6-6 6 6"/></svg></a></span>
   </div>
 </footer>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/js/site.js?v={{ buildId }}" defer></script>
 <!-- View desktop version toggle (Lickity Split) -->
-<script>(function(){var K='lsw-desktop',m=document.querySelector('meta[name="viewport"]');if(!m)return;var orig=m.getAttribute('content')||'width=device-width, initial-scale=1',on=sessionStorage.getItem(K)==='1',mobile=window.matchMedia('(max-width: 900px)').matches;if(!mobile&&!on)return;function apply(){m.setAttribute('content',on?'width=1200':orig)}apply();var a=document.createElement('a');a.href='#';a.className='view-desktop';a.textContent=on?'View mobile version':'View desktop version';a.style.cssText='display:block;text-align:center;font:inherit;font-size:.85rem;padding:1rem 1rem 1.25rem;opacity:.7;text-decoration:underline;color:inherit';a.addEventListener('click',function(e){e.preventDefault();on=!on;sessionStorage.setItem(K,on?'1':'0');apply();a.textContent=on?'View mobile version':'View desktop version';window.scrollTo(0,0)});var f=document.querySelector('footer');(f||document.body).appendChild(a)})();</script>
+<script>(function(){var K='lsw-desktop',m=document.querySelector('meta[name="viewport"]');if(!m)return;var orig=m.getAttribute('content')||'width=device-width, initial-scale=1',on=sessionStorage.getItem(K)==='1',mobile=window.matchMedia('(max-width: 900px)').matches;if(!mobile&&!on)return;function apply(){m.setAttribute('content',on?'width=1200':orig)}apply();var a=document.createElement('a');a.href='#';a.className='view-desktop';a.textContent=on?'View mobile version':'View desktop version';a.style.cssText='display:block;text-align:center;font:inherit;font-size:.85rem;padding:1rem 1rem 1.25rem;opacity:.7;text-decoration:underline;color:inherit';a.addEventListener('click',function(e){e.preventDefault();on=!on;sessionStorage.setItem(K,on?'1':'0');apply();a.textContent=on?'View mobile version':'View desktop version';window.scrollTo(0,0)});var f=document.querySelector('.site-foot')||document.querySelector('body > footer');(f||document.body).appendChild(a)})();</script>
 </body>
 </html>

@@ -1,24 +1,46 @@
 ---
 layout: base.njk
 pagination:
-  data: authorsets.collections
+  data: readinglists.collections
   size: 1
   alias: col
 permalink: "/collections/{{ col.slug }}/"
 eleventyComputed:
   title: "{{ col.name }}"
-  description: "{{ col.tagline }}"
+  description: "{{ col.intro }}"
 ---
-<div class="wrap page-head"><p class="kicker"><a href="/books/" style="text-decoration:none;color:inherit">Books</a> · Author collection</p><h1>{{ col.name }}</h1><p class="lede">{{ col.tagline }}</p></div>
-<section class="band" style="padding-top:1.5rem">
+{%- set list = col.books | pick(cat.bySlug) %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Books","item":"{{ site.url }}/books/"},{"@type":"ListItem","position":2,"name":"Curated collections","item":"{{ site.url }}/collections/"},{"@type":"ListItem","position":3,"name":{{ col.name | dump | safe }},"item":"{{ site.url }}/collections/{{ col.slug }}/"}]}</script>
+<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> <a href="/collections/">Curated collections</a></p><h1>{{ col.name }}</h1><p class="lede">{{ col.intro }}</p><p class="head-tools"><span>{{ list.length }} titles</span><button class="btn ghost small" type="button" data-save-all="{{ col.books | dump }}">Save all to my list</button></p></div>
+<section class="band">
   <div class="wrap">
-    <img class="collection-banner" src="{{ col.banner }}" alt="{{ col.name }}" loading="eager">
-    <div class="two-col top" style="margin-top:2.5rem">
-      <div class="prose">{% for p in col.intro %}<p>{{ p }}</p>{% endfor %}</div>
-      <div>
-        <h2 style="font-size:1.4rem;margin-bottom:1rem">The books</h2>
-        <div class="books">{% for b in books %}{% if col.match in (b.author | lower) %}{% include "bookcard.njk" %}{% endif %}{% endfor %}</div>
-      </div>
-    </div>
+    <ol class="reading-list">
+    {%- for b in list %}
+      <li>
+        <a class="rl-cover" href="/books/{{ b.slug }}/" data-slug="{{ b.slug }}" tabindex="-1" aria-hidden="true"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %}>{% if b.cover %}<img src="{{ b.cover.sm or b.cover.src }}"{% if b.cover.set %} srcset="{{ b.cover.set }}" sizes="150px"{% endif %} alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endif %}</a>
+        <div>
+          <h2 class="h3"><a href="/books/{{ b.slug }}/">{{ b.title }}</a></h2>
+          {%- if b.subtitle %}<p class="sub">{{ b.subtitle }}</p>{% endif %}
+          <p class="by">{{ b.author }}{% if b.authorNote %}, {{ b.authorNote }}{% endif %}{% if b.status == "forthcoming" %} <span class="tag soon">Forthcoming</span>{% endif %}</p>
+          {%- if b.blurb %}<p class="blurb">{{ b.blurb }}</p>{% endif %}
+        </div>
+      </li>
+    {%- endfor %}
+    </ol>
+  </div>
+</section>
+{%- set seen = [] %}{% set ppl = [] %}{% for b in list %}{% if b.authorSlug and b.authorSlug not in seen and cat.person[b.authorSlug].listed %}{% set seen = (seen.push(b.authorSlug), seen) %}{% set ppl = (ppl.push(cat.person[b.authorSlug]), ppl) %}{% endif %}{% endfor %}
+{%- if ppl.length > 1 %}
+<section class="band white">
+  <div class="wrap">
+    <div class="band-head"><h2>Authors on this list</h2></div>
+    <div class="people wide">{% for p in ppl | limit(9) %}{% set line = "" %}{% include "personcard.njk" %}{% endfor %}</div>
+  </div>
+</section>
+{%- endif %}
+<section class="band paper-2">
+  <div class="wrap">
+    <div class="band-head"><h2>More reading lists</h2><a class="textlink" href="/collections/">All collections →</a></div>
+    <div class="subject-chips">{% for c in readinglists.collections %}{% if c.slug != col.slug %}<a href="/collections/{{ c.slug }}/">{{ c.name }}</a>{% endif %}{% endfor %}</div>
   </div>
 </section>

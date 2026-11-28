@@ -1,0 +1,85 @@
+---
+layout: base.njk
+title: For institutions
+permalink: /institutions/
+description: "Wholesale and bulk orders from En Route Books and Media for bookstores, parishes, seminaries, schools, and libraries, plus the Seminary Partnership."
+crumbs: [{ name: "For institutions", url: "/institutions/" }]
+---
+{%- set mail %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endset %}
+{%- set tel %}<a href="tel:{{ site.phone | replace('-', '') }}">{{ site.phone }}</a>{% endset %}
+<div class="wrap page-head"><p class="kicker">For institutions</p><h1>Wholesale and institutional orders</h1><p class="lede">{{ institutions.lede }}</p>
+  <ul class="who-chips" aria-label="Who we serve">{% for w in institutions.who %}<li>{{ w }}</li>{% endfor %}</ul>
+</div>
+
+<section class="band" aria-label="Discounts">
+  <div class="wrap">
+    <div class="tiers">
+    {%- for t in institutions.tiers %}
+      <div class="tier"><p class="tier-n">{{ t.discount }}<span>off</span></p><h2 class="h3">{{ t.who }}</h2><p>{{ t.note }}</p></div>
+    {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="order" aria-labelledby="h-order">
+  <div class="wrap order-grid">
+    <div>
+      <h2 id="h-order">How to order</h2>
+      <p>{{ institutions.order | fill({ email: mail, phone: tel }) | safe }}</p>
+      <div class="hero-actions"><a class="btn" href="mailto:{{ site.email }}?subject=Wholesale%20order">Email an order</a><a class="btn ghost" href="/books/">Browse the catalog</a></div>
+      <div class="list-promo">
+        <h3>{{ institutions.list.heading }}</h3>
+        <p>{{ institutions.list.text }}</p>
+        <a class="textlink" href="/list/">Open your list →</a>
+      </div>
+    </div>
+    <div class="ship">
+      <h3>Shipping per address</h3>
+      <div class="ship-calc" data-ship-calc data-rates="{{ institutions.shipping | pairs("books", "price") | dump }}">
+        <label for="ship-n">Books going to one address</label>
+        <div class="ship-row"><input id="ship-n" type="number" min="1" max="999" step="1" value="12" inputmode="numeric"><output for="ship-n" data-ship-out aria-live="polite">$12</output></div>
+      </div>
+      <table class="rates">
+        <thead><tr><th scope="col">Books</th><th scope="col">Shipping</th></tr></thead>
+        <tbody>{% for r in institutions.shipping %}<tr><td>{{ r.books }}</td><td>{{ r.price }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band harbor seminary-band" id="seminary" aria-labelledby="h-sem">
+  <div class="wrap seminary">
+    <div>
+      <p class="kicker">{{ institutions.seminary.kicker }}</p>
+      <h2 id="h-sem">{{ institutions.seminary.heading }}</h2>
+      <p class="lede">{{ institutions.seminary.lede }}</p>
+      {%- for p in institutions.seminary.body %}<p>{{ p }}</p>{% endfor %}
+      <p>{{ institutions.seminary.contactLine }}</p>
+      <div class="hero-actions"><a class="btn brass" href="mailto:{{ institutions.seminary.contact }}?subject=Seminary%20Partnership">Write to {{ institutions.seminary.contact }}</a><a class="textlink" href="/collections/seminary-bookshelf/">The seminary bookshelf →</a></div>
+    </div>
+    <dl class="model-points">
+    {%- for f in institutions.seminary.facts %}
+      <div><dt>{{ f.value }}</dt><dd>{{ f.label }}</dd></div>
+    {%- endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="review" aria-labelledby="h-review">
+  <div class="wrap two-col top">
+    <div>
+      <h2 id="h-review">{{ institutions.review.heading }}</h2>
+      <p>{{ institutions.review.text }}</p>
+      <a class="btn ghost" href="/contact/?topic=review">Request a review copy</a>
+    </div>
+    <div class="side-card plain">
+      <h3>Reading lists for courses and parishes</h3>
+      <ul class="res-list">
+      {%- for c in readinglists.collections | limit(5) %}
+        <li><a href="/collections/{{ c.slug }}/"><strong>{{ c.name }}</strong><span>{{ c.books.length }} titles</span></a></li>
+      {%- endfor %}
+      </ul>
+      <a class="textlink" href="/collections/">All curated collections →</a>
+    </div>
+  </div>
+</section>

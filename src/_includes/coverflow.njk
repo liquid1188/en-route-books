@@ -1,0 +1,14 @@
+{#- A set of books shown as a turning row of covers. Expects `flow` (array of books) and `flowLabel`. Used for series and small author collections only. -#}
+<div class="cflow" data-cflow tabindex="0" role="group" aria-roledescription="carousel" aria-label="{{ flowLabel }}">
+  <div class="cflow-stage">
+  {%- for b in flow %}
+    <a class="cflow-card" href="/books/{{ b.slug }}/" data-i="{{ loop.index0 }}" data-title="{{ b.title }}" data-sub="{{ b.subtitle | clip(90) }}" data-by="{{ b.author }}" aria-label="{{ b.fullTitle }}">
+      {%- if b.cover %}<img src="{{ b.cover.src }}"{% if b.cover.set %} srcset="{{ b.cover.set }}" sizes="(max-width: 640px) 52vw, 290px"{% endif %} alt="{{ b.fullTitle }}" width="{{ b.cover.w or 400 }}" height="{{ b.cover.h or 600 }}"{% if loop.index0 > 2 %} loading="lazy"{% endif %} decoding="async">{% else %}<span class="cflow-blank">{{ b.title }}</span>{% endif %}
+    </a>
+  {%- endfor %}
+  </div>
+  <button class="cflow-nav prev" type="button" aria-label="Previous book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="cflow-nav next" type="button" aria-label="Next book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<div class="cflow-cap" data-cflow-cap aria-live="polite"><p class="cflow-title"></p><p class="cflow-by"></p><a class="btn brass small cflow-open" href="#">Open the book</a></div>
+<div class="cflow-dots" data-cflow-dots>{% for b in flow %}<button type="button" aria-label="{{ b.title }}"></button>{% endfor %}</div>

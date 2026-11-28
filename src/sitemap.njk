@@ -1,0 +1,25 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for u in ["/", "/books/", "/new/", "/collections/", "/series/", "/awards/", "/free/", "/authors/", "/media/", "/radio/", "/about/", "/submissions/", "/institutions/", "/contact/"] %}
+<url><loc>{{ site.url }}{{ u }}</loc><lastmod>{{ catalog.synced }}</lastmod></url>
+{%- endfor %}
+{%- for c in categories %}
+<url><loc>{{ site.url }}/category/{{ c.slug }}/</loc><lastmod>{{ catalog.synced }}</lastmod></url>
+{%- endfor %}
+{%- for c in readinglists.collections %}
+<url><loc>{{ site.url }}/collections/{{ c.slug }}/</loc></url>
+{%- endfor %}
+{%- for s in series.items %}
+<url><loc>{{ site.url }}/series/{{ s.slug }}/</loc></url>
+{%- endfor %}
+{%- for b in books %}
+<url><loc>{{ site.url }}/books/{{ b.slug }}/</loc><lastmod>{{ b.updated or b.added }}</lastmod></url>
+{%- endfor %}
+{%- for p in authorsList %}
+<url><loc>{{ site.url }}/authors/{{ p.slug }}/</loc></url>
+{%- endfor %}
+</urlset>

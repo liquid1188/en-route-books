@@ -4,28 +4,130 @@ backend:
   branch: main
 media_folder: src/images
 public_folder: /images
+
+# Book slugs are the last part of a book's web address, for example tohisface in /books/tohisface/.
+# Author slugs work the same way, for example ronda-chervin in /authors/ronda-chervin/.
+# The catalog itself (books, authors, subjects) is not edited here. It is refreshed from the current
+# site by the sync in scripts/catalog-sync.
+
 collections:
-  - name: site
-    label: Site
+  - name: homepage
+    label: Homepage
+    description: "What the homepage shows, top to bottom. Made a mistake? Open Site history (/admin/history/) to restore any earlier version, or text Andrew."
     files:
-      - { name: site, label: Settings, file: src/_data/site.json, fields: [ { name: email, label: Email }, { name: phone, label: Phone }, { name: titles, label: Title count phrase } ] }
       - name: featured
-        label: Featured and awards
+        label: New and noteworthy, and award winners
         file: src/_data/featured.json
         fields:
-          - { name: intro, label: Featured intro }
-          - { name: featured, label: Featured book slugs (in order), widget: list, field: { name: slug, label: Slug } }
-          - { name: awards, label: Award winners, widget: list, fields: [ { name: slug, label: Book slug }, { name: award, label: Award } ] }
-
-  - name: videos
-    label: Homepage videos
-    files:
+          - { name: intro, label: Line under New and noteworthy, widget: string }
+          - { name: featured, label: New and noteworthy (book slugs, in order), widget: list, field: { name: slug, label: Book slug } }
+          - name: awards
+            label: Award winners
+            widget: list
+            summary: "{{fields.slug}} · {{fields.award}}"
+            fields:
+              - { name: slug, label: Book slug }
+              - { name: award, label: Award }
+      - name: home
+        label: Homepage text and sections
+        file: src/_data/home.json
+        fields:
+          - name: hero
+            label: Top of the page
+            widget: object
+            fields:
+              - { name: kicker, label: Small line above the heading }
+              - { name: heading, label: Heading }
+              - { name: lede, label: Line under the heading, widget: text }
+              - { name: primary, label: First button, widget: object, fields: [ { name: label, label: Label }, { name: url, label: Link } ] }
+              - { name: secondary, label: Second button, widget: object, fields: [ { name: label, label: Label }, { name: url, label: Link } ] }
+          - { name: noteworthy, label: New and noteworthy, widget: object, fields: [ { name: heading, label: Heading }, { name: more, label: Link text } ] }
+          - name: catalog
+            label: Explore the catalog
+            widget: object
+            fields:
+              - { name: heading, label: Heading }
+              - { name: note, label: Line under the heading }
+              - { name: shelfLabel, label: Small label above the shelf of spines }
+              - { name: shelfHint, label: Line beside it }
+          - name: shelves
+            label: The six ways in
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name }
+              - { name: subjects, label: Subjects it covers, widget: list, field: { name: subject, label: "Subject (exact name)" } }
+          - name: feature
+            label: Featured reading list
+            widget: object
+            fields:
+              - { name: kicker, label: Small label }
+              - { name: heading, label: Heading }
+              - { name: text, label: Text, widget: text }
+              - { name: collection, label: Reading list slug, hint: From Curated collections. }
+              - { name: cta, label: Button text }
+              - { name: secondary, label: Second link, widget: object, required: false, fields: [ { name: label, label: Label }, { name: url, label: Link } ] }
+          - name: also
+            label: Three notices under the featured list
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: kicker, label: Small label }
+              - { name: title, label: Title }
+              - { name: text, label: One line }
+              - { name: url, label: Link }
+          - name: authors
+            label: Selected authors
+            widget: object
+            fields:
+              - { name: heading, label: Heading }
+              - { name: more, label: Link text }
+              - name: people
+                label: "Authors (the first six show on the homepage, all twelve on the Authors page)"
+                widget: list
+                summary: "{{fields.slug}}"
+                fields:
+                  - { name: slug, label: Author slug }
+                  - { name: line, label: One line about the author, widget: text }
+          - { name: awards, label: Award-winning books, widget: object, fields: [ { name: heading, label: Heading }, { name: more, label: Link text } ] }
+          - name: glance
+            label: En Route at a glance
+            widget: object
+            fields:
+              - { name: heading, label: Heading }
+              - name: items
+                label: Figures
+                widget: list
+                summary: "{{fields.value}} {{fields.label}}"
+                fields:
+                  - { name: value, label: Figure, hint: "{titles}, {people} and {languages} fill in from the catalog." }
+                  - { name: label, label: Label }
+          - name: conversation
+            label: In conversation
+            widget: object
+            fields:
+              - { name: kicker, label: Small label }
+              - { name: heading, label: Heading }
+              - { name: text, label: Text, widget: text }
+              - { name: more, label: First link text }
+              - { name: radio, label: Second link text }
+          - name: paths
+            label: For authors and for institutions
+            widget: list
+            summary: "{{fields.heading}}"
+            fields:
+              - { name: kicker, label: Small label }
+              - { name: heading, label: Heading }
+              - { name: text, label: Text, widget: text }
+              - { name: label, label: Link text }
+              - { name: url, label: Link }
+          - { name: newsletter, label: Newsletter, widget: object, fields: [ { name: heading, label: Heading }, { name: text, label: Line under it } ] }
       - name: videos
-        label: Watch section
+        label: Videos (homepage and In conversation)
         file: src/_data/videos.json
         fields:
           - { name: heading, label: Heading }
-          - { name: intro, label: Intro line, widget: text }
+          - { name: intro, label: Intro line, widget: text, required: false }
           - name: items
             label: Videos
             widget: list
@@ -34,6 +136,264 @@ collections:
               - { name: id, label: YouTube video ID, hint: The part after v= in the YouTube link. }
               - { name: title, label: Title }
               - { name: note, label: One line, required: false }
+              - { name: book, label: Book slug, required: false, hint: Adds a link to the book. }
+
+  - name: shelves
+    label: Collections and series
+    files:
+      - name: readinglists
+        label: Curated collections
+        file: src/_data/readinglists.json
+        fields:
+          - { name: intro, label: Line at the top of the page, widget: text }
+          - name: collections
+            label: Reading lists
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name }
+              - { name: slug, label: Web address slug }
+              - { name: short, label: Short name, required: false }
+              - { name: intro, label: What the list covers, widget: text }
+              - { name: books, label: Books (slugs, in reading order), widget: list, field: { name: slug, label: Book slug } }
+      - name: series
+        label: Series
+        file: src/_data/series.json
+        fields:
+          - name: items
+            label: Series
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name }
+              - { name: slug, label: Web address slug }
+              - { name: by, label: Author line, required: false }
+              - { name: note, label: One line, required: false }
+              - { name: books, label: Volumes (slugs, in order), widget: list, field: { name: slug, label: Book slug } }
+      - name: showcase
+        label: Author collections and cover displays
+        file: src/_data/showcase.json
+        fields:
+          - { name: authors, label: Authors whose page opens with a turning row of covers, widget: list, field: { name: slug, label: Author slug }, hint: Best for authors with three to a dozen books. }
+          - name: collections
+            label: Author collections (shown on the Authors page)
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: person, label: Author slug }
+              - { name: name, label: Collection name }
+      - name: authorsets
+        label: Author collection introductions
+        file: src/_data/authorsets.json
+        fields:
+          - name: collections
+            label: Collections
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Collection name }
+              - { name: short, label: Short name }
+              - { name: slug, label: Web address slug }
+              - { name: person, label: Author slug, hint: The introduction shows on this author's page. }
+              - { name: banner, label: Banner image, widget: image }
+              - { name: tagline, label: Tagline, widget: text }
+              - { name: match, label: Author name match, required: false }
+              - { name: intro, label: Intro paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+      - name: free
+        label: Free books page
+        file: src/_data/free.json
+        fields:
+          - { name: lede, label: Line under the heading }
+          - { name: note, label: Note, required: false }
+          - name: chervin
+            label: Free from Ronda Chervin
+            widget: object
+            fields:
+              - { name: heading, label: Heading }
+              - { name: text, label: Text, widget: text }
+              - { name: person, label: Author slug }
+              - name: items
+                label: Titles
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Title }
+                  - { name: note, label: One line, widget: text }
+                  - name: links
+                    label: Files
+                    widget: list
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { name: label, label: Button text }
+                      - { name: url, label: Link to the file }
+          - { name: more, label: Line at the bottom, widget: text }
+
+  - name: pages
+    label: Page text
+    description: "The words on the About, For authors, For institutions and radio pages."
+    files:
+      - name: about
+        label: About En Route
+        file: src/_data/about.json
+        fields:
+          - { name: lede, label: Line under the heading, widget: text }
+          - { name: body, label: Our story, widget: markdown, hint: Blank line between paragraphs. }
+          - name: welcome
+            label: A word from the publisher
+            widget: object
+            fields:
+              - { name: heading, label: Small label }
+              - { name: text, label: Text, widget: text }
+              - { name: by, label: Name }
+              - { name: role, label: Role }
+          - name: timeline
+            label: Timeline
+            widget: list
+            summary: "{{fields.year}}: {{fields.text}}"
+            fields:
+              - { name: year, label: Year }
+              - { name: text, label: What happened }
+          - name: model
+            label: Publishing model
+            widget: object
+            fields:
+              - { name: kicker, label: Small label }
+              - { name: heading, label: Heading }
+              - { name: body, label: Text, widget: markdown }
+              - name: points
+                label: Key figures
+                widget: list
+                summary: "{{fields.value}} {{fields.label}}"
+                fields:
+                  - { name: value, label: Figure }
+                  - { name: label, label: Label }
+          - { name: recognitionNote, label: Line under Awards and recognition, widget: text }
+          - name: recognition
+            label: Awards and recognition
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: kicker, label: Small label }
+              - { name: title, label: Title }
+              - { name: text, label: Text, widget: text }
+              - { name: logo, label: Logo, widget: image, required: false }
+              - { name: seal, label: "Seal (a year, or the word quote)", required: false }
+              - { name: url, label: Link, required: false }
+          - name: itest
+            label: ITEST
+            widget: object
+            fields:
+              - { name: kicker, label: Small label }
+              - { name: heading, label: Heading }
+              - { name: text, label: Text, widget: text }
+              - name: facts
+                label: Facts
+                widget: list
+                summary: "{{fields.label}}: {{fields.value}}"
+                fields:
+                  - { name: label, label: Label }
+                  - { name: value, label: Value }
+              - name: links
+                label: Links
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: label, label: Label }
+                  - { name: url, label: Link }
+          - { name: groundwood, label: Groundwood paper, widget: object, fields: [ { name: heading, label: Heading }, { name: text, label: Text, widget: text } ] }
+          - { name: crestCaption, label: Crest caption, widget: text }
+          - { name: logoCredit, label: Logo credit, widget: text }
+          - name: facts
+            label: Facts box
+            widget: list
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - { name: label, label: Label }
+              - { name: value, label: Value }
+          - name: founders
+            label: Founders
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name }
+              - { name: role, label: Role line }
+              - { name: photo, label: Photo, widget: image }
+              - { name: bio, label: Bio, widget: markdown }
+      - name: submissions
+        label: For authors
+        file: src/_data/submissions.json
+        fields:
+          - { name: lede, label: Line under the heading, widget: text }
+          - name: steps
+            label: The four steps
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title }
+              - { name: text, label: One line, hint: "{email} becomes the submissions address." }
+          - name: sections
+            label: Sections
+            widget: list
+            summary: "{{fields.heading}}"
+            fields:
+              - { name: heading, label: Heading }
+              - { name: text, label: Text, widget: markdown }
+          - name: resources
+            label: Read first
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: Name }
+              - { name: url, label: Link }
+              - { name: note, label: One line }
+          - name: faq
+            label: Questions authors ask
+            widget: list
+            summary: "{{fields.q}}"
+            fields:
+              - { name: q, label: Question }
+              - { name: a, label: Answer, widget: text }
+      - name: institutions
+        label: For institutions
+        file: src/_data/institutions.json
+        fields:
+          - { name: lede, label: Line under the heading, widget: text }
+          - { name: who, label: Who we serve, widget: list, field: { name: name, label: Name } }
+          - name: tiers
+            label: Discounts
+            widget: list
+            summary: "{{fields.discount}} · {{fields.who}}"
+            fields:
+              - { name: who, label: Who }
+              - { name: discount, label: Discount }
+              - { name: note, label: Note }
+          - { name: order, label: How to order, widget: text, hint: "{email} and {phone} fill in from Settings." }
+          - name: shipping
+            label: Shipping rates per address
+            widget: list
+            summary: "{{fields.books}}: {{fields.price}}"
+            fields:
+              - { name: books, label: "Books (for example 2 to 5)" }
+              - { name: price, label: Price }
+          - name: seminary
+            label: The Seminary Partnership
+            widget: object
+            fields:
+              - { name: heading, label: Heading }
+              - { name: kicker, label: Small label }
+              - { name: lede, label: Opening line }
+              - { name: body, label: Paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+              - name: facts
+                label: Key figures
+                widget: list
+                summary: "{{fields.label}}: {{fields.value}}"
+                fields:
+                  - { name: label, label: Label }
+                  - { name: value, label: Figure }
+              - { name: contact, label: Contact email }
+              - { name: contactLine, label: Line above the button }
+          - { name: review, label: Review copies and course adoption, widget: object, fields: [ { name: heading, label: Heading }, { name: text, label: Text, widget: text } ] }
+          - { name: list, label: Build an order list, widget: object, fields: [ { name: heading, label: Heading }, { name: text, label: Text, widget: text } ] }
 
   - name: wcat
     label: WCAT Radio page
@@ -57,83 +417,21 @@ collections:
               - { name: sebastian, label: Hosted by Sebastian, widget: boolean, default: false, required: false }
               - { name: featured, label: Start here (featured), widget: boolean, default: false, required: false }
 
-  - name: pages
-    label: Page text
-    description: "The words on the About and Submissions pages. Made a mistake? Open Site history (/admin/history/) to restore any earlier version, or text Andrew."
+  - name: site
+    label: Settings
     files:
-      - name: about
-        label: About En Route
-        file: src/_data/about.json
+      - name: site
+        label: Contact details and launch
+        file: src/_data/site.json
         fields:
-          - { name: lede, label: Line under the heading, widget: text }
-          - { name: body, label: About the house, widget: markdown, hint: Blank line between paragraphs. }
-          - { name: crestCaption, label: Crest caption, widget: text }
-          - name: facts
-            label: Facts box
-            widget: list
-            summary: "{{fields.label}}: {{fields.value}}"
-            fields:
-              - { name: label, label: Label }
-              - { name: value, label: Value }
-          - name: founders
-            label: Founders
-            widget: list
-            summary: "{{fields.name}}"
-            fields:
-              - { name: name, label: Name }
-              - { name: role, label: Role line }
-              - { name: photo, label: Photo, widget: image }
-              - { name: bio, label: Bio, widget: markdown }
-      - name: submissions
-        label: Submit a manuscript
-        file: src/_data/submissions.json
-        fields:
-          - { name: lede, label: Line under the heading, widget: text }
-          - name: sections
-            label: Sections
-            widget: list
-            summary: "{{fields.heading}}"
-            fields:
-              - { name: heading, label: Heading }
-              - { name: text, label: Text, widget: markdown }
-          - name: steps
-            label: The steps (right column)
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { name: title, label: Title (e.g. 1. Send it) }
-              - { name: text, label: One line }
-
-  - name: homepage
-    label: Homepage picks
-    files:
-      - name: featured
-        label: Featured books and awards
-        file: src/_data/featured.json
-        description: "Book slugs are the last part of a book's web address, for example tohisface in /books/tohisface/."
-        fields:
-          - { name: intro, label: Intro line for the Featured band, widget: text }
-          - { name: featured, label: Featured book slugs (in order), widget: list, field: { name: slug, label: Book slug } }
-          - name: awards
-            label: Award winners
-            widget: list
-            summary: "{{fields.slug}} · {{fields.award}}"
-            fields:
-              - { name: slug, label: Book slug }
-              - { name: award, label: Award }
-      - name: authorsets
-        label: Author collections
-        file: src/_data/authorsets.json
-        fields:
-          - name: collections
-            label: Collections
-            widget: list
-            summary: "{{fields.name}}"
-            fields:
-              - { name: name, label: Collection name }
-              - { name: short, label: Short name }
-              - { name: slug, label: Web address slug }
-              - { name: banner, label: Banner image, widget: image }
-              - { name: tagline, label: Tagline, widget: text }
-              - { name: match, label: Author name match (lowercase word found in the author field), hint: Books whose author contains this word appear in the collection. }
-              - { name: intro, label: Intro paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+          - { name: name, label: Name of the house }
+          - { name: tagline, label: Motto }
+          - { name: email, label: Email }
+          - { name: phone, label: Phone }
+          - { name: city, label: City }
+          - { name: url, label: Web address of the finished site }
+          - { name: live, label: Web address of the current site }
+          - { name: wcat, label: WCAT Radio link }
+          - { name: wcattv, label: WCAT TV link }
+          - { name: web3formsKey, label: Contact form key (Web3Forms), required: false, hint: "Leave empty and the contact form opens the visitor's email app instead. With En Route's own Web3Forms key, messages go straight to En Route's inbox." }
+          - { name: setupMode, label: Design proposal mode, widget: boolean, hint: "On: the proposal banner shows and search engines are asked not to list the site. Turn off at launch." }

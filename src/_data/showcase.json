@@ -1,0 +1,49 @@
+{
+ "authors": [
+  "james-keating",
+  "dianne-ahern",
+  "dennis-bonnette",
+  "danielle-catherine-mesa",
+  "kenneth-francis",
+  "gregory-cleveland",
+  "roger-skrenes"
+ ],
+ "collections": [
+  {
+   "person": "ronda-chervin",
+   "name": "The Ronda Chervin Collection"
+  },
+  {
+   "person": "dennis-billy",
+   "name": "Fr. Dennis Billy’s publications"
+  },
+  {
+   "person": "frits-albers",
+   "name": "The Works of Frits Albers"
+  },
+  {
+   "person": "donald-boland",
+   "name": "The Writings of Dr. Donald G. Boland"
+  },
+  {
+   "person": "francis-etheredge",
+   "name": "The Works of Francis Etheredge"
+  },
+  {
+   "person": "gerard-verschuuren",
+   "name": "Gerard Verschuuren’s publications"
+  },
+  {
+   "person": "peter-samuel-kucer",
+   "name": "Book publications of Fr. Peter Samuel Kucer, MSA"
+  },
+  {
+   "person": "james-keating",
+   "name": "The Deacon James Keating Collection"
+  },
+  {
+   "person": "dianne-ahern",
+   "name": "The Dianne Ahern Collection"
+  }
+ ]
+}

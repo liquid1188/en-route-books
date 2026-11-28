@@ -1,0 +1,25 @@
+---
+layout: base.njk
+title: New and forthcoming
+permalink: /new/
+description: "The newest En Route titles and the books on their way."
+crumbs: [{ name: "Books", url: "/books/" }, { name: "New and forthcoming", url: "/new/" }]
+---
+<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> New</p><h1>New and forthcoming</h1><p class="lede">{{ cat.recent.length }} titles published in the last few months, and {{ cat.forthcoming.length }} on the way.</p></div>
+{%- if cat.forthcoming.length %}
+<section class="band white" id="forthcoming">
+  <div class="wrap">
+    <div class="band-head"><div><h2>Forthcoming</h2><p class="band-note">Announced titles. Purchase links appear on each page at release.</p></div></div>
+    {%- set row = cat.forthcoming %}{% set rowLabel = "Forthcoming titles" %}
+    {% include "shelfrow.njk" %}
+  </div>
+</section>
+{%- endif %}
+<section class="band" id="recent">
+  <div class="wrap">
+    <div class="band-head"><h2>Recently published</h2><a class="textlink" href="/books/?year=recent">Open in the catalog →</a></div>
+    <div class="books">
+    {%- for b in cat.recent %}{% set eager = loop.index0 < 4 %}{% include "bookcard.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>

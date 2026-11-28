@@ -1,0 +1,22 @@
+---
+pagination:
+  data: redirects
+  size: 1
+  alias: r
+permalink: "/{{ r.from }}/index.html"
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>This page has moved · {{ site.name }}</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{{ site.url }}{{ r.to }}">
+<meta http-equiv="refresh" content="0; url={{ r.rel }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>location.replace({{ r.rel | dump | safe }} + location.search + location.hash);</script>
+<style>body{font:1.05rem/1.6 Georgia,serif;background:#f6f2ea;color:#1c1b18;margin:0;display:grid;place-items:center;min-height:100vh;padding:2rem;text-align:center}a{color:#123047}</style>
+</head>
+<body><p>This page has moved. <a href="{{ r.rel }}">Continue to the new page</a>.</p></body>
+</html>

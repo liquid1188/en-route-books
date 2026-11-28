@@ -1,1 +1,15 @@
-<a class="book" href="/books/{{ b.slug }}/"><img src="{{ b.cover }}" alt="" onerror="this.onerror=null;this.src='/images/cover-coming-soon.jpg'" loading="lazy" width="400" height="600">{% if b.award %}<span class="ribbon">Award winner</span>{% endif %}<h3>{{ b.title }}</h3>{% if b.author %}<p>{{ b.author }}</p>{% endif %}</a>
+{#- One book as a card. Expects `b`. Optional: `cardNote` (string shown under the author), `eager` (first image on a page). -#}
+<a class="book" href="/books/{{ b.slug }}/" data-slug="{{ b.slug }}">
+  <span class="cover"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %}>
+  {%- if b.cover %}<img src="{{ b.cover.sm or b.cover.src }}"{% if b.cover.set %} srcset="{{ b.cover.set }}" sizes="(max-width: 520px) 44vw, 180px"{% endif %} alt="" width="{{ b.cover.w or 400 }}" height="{{ b.cover.h or 600 }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} onerror="this.closest('.cover').classList.add('none');this.remove()">{% endif -%}
+  <span class="nocover" aria-hidden="true">{{ b.title }}</span>
+  </span>
+  {%- if b.status == "forthcoming" %}<span class="tag soon">Forthcoming</span>
+  {%- elif b.award %}<span class="tag award">Award winner</span>
+  {%- elif b.status == "free" %}<span class="tag free">Free</span>
+  {%- elif b.slug in cat.newSlugs %}<span class="tag new">New</span>{% endif %}
+  <h3>{{ b.title }}</h3>
+  {%- if b.subtitle and not noSub %}<p class="sub">{{ b.subtitle | clip(70) }}</p>{% endif %}
+  {%- if b.author %}<p class="by">{{ b.author }}{% if b.authorNote %}, {{ b.authorNote }}{% endif %}</p>{% endif %}
+  {%- if cardNote %}<p class="note">{{ cardNote }}</p>{% endif %}
+</a>

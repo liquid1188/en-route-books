@@ -1,47 +1,103 @@
 {
-  "lede": "En Route welcomes submissions that contribute to the Catholic intellectual and spiritual tradition: theology, philosophy, spirituality, literature, poetry, biography, and children's books, from established and emerging authors alike.",
-  "sections": [
-    {
-      "heading": "Before you submit",
-      "text": "Manuscripts must be complete and professionally edited. Submit in Microsoft Word (.doc or .docx). Include a cover page with the title, your full name, mailing address, phone number, and email address.\n\nIf your work includes illustrations, you must provide them. If it includes copyrighted material, you are responsible for securing permissions."
-    },
-    {
-      "heading": "Editorial expectations",
-      "text": "We expect submissions to be carefully prepared and polished. Authors are responsible for professional editing before submission; if that is out of reach, run the manuscript through Grammarly first. Strong manuscripts show clarity and coherence, proper grammar and structure, and faithfulness to Catholic teaching where it applies."
-    },
-    {
-      "heading": "Publishing model",
-      "text": "En Route is a traditional publisher. We assume the cost of preparing your book for publication. You receive a 10 percent royalty on retail sales and may purchase copies at a 40 percent discount. Books are printed on demand and sold through Amazon and wholesale, and our authors are invited onto WCAT Radio.\n\nYour first ten copies are free with your initial order. Discerning En Route? <a class=\"textlink\" href=\"https://enroutebooksandmedia.com/wp-content/uploads/2026/07/En-Route-Contract-Template-071126.docx\">Download the contract template</a>."
-    },
-    {
-      "heading": "Your platform",
-      "text": "Many authors begin without an established platform, and that is fine. We expect you to promote your work and to build a public presence where you can. Every author takes part in at least one interview on WCAT Radio. Other opportunities include reviews, speaking engagements, media appearances, and bookstore events."
-    },
-    {
-      "heading": "Scripture and Church texts",
-      "text": "Up to 5,000 words of Scripture (NABRE), the Catechism, and the Lectionary may be used without permission. Liturgical texts (ICEL) require notification. Securing every other permission is the author's responsibility."
-    },
-    {
-      "heading": "Good to know",
-      "text": "Submission does not guarantee acceptance. Publishing timelines vary with the production queue; authors who are ready and engaged tend to move through it faster."
-    }
-  ],
-  "steps": [
-    {
-      "title": "1. Send it",
-      "text": "Complete manuscript in Word, with the cover page, to {{ site.email }}."
-    },
-    {
-      "title": "2. We read it",
-      "text": "Every submission is read. You'll hear back."
-    },
-    {
-      "title": "3. We prepare it",
-      "text": "Design, typesetting, and formats for print and Kindle, at our cost."
-    },
-    {
-      "title": "4. It's published",
-      "text": "Paperback and Kindle, often hardback and Audible, listed on Amazon and available wholesale."
-    }
-  ]
+ "lede": "En Route welcomes submissions that contribute to the Catholic intellectual and spiritual tradition. We publish theology, philosophy, spirituality, literature, poetry, and children’s books, from established and emerging authors alike.",
+ "resources": [
+  {
+   "label": "USCCB Style Guide, Second Edition",
+   "url": "https://assets.noviams.com/novi-file-uploads/acp/Style_Guide/USCCB_Style_Guide_2nd_Edition_reduced_size.pdf",
+   "note": "For matters of style."
+  },
+  {
+   "label": "AI Usage Policy",
+   "url": "https://enroutebooksandmedia.com/aiusagepolicy/",
+   "note": "For authors using artificial intelligence to assist in their work."
+  },
+  {
+   "label": "Contract template",
+   "url": "https://enroutebooksandmedia.com/wp-content/uploads/2026/07/En-Route-Contract-Template-071126.docx",
+   "note": "Discerning En Route? Read the contract first."
+  },
+  {
+   "label": "The Catholic Author’s Roadmap",
+   "url": "/books/thecatholicauthorsroadmap/",
+   "note": "How to plan who your readers are before you seek a publisher."
+  }
+ ],
+ "sections": [
+  {
+   "heading": "Before you submit",
+   "text": "Manuscripts must be complete and professionally edited. Submit in Microsoft Word (.doc or .docx). Include a cover page with:\n\n- the title of the work\n- your full name\n- your mailing address, phone number, and email address\n- your personal sales plan, including the number of copies you plan to purchase for your own use\n\nIf your work includes illustrations, you must provide them. If it includes copyrighted material, you are responsible for securing permissions."
+  },
+  {
+   "heading": "Editorial expectations",
+   "text": "We expect submissions to be carefully prepared and polished. Authors are responsible for professional editing before submission. Authors who cannot afford professional editing may run their work through [Grammarly](https://www.grammarly.com/). Strong manuscripts show clarity and coherence, proper grammar and structure, and faithfulness to Catholic teaching where it applies."
+  },
+  {
+   "heading": "Publishing model",
+   "text": "En Route is a traditional publisher. We assume the cost of preparing your book for publication. You receive a 10 percent royalty on retail sales and may purchase copies at a 40 percent discount, with your first ten copies free with your initial order."
+  },
+  {
+   "heading": "Author platform and promotion",
+   "text": "Many authors begin without an established platform. We expect authors to promote their work actively and to develop a public presence where possible. All authors take part in at least one interview on WCAT Radio. Other opportunities may include book reviews, speaking engagements, media appearances, and bookstore events."
+  },
+  {
+   "heading": "Scripture and Church texts",
+   "text": "Up to 5,000 words of Scripture (NABRE), the Catechism, and the Lectionary may be used without permission. Liturgical texts (ICEL) require notification. Authors are responsible for securing all other permissions."
+  },
+  {
+   "heading": "Good to know",
+   "text": "Submission does not guarantee acceptance. Publishing timelines vary with the production queue. Authors who show strong readiness and engagement may move through it more quickly."
+  },
+  {
+   "heading": "About print on demand",
+   "text": "Books are printed only when ordered rather than in large advance runs. That keeps titles continuously available, lets books be printed closer to readers around the world, and lets the house publish a wider range of Catholic voices without requiring large projected sales. Eligible paperbacks print on groundwood paper."
+  }
+ ],
+ "steps": [
+  {
+   "title": "1. Send it",
+   "text": "Complete manuscript in Word, with the cover page and sales plan, to {email}."
+  },
+  {
+   "title": "2. We review it",
+   "text": "Submission does not guarantee acceptance."
+  },
+  {
+   "title": "3. We prepare it",
+   "text": "Final proofreading, design, and formats for print and Kindle, at our cost."
+  },
+  {
+   "title": "4. It’s published",
+   "text": "Paperback, Audible, and Kindle as standard. Hardback on request."
+  }
+ ],
+ "faq": [
+  {
+   "q": "What does the editing process look like?",
+   "a": "Authors are expected to submit manuscripts that have already been professionally edited. Many emerging writers benefit from both developmental editing and careful line editing. En Route provides final proofreading, which typically catches the remaining issues. Take the time to clean your manuscript carefully before submission."
+  },
+  {
+   "q": "Who designs the cover?",
+   "a": "About 70 percent of the covers in the catalog were generated by En Route with feedback and approval from the author. The rest were sent by the author or the author’s illustrator. Authors who want to work with professional artists on their covers are welcome to do so at their own expense."
+  },
+  {
+   "q": "What is the timeline to publication?",
+   "a": "The standard timeline is approximately six months. Projects may move more quickly based on readiness, author engagement, and production considerations."
+  },
+  {
+   "q": "What is the standard release format?",
+   "a": "Paperback, Audible, and Kindle. Authors may request to also be published in hardback."
+  },
+  {
+   "q": "What does distribution look like?",
+   "a": "Distribution occurs when orders are placed. En Route works with about 70 bookstores. See institutional orders for wholesale terms."
+  },
+  {
+   "q": "What marketing support does En Route provide?",
+   "a": "Support is tailored to the book. Every author does at least one interview on WCAT Radio, and En Route helps authors find spots on other networks. The house promotes authors’ accomplishments in its newsletters, catalog, and social media, prepares flyers and graphics for signings and conference presentations, helps authors secure reviews in relevant journals and magazines, and sends review copies to confirmed reviewers."
+  },
+  {
+   "q": "Can I buy author copies at the 40 percent discount at any time?",
+   "a": "Yes, including for events and talks."
+  }
+ ]
 }

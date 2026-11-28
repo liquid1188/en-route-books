@@ -1,0 +1,8 @@
+{#- A horizontal, scrollable row of book cards with arrows. Expects `row` (array of books) and `rowLabel`. -#}
+<div class="rail" data-rail>
+  <div class="rail-track" tabindex="0" role="group" aria-label="{{ rowLabel }}">
+  {%- for b in row %}{% include "bookcard.njk" %}{% endfor %}
+  </div>
+  <button class="rail-nav prev" type="button" aria-label="Scroll back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="rail-nav next" type="button" aria-label="Scroll forward" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>

@@ -5,50 +5,257 @@ pagination:
   size: 1
   alias: b
 permalink: "/books/{{ b.slug }}/"
+ogType: book
 eleventyComputed:
-  title: "{{ b.title }}{% if b.author %} by {{ b.author }}{% endif %}"
-  description: "{{ b.desc[0] | default(b.title) | truncate(155) }}"
-  ogImage: "{{ b.cover }}"
+  title: "{{ b.fullTitle }}{% if b.author %}, by {{ b.author }}{% endif %}"
+  description: "{{ (b.blurb or b.fullTitle) | clip(158) }}"
+  ogImage: "{{ b.cover.src if b.cover else '' }}"
+  lang: "{{ b.lang }}"
 ---
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":{{ b.title | dump | safe }},{% if b.author %}"author":{"@type":"Person","name":{{ b.author | dump | safe }}},{% endif %}"publisher":{"@type":"Organization","name":"En Route Books and Media"},"image":{{ b.cover | dump | safe }}}</script>
-<section class="band" style="padding-top:2rem">
-  <div class="wrap book-page">
-    <div class="side">
-      <img class="cover" onerror="this.onerror=null;this.src='/images/cover-coming-soon.jpg'" src="{{ b.cover }}" alt="Cover of {{ b.title }}" width="400" height="600">
-      <div class="buy">
-        {% if b.price and "TBA" not in b.price %}<p>{{ b.price }}</p>{% endif %}
-        {% if b.formats.length %}<div class="formats">{% for f in b.formats %}<a class="btn{% if not loop.first %} ghost{% endif %}" href="{{ f.url }}">{{ f.label }}</a>{% endfor %}</div>{% else %}<a class="btn ghost" href="{{ b.url }}">View on En Route</a>{% endif %}
-        <p style="margin:.8rem 0 0;font-size:.88rem;color:var(--ink-2)">Bookstores, parishes, and groups: <a href="/wholesale/">bulk orders direct from En Route</a>.</p>
+{%- set isbns = (b.formats | isbn) %}
+{%- set yt = b.videos | ytOnly %}
+{%- set rows = b.formats | fmtRows %}
+{%- set hasMedia = yt.length or b.audio.length or b.embeds.length %}
+{%- set ser = cat.series[cat.seriesOf[b.slug]] if cat.seriesOf[b.slug] else none %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Books","item":"{{ site.url }}/books/"}{% if b.subjects.length %},{"@type":"ListItem","position":2,"name":{{ b.subjects[0] | dump | safe }},"item":"{{ site.url }}/category/{{ cat.subjectSlug[b.subjects[0]] }}/"}{% endif %},{"@type":"ListItem","position":{{ 3 if b.subjects.length else 2 }},"name":{{ b.title | dump | safe }},"item":"{{ site.url }}/books/{{ b.slug }}/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","@id":"{{ site.url }}/books/{{ b.slug }}/#book","name":{{ b.fullTitle | dump | safe }},"url":"{{ site.url }}/books/{{ b.slug }}/"{% if b.blurb %},"description":{{ b.blurb | dump | safe }}{% endif %}{% if b.cover %},"image":{{ b.cover.src | dump | safe }}{% endif %},"inLanguage":"{{ b.lang }}"{% for cr in b.credits %}{% if cr.role in ["author","with","editor","translator","illustrator"] %},"{{ "author" if cr.role == "with" else cr.role }}":[{% for p in cr.people %}{"@type":"{{ 'Organization' if cat.person[p.slug].org else 'Person' }}","name":{{ cat.person[p.slug].name | dump | safe }}{% if cat.person[p.slug].listed %},"url":"{{ site.url }}/authors/{{ p.slug }}/"{% endif %}}{% if not loop.last %},{% endif %}{% endfor %}]{% endif %}{% endfor %},"publisher":{"@type":"Organization","name":"En Route Books and Media","url":"{{ site.url }}/"}{% if isbns.length %},"isbn":"{{ isbns[0].isbn }}"{% endif %}{% if b.award %},"award":{{ b.award | dump | safe }}{% endif %}{% if b.subjects.length %},"genre":{{ b.subjects | dump | safe }}{% endif %}{% set offers = [] %}{% for f in b.formats %}{% if f.price and (f.price | priceNum) %}{% set offers = (offers.push(f), offers) %}{% endif %}{% endfor %}{% if offers.length %},"offers":[{% for f in offers %}{"@type":"Offer","name":{{ f.label | dump | safe }},"price":"{{ f.price | priceNum }}","priceCurrency":"USD","availability":"https://schema.org/InStock","url":{{ f.url | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]{% endif %}}</script>
+
+<article class="book-page-wrap" data-book="{{ { s: b.slug, t: b.title, a: b.author, c: ((b.cover.sm or b.cover.src) if b.cover else ''), h: b.tone } | dump }}">
+<div class="wrap book-page">
+  <div class="side">
+    <div class="cover-frame"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %}>
+      {%- if b.cover %}<img class="cover-img" src="{{ b.cover.src }}"{% if b.cover.set %} srcset="{{ b.cover.set }}" sizes="(max-width: 860px) 62vw, 340px"{% endif %} alt="Cover of {{ b.fullTitle }}" width="{{ b.cover.w or 400 }}" height="{{ b.cover.h or 600 }}" fetchpriority="high" onerror="this.closest('.cover-frame').classList.add('none');this.remove()">{% endif %}
+      <span class="nocover" aria-hidden="true">{{ b.title }}</span>
+    </div>
+    {%- if b.seals.length %}<div class="seals">{% for s in b.seals %}<img src="{{ s }}" alt="Recognition seal shown on this book’s page" loading="lazy" height="72">{% endfor %}</div>{% endif %}
+    <div class="buy" id="buy">
+      {%- if b.status == "forthcoming" %}<p class="status soon">Forthcoming</p>{% elif b.status == "free" %}<p class="status free">Free to read</p>{% endif %}
+      {%- if b.formats.length %}
+      <div class="formats">
+      {%- for r in rows %}
+        {%- if r.group %}
+        <details class="fmt-group"{% if rows.length == 1 %} open{% endif %}><summary><span class="fmt-name">{{ r.label }}</span><span class="fmt-meta">{{ r.items.length }} {{ "files" if r.type == "free" else "options" }}{% if r.store %} · {{ r.store }}{% endif %}</span></summary>
+          <ul>{% for f in r.items %}<li><a href="{{ f.url }}" rel="noopener">{{ f.note or f.label }}</a></li>{% endfor %}</ul>
+        </details>
+        {%- else %}{% set f = r.f %}
+        <a class="fmt{% if loop.first %} primary{% endif %}" href="{{ f.url }}" rel="noopener" data-out="{{ f.type }}"><span class="fmt-name">{{ f.label }}{% if f.note %}<small>{{ f.note }}</small>{% endif %}</span><span class="fmt-meta">{% if f.price %}{{ f.price }}{% endif %}{% if f.price and f.store %} · {% endif %}{{ f.store }}</span></a>
+        {%- endif %}
+      {%- endfor %}
       </div>
+      {%- elif b.status == "forthcoming" %}
+      <p class="buy-note">Purchase links will appear here when the book is released.</p>
+      <a class="btn ghost block" href="#mc-email">Tell me when it’s out</a>
+      {%- else %}
+      <p class="buy-note">This title has no online purchase link at present.</p>
+      <a class="btn block" href="/contact/?topic=order&amp;book={{ b.fullTitle | urlencode }}">Ask En Route about this title</a>
+      {%- endif %}
+      {%- set anyPrice = false %}{% for f in b.formats %}{% if f.price %}{% set anyPrice = true %}{% endif %}{% endfor %}
+      {%- if b.price and not anyPrice %}<p class="price-line">{{ b.price }}</p>{% endif %}
+      {%- if b.intl.length %}
+      <details class="intl"><summary>Buying outside the United States</summary>
+        <ul>{% for f in b.intl %}<li><a href="{{ f.url }}" rel="noopener">{{ f.label }}, {{ f.region }}</a><span>{{ f.store }}{% if f.note %} · {{ f.note }}{% endif %}</span></li>{% endfor %}</ul>
+      </details>
+      {%- endif %}
+      <div class="buy-tools">
+        <button class="tool-btn" type="button" data-save aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span data-save-label>Save to my list</span></button>
+        <button class="tool-btn" type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 13v6h14v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share</span></button>
+      </div>
+      <p class="bulk">Bookstores, parishes, and schools: <a href="/institutions/">order direct at a discount</a>.</p>
     </div>
-    <div>
-      <p class="kicker crumbs"><a href="/books/">Books</a>{% for c in b.cats %} · <a href="/category/{{ c | slugify2 }}/">{{ c }}</a>{% endfor %}</p>
-      <h1>{{ b.title }}</h1>
-      {% if b.award %}<p class="award-line">{{ b.award }}</p>{% endif %}
-      {% if b.author %}<p class="byline">by <a href="/authors/{{ b.authorSlug }}/">{{ b.author }}</a></p>{% endif %}
-      <div class="prose">{% for p in b.desc %}<p>{{ p }}</p>{% endfor %}</div>
-      {% if b.about %}<div class="endorse about-author">{% set hs = b.photo %}{% if not hs %}{% for a in authors %}{% if a.slug == b.authorSlug and a.photo %}{% set hs = a.photo %}{% endif %}{% endfor %}{% endif %}{% if hs %}<img class="headshot" src="{{ hs }}" alt="{{ b.author }}" loading="lazy">{% endif %}<h3>About the author</h3>{% for p in b.about %}<p>{{ p }}</p>{% endfor %}{% if b.authorLinks.length %}<p class="author-links">{% for l in b.authorLinks %}<a href="{{ l.url }}">{{ l.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}</div>{% endif %}
-      {% if b.reviews.length or b.media.length %}<div class="endorse"><h3>Reviews and interviews</h3><ul class="reviews">{% for r in b.reviews %}<li>{{ r.text | replace(" To read, click here .", "") | replace(" To read, click here.", "") | replace("click here .", "") }}{% for l in r.links %} <a href="{{ l.url }}">{% if l.label == "here" %}Read →{% else %}{{ l.label }} →{% endif %}</a>{% endfor %}</li>{% endfor %}{% for m in b.media %}<li><a href="{{ m.url }}">{{ m.label }} →</a></li>{% endfor %}</ul></div>{% endif %}
-      {% if b.videos.length %}<div class="endorse"><h3>Watch and listen</h3><div class="videos">{% for v in b.videos %}<a class="video" href="https://www.youtube.com/watch?v={{ v }}"><img src="https://i.ytimg.com/vi/{{ v }}/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></a>{% endfor %}</div></div>{% endif %}
-      {% if b.praise.length %}<div class="endorse"><h3>Praise</h3>{% for p in b.praise %}<blockquote><p>{{ p.q }}</p>{% if p.by %}<cite>{{ p.by }}</cite>{% endif %}</blockquote>{% endfor %}</div>{% endif %}
-    </div>
+    <dl class="details">
+      {%- if b.subjects.length %}<dt>Subject</dt><dd>{% for c in b.subjects %}<a href="/category/{{ cat.subjectSlug[c] }}/">{{ c }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+      {%- if ser %}<dt>Series</dt><dd><a href="/series/{{ ser.slug }}/">{{ ser.name }}</a></dd>{% endif %}
+      {%- if cat.collectionsOf[b.slug] %}<dt>Reading lists</dt><dd>{% for c in cat.collectionsOf[b.slug] %}<a href="/collections/{{ c.slug }}/">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+      {%- if b.lang != "en" or b.editions.length %}<dt>Language</dt><dd>{{ b.langName }}</dd>{% endif %}
+      {%- set fnames = b.formats | formatNames %}{% if fnames.length %}<dt>Formats</dt><dd>{{ fnames | join(", ") }}</dd>{% endif %}
+      {%- for i in isbns %}<dt>ISBN{% if isbns.length > 1 %} <small>({{ i.label | lower }})</small>{% endif %}</dt><dd>{{ i.isbn }}</dd>{% endfor %}
+      <dt>Publisher</dt><dd>En Route Books and Media</dd>
+    </dl>
   </div>
-</section>
-{%- set more = [] %}{% for o in books %}{% if o.slug != b.slug and b.author and o.author == b.author %}{% set more = (more.push(o), more) %}{% endif %}{% endfor %}
-{%- if more.length %}
-<section class="band ivory-2">
+
+  <div class="main-col">
+    <header class="book-head">
+    <p class="kicker crumbs"><a href="/books/">Books</a>{% for c in b.subjects %} <span aria-hidden="true">/</span> <a href="/category/{{ cat.subjectSlug[c] }}/">{{ c }}</a>{% endfor %}</p>
+    <h1 class="book-title">{{ b.title }}</h1>
+    {%- if b.subtitle %}<p class="book-subtitle">{{ b.subtitle }}</p>{% endif %}
+    {%- if b.credits.length %}
+    <p class="byline">
+    {%- for cr in b.credits %}
+      <span class="credit{% if cr.role in ['author','with'] or loop.first %} lead{% endif %}">{{ cr.label }} {% for p in cr.people %}{% if cat.person[p.slug].listed %}<a href="/authors/{{ p.slug }}/">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}{% if cr.people.length > 2 %}, {% endif %}{% if loop.revindex0 == 1 %} and {% endif %}{% endif %}{% endfor %}</span>{% if not loop.last %}<span class="sep" aria-hidden="true"> · </span>{% endif %}
+    {%- endfor %}
+    </p>
+    {%- endif %}
+    {%- if b.award %}<p class="award-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.5 13.5-1.5 7 5-2.6 5 2.6-1.5-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>{{ b.award }}</p>{% endif %}
+    {%- for h in b.honors %}{% if not b.award %}<p class="award-line plain">{{ h | safe }}</p>{% endif %}{% endfor %}
+
+    </header>
+
+    <nav class="jump" aria-label="On this page">
+      {%- if b.desc %}<a href="#about-book">About the book</a>{% endif %}
+      {%- if b.praise.length %}<a href="#praise">Praise <span>{{ b.praise.length }}</span></a>{% endif %}
+      {%- if b.about.length %}<a href="#author">{{ b.about[0].label }}</a>{% endif %}
+      {%- if b.reviews.length %}<a href="#reviews">Reviews <span>{{ b.reviews.length }}</span></a>{% endif %}
+      {%- if hasMedia %}<a href="#conversation">Watch and listen <span>{{ yt.length + b.audio.length + b.embeds.length }}</span></a>{% endif %}
+      {%- if b.contents %}<a href="#contents">Contents</a>{% endif %}
+    </nav>
+
+    {%- if b.desc %}
+    <section class="prose desc{% if (b.desc | textlen) > 1900 %} clamp{% endif %}" id="about-book" aria-label="About the book">
+      {{ b.desc | safe }}
+    </section>
+    {%- if (b.desc | textlen) > 1900 %}<button class="more-btn" type="button" data-expand="about-book" aria-expanded="false">Read the full description</button>{% endif %}
+    {%- else %}
+    <section class="prose" id="about-book"><p>The full description for this title is on <a href="{{ b.legacy }}">its page at enroutebooksandmedia.com</a>.</p></section>
+    {%- endif %}
+
+    {%- if b.editions.length %}
+    <p class="editions">Also published in {% for e in b.editions %}<a href="/books/{{ e.slug }}/" lang="{{ e.lang }}" title="{{ e.title }}">{{ e.langName }}</a>{% if not loop.last %}{% if b.editions.length > 2 %}, {% endif %}{% if loop.revindex0 == 1 %} and {% endif %}{% endif %}{% endfor %}.</p>
+    {%- endif %}
+    {%- if b.notes.length %}
+    <aside class="pub-notes" aria-label="From the publisher">{% for n in b.notes %}<p>{{ n | safe }}</p>{% endfor %}</aside>
+    {%- endif %}
+
+    {%- if b.praise.length %}
+    <section class="sec praise" id="praise">
+      <h2>Praise</h2>
+      {%- for p in b.praise %}
+      {%- set long = (p.q | textlen) > 760 %}
+      <blockquote{% if loop.index > 3 %} class="extra" hidden{% endif %}{% if long %} data-long{% endif %}><div class="q{% if long %} clamp{% endif %}" id="q{{ loop.index }}"><p>{{ p.q | safe }}</p></div>{% if long %}<button class="more-btn" type="button" data-expand="q{{ loop.index }}" aria-expanded="false">Read the full endorsement</button>{% endif %}{% if p.by %}<footer>{{ p.by | safe }}</footer>{% endif %}</blockquote>
+      {%- endfor %}
+      {%- if b.praise.length > 3 %}<button class="more-btn" type="button" data-reveal="praise" aria-expanded="false">Show all {{ b.praise.length }} endorsements</button>{% endif %}
+    </section>
+    {%- endif %}
+
+    {%- if b.about.length %}
+    <section class="sec about-people" id="author">
+      {%- for sec in b.about %}{% set si = loop.index %}
+      <h2>{{ sec.label }}</h2>
+      {%- for part in sec.parts %}
+      <div class="bio{% if part.photo %} has-photo{% endif %}">
+        {%- if part.photo %}<a class="bio-photo" href="/authors/{{ part.person }}/" tabindex="-1" aria-hidden="true"><img src="{{ part.photo }}" alt="" width="480" height="480" loading="lazy" decoding="async"></a>{% endif %}
+        <div class="bio-text{% if (part.html | textlen) > 1100 %} clamp{% endif %}" id="bio-{{ si }}-{{ loop.index }}">{{ part.html | safe }}</div>
+        {%- if (part.html | textlen) > 1100 %}<button class="more-btn" type="button" data-expand="bio-{{ si }}-{{ loop.index }}" aria-expanded="false">Read more</button>{% endif %}
+        {%- if part.person and cat.person[part.person].listed and cat.person[part.person].count > 1 %}<p class="bio-link"><a class="textlink" href="/authors/{{ part.person }}/">All {{ cat.person[part.person].count }} titles from {{ part.name | firstName }} →</a></p>{% elif part.person and cat.person[part.person].listed %}<p class="bio-link"><a class="textlink" href="/authors/{{ part.person }}/">{{ part.name | firstName }}’s author page →</a></p>{% endif %}
+      </div>
+      {%- endfor %}
+      {%- endfor %}
+    </section>
+    {%- endif %}
+
+    {%- if b.reviews.length %}
+    <section class="sec" id="reviews">
+      <h2>Reviews</h2>
+      <ul class="reviews">
+      {%- for r in b.reviews %}
+        <li{% if r.long %} class="long"{% endif %}>{% if r.title %}<strong class="review-title">{{ r.title }}</strong>{% endif %}{{ r.html | safe }}</li>
+      {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    {%- if hasMedia %}
+    <section class="sec conversation" id="conversation">
+      <h2>Watch and listen</h2>
+      {%- if yt.length %}
+      <div class="videos book-videos">
+      {%- for v in yt %}
+        <figure class="video{% if loop.index > 2 %} extra{% endif %}"{% if loop.index > 2 %} hidden{% endif %}><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="{{ v.title or ('Video about ' ~ b.title) }}" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div>{% if v.title %}<figcaption>{{ v.title }}</figcaption>{% endif %}</figure>
+      {%- endfor %}
+      </div>
+      {%- if yt.length > 2 %}<button class="more-btn" type="button" data-reveal="conversation" data-target=".video.extra" aria-expanded="false">Show {{ yt.length - 2 }} more video{% if yt.length - 2 != 1 %}s{% endif %}</button>{% endif %}
+      {%- endif %}
+      {%- if b.audio.length %}
+      <ul class="audio-list">
+      {%- for a in b.audio %}
+        <li{% if loop.index > 3 %} class="extra" hidden{% endif %}>
+          {%- if a.episode %}<iframe src="https://widget.spreaker.com/player?episode_id={{ a.episode }}&amp;theme=light&amp;playlist=false&amp;chapters-image=true&amp;hide-logo=true" title="{{ a.title or 'Audio' }}" loading="lazy" height="200"></iframe>
+          {%- elif a.show %}<iframe src="https://widget.spreaker.com/player?show_id={{ a.show }}&amp;theme=light&amp;playlist=show&amp;hide-logo=true" title="{{ a.title or 'Audio' }}" loading="lazy" height="350"></iframe>{% endif %}
+          <a class="audio-link" href="{{ a.url }}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14v-2a7 7 0 0 1 14 0v2M5 14h3v6H6a1 1 0 0 1-1-1zm14 0h-3v6h2a1 1 0 0 0 1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>{{ a.title or "Listen on Spreaker" }}</a>
+        </li>
+      {%- endfor %}
+      </ul>
+      {%- if b.audio.length > 3 %}<button class="more-btn" type="button" data-reveal="conversation" data-target=".audio-list .extra" aria-expanded="false">Show {{ b.audio.length - 3 }} more recording{% if b.audio.length - 3 != 1 %}s{% endif %}</button>{% endif %}
+      {%- endif %}
+      {%- if b.embeds.length %}
+      <div class="embeds">
+      {%- for e in b.embeds %}
+        {%- if e.provider == "file" %}<audio controls preload="none" src="{{ e.src }}"></audio>
+        {%- else %}<iframe class="embed {{ e.provider }}" src="{{ e.src }}" title="{{ e.provider | capitalize }} player" loading="lazy" allow="encrypted-media; fullscreen" {% if e.h %}height="{{ e.h }}"{% endif %}></iframe>{% endif %}
+      {%- endfor %}
+      </div>
+      {%- endif %}
+    </section>
+    {%- endif %}
+
+    {%- if b.contents %}
+    <section class="sec" id="contents">
+      <details class="fold"><summary><h2>Table of contents</h2></summary><div class="prose small">{{ b.contents | safe }}</div></details>
+    </section>
+    {%- endif %}
+
+    {%- for m in b.more %}
+    <section class="sec more-sec">
+      <details class="fold"{% if loop.index0 < 2 and (m.html | textlen) < 1400 %} open{% endif %}><summary><h2>{{ m.heading }}</h2></summary>
+        <div class="prose small">{{ m.html | safe }}</div>
+        {%- if m.imgs %}<div class="more-imgs">{% for im in m.imgs %}<img src="{{ im.src }}" alt="{{ im.alt }}" loading="lazy" decoding="async"{% if im.w and im.h %} width="{{ im.w }}" height="{{ im.h }}"{% endif %}>{% endfor %}</div>{% endif %}
+      </details>
+    </section>
+    {%- endfor %}
+
+    {%- if b.links.length %}
+    <section class="sec links-sec">
+      <h2>Related links</h2>
+      <ul class="link-list">{% for l in b.links %}<li><a href="{{ l.url }}"{% if 'http' in l.url %} rel="noopener"{% endif %}>{{ l.label }}</a></li>{% endfor %}</ul>
+    </section>
+    {%- endif %}
+  </div>
+</div>
+</article>
+{%- if b.formats.length and not rows[0].group %}
+<div class="buybar" data-buybar hidden>
+  <div class="wrap"><span class="bb-title">{{ b.title }}</span><a class="btn brass small" href="{{ b.formats[0].url }}" rel="noopener">{{ b.formats[0].label }}{% if b.formats[0].price %} · {{ b.formats[0].price }}{% endif %}</a>{% if b.formats.length > 1 %}<a class="btn ghost small" href="#buy">All {{ b.formats.length }} formats</a>{% endif %}</div>
+</div>
+{%- endif %}
+
+{%- if ser %}
+<section class="band paper-2 series-strip">
   <div class="wrap">
-    <div class="band-head"><h2>Also by {{ b.author }}</h2><a class="textlink" href="/authors/{{ b.authorSlug }}/">All {{ more.length + 1 }} titles →</a></div>
-    <div class="books">{% for o in more.slice(0, 6) %}{% set b = o %}{% include "bookcard.njk" %}{% endfor %}</div>
+    <div class="band-head"><div><p class="kicker">Series</p><h2>{{ ser.name }}</h2></div><a class="textlink" href="/series/{{ ser.slug }}/">See the series →</a></div>
+    <div class="books">{% for o in ser.books | pick(cat.bySlug) %}{% if o.slug != b.slug %}{% set b = o %}{% include "bookcard.njk" %}{% endif %}{% endfor %}</div>
   </div>
 </section>
 {%- endif %}
-{%- set rel = [] %}{% if b.cats.length %}{% for o in books %}{% if o.slug != b.slug and o.author != b.author and b.cats[0] in o.cats and rel.length < 6 %}{% set rel = (rel.push(o), rel) %}{% endif %}{% endfor %}{% endif %}
+
+{%- set lead = cat.person[b.authorSlug] if b.authorSlug else none %}
+{%- if lead and lead.count > 1 %}
+{%- set more = [] %}{% for x in lead.books %}{% if x.slug != b.slug and cat.bySlug[x.slug] and cat.bySlug[x.slug] not in more and not (ser and x.slug in ser.books) %}{% set more = (more.push(cat.bySlug[x.slug]), more) %}{% endif %}{% endfor %}
+{%- if more.length %}
+<section class="band white">
+  <div class="wrap">
+    <div class="band-head"><h2>More from {{ lead.name | firstName }}</h2><a class="textlink" href="/authors/{{ lead.slug }}/">All {{ lead.count }} titles →</a></div>
+    {%- set row = more | limit(12) %}{% set rowLabel = "More from " ~ lead.name %}{% set shown = row | slugs %}
+    {% include "shelfrow.njk" %}
+  </div>
+</section>
+{%- endif %}
+{%- endif %}
+
+{%- if b.subjects.length %}
+{%- set rel = [] %}{% for slug in cat.bySubject[b.subjects[0]] %}{% set o = cat.bySlug[slug] %}{% if rel.length < 12 and o.slug != b.slug and o.authorSlug != b.authorSlug and o.cover and not (shown and o.slug in shown) and not (ser and o.slug in ser.books) %}{% set rel = (rel.push(o), rel) %}{% endif %}{% endfor %}
 {%- if rel.length %}
 <section class="band">
   <div class="wrap">
-    <div class="band-head"><h2>More in {{ b.cats[0] }}</h2><a class="textlink" href="/category/{{ b.cats[0] | slugify2 }}/">Browse the subject →</a></div>
-    <div class="books">{% for o in rel %}{% set b = o %}{% include "bookcard.njk" %}{% endfor %}</div>
+    <div class="band-head"><h2>More in {{ b.subjects[0] }}</h2><a class="textlink" href="/category/{{ cat.subjectSlug[b.subjects[0]] }}/">Browse the subject →</a></div>
+    {%- set row = rel %}{% set rowLabel = "More in " ~ b.subjects[0] %}
+    {% include "shelfrow.njk" %}
   </div>
 </section>
 {%- endif %}
+{%- endif %}
+
+<section class="band white recent-band" data-recent hidden>
+  <div class="wrap">
+    <div class="band-head"><h2>Recently viewed</h2><button class="textlink as-link" type="button" data-recent-clear>Clear</button></div>
+    <div class="books recent-books" data-recent-list></div>
+  </div>
+</section>

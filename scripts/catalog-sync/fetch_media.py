@@ -1,0 +1,45 @@
+"""Step 2. Fetch the public page for posts the API returns unrendered, then the size table for every image used."""
+import json, os, re, time, urllib.request, sys
+import paths  # noqa: F401
+from concurrent.futures import ThreadPoolExecutor
+posts=json.load(open('raw/posts.json'))
+UA={"User-Agent":"Mozilla/5.0 (catalog sync for En Route redesign)"}
+def get(url, tries=4):
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r: return r.read()
+        except Exception as e:
+            print("retry",url,e,file=sys.stderr); time.sleep(2+2*i)
+    return None
+os.makedirs('raw/html',exist_ok=True)
+short=[p['slug'] for p in posts if '[et_pb_' in p['content']['rendered'] or 'et_pb_' not in p['content']['rendered']]
+def page(slug):
+    fn=f'raw/html/{slug}.html'
+    if os.path.exists(fn) and os.path.getsize(fn)>5000 and "--refetch" not in sys.argv: return
+    b=get(f'https://enroutebooksandmedia.com/{slug}/')
+    if b: open(fn,'wb').write(b)
+with ThreadPoolExecutor(4) as ex: list(ex.map(page, short))
+print("html pages:",len(os.listdir('raw/html')))
+# media ids
+ids=set()
+for p in posts:
+    if p.get('featured_media'): ids.add(p['featured_media'])
+    for m in re.findall(r'wp-image-(\d+)', p['content']['rendered'].split('et_pb_blog_grid')[0]): ids.add(int(m))
+for fn in os.listdir('raw/html'):
+    for m in re.findall(r'wp-image-(\d+)', open('raw/html/'+fn,encoding='utf-8',errors='ignore').read().split('et_pb_blog_grid')[0]): ids.add(int(m))
+ids=sorted(ids); print("media ids:",len(ids))
+media={}
+if os.path.exists('raw/media.json'): media={int(k):v for k,v in json.load(open('raw/media.json')).items()}
+todo=[i for i in ids if i not in media]
+chunks=[todo[i:i+80] for i in range(0,len(todo),80)]
+def fetch(ch):
+    url="https://enroutebooksandmedia.com/wp-json/wp/v2/media?per_page=100&include="+",".join(map(str,ch))+"&_fields=id,source_url,alt_text,media_details,mime_type"
+    b=get(url); return json.loads(b) if b else []
+with ThreadPoolExecutor(3) as ex:
+    for res in ex.map(fetch, chunks):
+        for m in res:
+            md=m.get('media_details') or {}
+            media[m['id']]={"src":m['source_url'],"w":md.get('width'),"h":md.get('height'),"mime":m.get('mime_type'),
+                            "sizes":{k:[v['source_url'],v['width'],v['height']] for k,v in (md.get('sizes') or {}).items()}}
+json.dump(media,open('raw/media.json','w'))
+print("media fetched:",len(media))

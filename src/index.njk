@@ -2,181 +2,146 @@
 layout: base.njk
 permalink: /
 ---
+{%- set picks = featured.featured | pick(cat.bySlug) %}
+{%- set heroBooks = cat.recent | hasCover | distinctAuthors(featured.featured) | limit(3) %}
+{%- set used = featured.featured.concat(heroBooks | slugs) %}
 <section class="hero">
   <div class="wrap">
-    <div>
-      <p class="kicker">A Catholic publishing house · St. Louis · Since 2014</p>
-      <h1>Make the time.</h1>
-      <p class="lede">Nearly 700 books in theology, philosophy, spirituality, literature, poetry, and children's stories, from scholars, clergy, poets, and first-time authors. Published to be read, not warehoused.</p>
-      <div class="hero-actions"><a class="btn" href="/books/">Browse the books</a><a class="btn ghost" href="/submissions/">Submit a manuscript</a></div>
-      <form class="search-bar" action="/books/" method="get" style="margin-top:1.6rem"><input type="search" name="q" placeholder="Search by title or author" aria-label="Search books"><button class="btn brass" type="submit">Search</button></form>
+    <div class="hero-text">
+      <p class="kicker">{{ home.hero.kicker }}</p>
+      <h1>{{ home.hero.heading }}</h1>
+      <p class="lede">{{ home.hero.lede }}</p>
+      <div class="hero-actions"><a class="btn" href="{{ home.hero.primary.url }}">{{ home.hero.primary.label }}</a><a class="btn ghost" href="{{ home.hero.secondary.url }}">{{ home.hero.secondary.label }}</a></div>
+      <form class="search-bar" action="/books/" method="get" role="search"><label class="sr" for="hero-q">Search the catalog</label><input id="hero-q" type="search" name="q" placeholder="Title, author, or subject" autocomplete="off"><button class="btn brass" type="submit">Search</button></form>
     </div>
-    <div class="shelf">
-    {%- for b in books | recent(3) %}<a href="/books/{{ b.slug }}/"><img src="{{ b.cover }}" alt="{{ b.title }}" onerror="this.onerror=null;this.src='/images/cover-coming-soon.jpg'" width="400" height="600"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></a>{% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="band-head"><h2>Featured</h2><p class="band-note">{{ featured.intro }}</p></div>
-    <div class="books featured">
-    {%- for slug in featured.featured %}{% for b in books %}{% if b.slug == slug %}{% include "bookcard.njk" %}{% endif %}{% endfor %}{% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="band white">
-  <div class="wrap">
-    <div class="band-head"><h2>Award winners</h2><a class="textlink" href="/awards/">All awards →</a></div>
-    <div class="award-row">
-    {%- for a in featured.awards.slice(0, 6) %}{% for b in books %}{% if b.slug == a.slug %}
-      <a class="award-card" href="/books/{{ b.slug }}/"><img src="{{ b.cover }}" alt="" onerror="this.onerror=null;this.src='/images/cover-coming-soon.jpg'" loading="lazy" width="400" height="600"><span><strong>{{ b.title }}</strong><em>{{ a.award }}</em></span></a>
-    {%- endif %}{% endfor %}{% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="band paper-2">
-  <div class="wrap two-col">
-    <img src="/images/home-PC-Enroute-Advertising-Book-Framed.jpg" alt="Mater Ecclesiae: Mother of the Church, by Joseph P. Michael" width="918" height="1257" loading="lazy" style="max-width:360px;justify-self:center">
-    <div>
-      <p class="kicker">Introducing</p>
-      <h2>Mater Ecclesiae: Mother of the Church</h2>
-      <p class="lede">By Joseph P. Michael. The first volume of Apologia Pro Sancta Maria, on Mary as Mother of Fair Love and Mother of the Church.</p>
-      <a class="btn" href="/books/motherofthechurch/">See the book</a>
-    </div>
-  </div>
-</section>
-
-<section class="band white">
-  <div class="wrap">
-    <div class="band-head"><h2>Author collections</h2></div>
-    <div class="collections">
-    {%- for c in authorsets.collections %}
-      <a class="collection" href="/collections/{{ c.slug }}/"><img src="{{ c.banner }}" alt="{{ c.name }}" loading="lazy"><span><strong>{{ c.name }}</strong><em>{{ c.tagline }}</em></span></a>
+    <div class="hero-shelf" aria-label="Newest releases">
+    {%- for b in heroBooks %}
+      <a href="/books/{{ b.slug }}/" data-slug="{{ b.slug }}" style="--tone:{{ b.tone or '#e6dfd0' }}"><img src="{{ b.cover.src }}"{% if b.cover.set %} srcset="{{ b.cover.set }}" sizes="(max-width: 860px) 28vw, 170px"{% endif %} alt="{{ b.fullTitle }}, by {{ b.author }}" width="{{ b.cover.w }}" height="{{ b.cover.h }}"{% if loop.first %} fetchpriority="high"{% endif %}></a>
     {%- endfor %}
-      <a class="collection text" href="/category/deacon-james-keating-collection/"><span><strong>Deacon James Keating Collection</strong><em>Five books on the spiritual life and priestly formation.</em></span></a>
-      <a class="collection text" href="/category/dianne-ahern-collection/"><span><strong>Dianne Ahern Collection</strong><em>Nine books for children on the sacraments and the saints.</em></span></a>
+      <p class="hero-shelf-cap">Just published. <a class="textlink" href="/new/">See what’s new</a></p>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band white" aria-labelledby="h-noteworthy">
   <div class="wrap">
-    <div>
-      <p class="kicker">News</p>
-      <h2>En Route, now on groundwood.</h2>
-      <p>En Route is now offering groundwood paper for its eligible paperback titles, especially novels and other text-heavy works. Beyond its environmental benefits, groundwood offers a richer, more tactile reading experience: higher opacity, less glare, and the textured feel readers associate with classic trade paperbacks. The pages turn more easily and the book reads warmer. Groundwood books generate at least 15 percent fewer carbon emissions than standard paper while keeping excellent readability and print quality. Titles with heavy ink coverage will continue to use cream or white paper where needed.</p>
-    </div>
+    <div class="band-head"><div><h2 id="h-noteworthy">{{ home.noteworthy.heading }}</h2><p class="band-note">{{ featured.intro }}</p></div><a class="textlink" href="/new/">{{ home.noteworthy.more }} →</a></div>
+    {%- set row = picks %}{% set rowLabel = home.noteworthy.heading %}
+    {% include "shelfrow.njk" %}
   </div>
 </section>
 
-<section class="band">
+<section class="band catalog-band" aria-labelledby="h-catalog">
   <div class="wrap">
-    <div class="band-head"><h2>New this season</h2><a class="textlink" href="/books/">All {{ books.length }} titles →</a></div>
-    <div class="books">
-    {%- for b in books | recent(10) %}{% include "bookcard.njk" %}{% endfor %}
+    <div class="band-head"><div><h2 id="h-catalog">{{ home.catalog.heading }}</h2><p class="band-note">{{ home.catalog.note }}</p></div><a class="textlink" href="/books/">All {{ catalog.titles }} titles →</a></div>
+    <div class="backlist" data-backlist>
+      <div class="backlist-head"><p class="kicker">{{ home.catalog.shelfLabel }}</p><p class="backlist-hint">{{ home.catalog.shelfHint }}</p><button class="chip-btn" type="button" data-reshuffle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5c5 0 5 10 10 10H20m0 0-2.5-2.5M20 17l-2.5 2.5M4 17h3.5c1.4 0 2.4-.8 3.3-2M20 7h-2.5c-1.4 0-2.4.8-3.3 2M20 7l-2.5-2.5M20 7l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Another shelf</button></div>
+      <div class="spines" data-spines role="list">
+      {%- for b in books | backlist(36, buildId) %}
+        <a class="spine{% if b.ink == 'd' %} dark-ink{% endif %}" role="listitem" href="/books/{{ b.slug }}/" style="--tone:{{ b.tone }};--h:{{ b.sh }}%;--w:{{ b.sw }}px;--i:{{ loop.index0 }}"{% if b.cover %} data-c="{{ b.cover.sm or b.cover.src }}"{% endif %} data-a="{{ b.author }}" title="{{ b.title }}{% if b.author %}, by {{ b.author }}{% endif %}"><span>{{ b.title | truncate(34, true, "…") }}</span></a>
+      {%- endfor %}
+      </div>
+    </div>
+    <div class="shelves">
+    {%- for s in home.shelves %}
+      {%- set n = books | inSubjects(s.subjects) | length %}
+      <div class="shelf-tile">
+        <a class="shelf-main" href="/books/?subject={% for x in s.subjects %}{{ x | urlencode }}{% if not loop.last %}|{% endif %}{% endfor %}"><h3>{{ s.name }}</h3><span class="shelf-count">{{ n }} titles</span></a>
+        {%- if s.subjects.length > 1 %}<p class="shelf-subs">{% for x in s.subjects %}<a href="/category/{{ cat.subjectSlug[x] }}/">{{ x }}</a>{% if not loop.last %}<span aria-hidden="true"> · </span>{% endif %}{% endfor %}</p>{% endif %}
+      </div>
+    {%- endfor %}
     </div>
   </div>
 </section>
 
-<section class="band white">
+{%- set fcol = none %}{% for c in readinglists.collections %}{% if c.slug == home.feature.collection %}{% set fcol = c %}{% endif %}{% endfor %}
+<section class="band paper-2 feature-band" aria-labelledby="h-feature">
   <div class="wrap">
-    <div class="band-head"><h2>Browse by subject</h2></div>
-    <div class="cats">
-    {%- for c in categories %}<a href="/category/{{ c.slug }}/">{{ c.name }}<span>{{ c.count }}</span></a>{% endfor %}
+    <div class="feature">
+      <div class="feature-text">
+        <p class="kicker">{{ home.feature.kicker }}</p>
+        <h2 id="h-feature">{{ home.feature.heading }}</h2>
+        <p class="lede">{{ home.feature.text }}</p>
+        <div class="hero-actions"><a class="btn" href="/collections/{{ fcol.slug }}/">{{ home.feature.cta }}</a>{% if home.feature.secondary %}<a class="textlink" href="{{ home.feature.secondary.url }}">{{ home.feature.secondary.label }} →</a>{% endif %}</div>
+      </div>
+      <div class="feature-covers">
+      {%- for b in fcol.books | pick(cat.bySlug) | hasCover | notIn(used) | limit(5) %}
+        <a href="/books/{{ b.slug }}/" data-slug="{{ b.slug }}" title="{{ b.fullTitle }}"><img src="{{ b.cover.sm or b.cover.src }}"{% if b.cover.set %} srcset="{{ b.cover.set }}" sizes="(max-width: 860px) 30vw, 170px"{% endif %} alt="{{ b.fullTitle }}" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async"></a>
+      {%- endfor %}
+      </div>
+    </div>
+    <div class="also">
+    {%- for a in home.also %}
+      <a class="also-card" href="{{ a.url }}"><span class="kicker">{{ a.kicker }}</span><strong>{{ a.title }}</strong><span>{{ a.text }}</span></a>
+    {%- endfor %}
     </div>
   </div>
 </section>
 
-<section class="band harbor">
-  <div class="wrap two-col">
-    <div>
-      <p class="kicker" style="color:var(--brass-2)">Our model</p>
-      <h2>Mission over scale.</h2>
-      <p class="lede">En Route is a traditional publisher on a print-on-demand model. No warehouses, no large print runs, no author fees. We assume the cost of preparing a book for publication; authors earn a 10 percent royalty on retail sales and buy copies at a 40 percent discount.</p>
-      <p>That model lets us publish voices a larger house would pass over: a retired deacon's spiritual direction, a scientist's case for faith, a first novel, a book of poems. Since 2014, nearly 700 of them. Eligible paperbacks now print on groundwood paper, the richer, more tactile stock of a bookshop paperback.</p>
-      <a class="textlink" href="/about/">How we work →</a>
-    </div>
-    <div class="steps" style="grid-template-columns:1fr 1fr;border-color:rgba(255,255,255,.2)">
-      <div><h3>Submit</h3><p>A complete, professionally edited manuscript in Word, with a cover page.</p></div>
-      <div><h3>Prepare</h3><p>We design, typeset, and prepare the book for print and Kindle at our cost.</p></div>
-      <div><h3>Publish</h3><p>Paperback, often hardback, Kindle, and where it fits, Audible.</p></div>
-      <div><h3>Reach</h3><p>Distribution through Amazon and wholesale, and a seat on WCAT Radio.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band white">
+<section class="band white" aria-labelledby="h-authors">
   <div class="wrap">
-    <div class="band-head"><h2>{{ videos.heading }}</h2><p class="band-note">{{ videos.intro }}</p></div>
+    <div class="band-head"><h2 id="h-authors">{{ home.authors.heading }}</h2><a class="textlink" href="/authors/">{{ home.authors.more }} →</a></div>
+    <div class="people">
+    {%- for a in home.authors.people | limit(6) %}{% set p = cat.person[a.slug] %}{% if p %}{% set line = a.line %}{% include "personcard.njk" %}{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-awards">
+  <div class="wrap">
+    <div class="band-head"><h2 id="h-awards">{{ home.awards.heading }}</h2><a class="textlink" href="/awards/">{{ home.awards.more }} →</a></div>
+    <div class="award-row">
+    {%- for a in featured.awards | limit(6) %}{% set b = cat.bySlug[a.slug] %}{% if b %}
+      <a class="award-card" href="/books/{{ b.slug }}/" data-slug="{{ b.slug }}"><img src="{{ b.cover.sm or b.cover.src }}" alt="" loading="lazy" decoding="async" width="{{ b.cover.w }}" height="{{ b.cover.h }}"><span><strong>{{ b.title }}</strong><small>{{ b.author }}</small><em>{{ a.award }}</em></span></a>
+    {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band harbor glance" aria-labelledby="h-glance">
+  <div class="wrap">
+    <h2 id="h-glance" class="glance-title">{{ home.glance.heading }}</h2>
+    <dl class="glance-row">
+    {%- for g in home.glance.items %}
+      <div><dt>{{ g.label }}</dt><dd>{{ g.value | fill({ titles: catalog.titles, people: (catalog.people | roundDown(10)), languages: catalog.languages }) }}</dd></div>
+    {%- endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="band white" aria-labelledby="h-conv">
+  <div class="wrap">
+    <div class="band-head"><div><p class="kicker">{{ home.conversation.kicker }}</p><h2 id="h-conv">{{ home.conversation.heading }}</h2><p class="band-note">{{ home.conversation.text }}</p></div><div class="head-links"><a class="textlink" href="/media/">{{ home.conversation.more }} →</a><a class="textlink" href="/radio/">{{ home.conversation.radio }} →</a></div></div>
     <div class="videos">
-    {%- for v in videos.items %}
+    {%- for v in videos.items | limit(3) %}
       <figure class="video">
         <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="{{ v.title }}" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div>
-        <figcaption><strong>{{ v.title }}</strong>{% if v.note %}<span>{{ v.note }}</span>{% endif %}</figcaption>
+        <figcaption><strong>{{ v.title }}</strong>{% if v.note %}<span>{{ v.note }}</span>{% endif %}{% if v.book and cat.bySlug[v.book] %}<a class="textlink" href="/books/{{ v.book }}/">See the book →</a>{% endif %}</figcaption>
       </figure>
     {%- endfor %}
     </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap two-col">
-    <img src="/images/header.jpg" alt="Driftwood on a beach, En Route's motto: Make the time" width="1920" height="900" loading="lazy">
-    <div>
-      <p class="kicker">WCAT Radio and TV</p>
-      <h2>Over a hundred programs. Thousands of episodes.</h2>
-      <p>Since 2016 En Route's authors have had a second home on WCAT Radio, a Catholic internet radio station with more than a hundred programs and thousands of podcast episodes, and on WCAT TV. Publish with us and your book gets heard as well as read.</p>
-      <div class="hero-actions"><a class="btn" href="/radio/">About WCAT</a><a class="btn ghost" href="{{ site.wcat }}">Listen now</a></div>
-    </div>
+<section class="band paths-band" aria-label="For authors and institutions">
+  <div class="wrap paths">
+  {%- for p in home.paths %}
+    <a class="path" href="{{ p.url }}"><span class="kicker">{{ p.kicker }}</span><h2>{{ p.heading }}</h2><p>{{ p.text }}</p><span class="textlink">{{ p.label }} →</span></a>
+  {%- endfor %}
   </div>
 </section>
 
-<section class="band white">
+<section class="band paper-2 news-band" aria-labelledby="h-news">
   <div class="wrap two-col">
     <div>
-      <p class="kicker">Faith and science</p>
-      <h2>ITEST: where theology meets the lab.</h2>
-      <p>The Institute for Theological Encounter with Science and Technology is an association of theologians, scientists, clergy, and teachers committed to a Catholic world view in which faith and science collaborate in exploring the truth. Begun in 1966 by Fr. Robert Brungs, SJ, a physicist, and Dr. John Matschiner, a biochemist, and now directed by Sebastian Mahfood, ITEST publishes a quarterly journal, runs a webinar series on WCAT Radio, and produces Creation Lens, a faith-and-science program for elementary schools. En Route publishes its books.</p>
-      <div class="hero-actions"><a class="btn" href="https://faithscience.org/">Visit ITEST</a><a class="btn ghost" href="https://wcatradio.com/itest/">ITEST webinars</a></div>
+      <h2 id="h-news">{{ home.newsletter.heading }}</h2>
+      <p class="lede">{{ home.newsletter.text }}</p>
     </div>
-    <div class="facts">
-      <h3 style="margin-top:0">ITEST in brief</h3>
-      <dl>
-        <dt>Founded</dt><dd>1966 (incorporated 1968), St. Louis</dd>
-        <dt>Director</dt><dd>Sebastian Mahfood, OP</dd>
-        <dt>Journal</dt><dd>The quarterly ITEST Bulletin</dd>
-        <dt>Webinars</dt><dd>Series running since November 2019</dd>
-        <dt>For schools</dt><dd>Creation Lens: Exploring the World, Discovering God</dd>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="band white">
-  <div class="wrap">
-    <div class="band-head"><h2>Recognition</h2></div>
-    <div class="recog-cards">
-      <div><img class="recog-logo" src="/images/logo-acp.png" alt="Association of Catholic Publishers" loading="lazy"><p class="kicker">Member</p><h3>Association of Catholic Publishers</h3><p>The trade association of Catholic publishing houses in North America.</p></div>
-      <div><svg class="recog-logo seal" viewBox="0 0 120 120" role="img" aria-label="2019 St. Louis Award, Publisher"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="1"/><text x="60" y="54" text-anchor="middle" font-family="Crimson Pro, Georgia, serif" font-size="34" font-weight="600" fill="currentColor">2019</text><text x="60" y="72" text-anchor="middle" font-family="Karla, sans-serif" font-size="9" letter-spacing="1.5" fill="currentColor">ST. LOUIS AWARD</text><text x="60" y="86" text-anchor="middle" font-family="Karla, sans-serif" font-size="9" letter-spacing="2" fill="currentColor">PUBLISHER</text></svg><p class="kicker">2019</p><h3>St. Louis Award, Publisher</h3><p>Named St. Louis's publisher of the year.</p></div>
-      <div><svg class="recog-logo quote" viewBox="0 0 120 120" role="img" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><text x="60" y="130" text-anchor="middle" font-family="Crimson Pro, Georgia, serif" font-size="100" font-weight="600" fill="currentColor">&#8220;</text></svg><p class="kicker">Recognized by</p><h3>American Academy of Distance Learning</h3><p>Honored alongside St. Augustine's Press for its steadfast commitment to serious Catholic and Western thought.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band paper-2">
-  <div class="wrap two-col">
-    <div>
-      <h2>Join the mailing list.</h2>
-      <p>New books, author news, and the occasional event. Nothing more.</p>
-    </div>
-    <form class="form" action="https://enroutebooksandmedia.us17.list-manage.com/subscribe/post?u=d20c088b919959327cd23b128&amp;id=91e11833c4&amp;f_id=005edfe3f0" method="post" target="_blank" style="grid-template-columns:1fr 1fr">
+    <form class="form news" action="https://enroutebooksandmedia.us17.list-manage.com/subscribe/post?u=d20c088b919959327cd23b128&amp;id=91e11833c4&amp;f_id=005edfe3f0" method="post" target="_blank">
       <input type="text" name="b_d20c088b919959327cd23b128_91e11833c4" tabindex="-1" value="" style="position:absolute;left:-5000px" aria-hidden="true">
-      <label>First name <input type="text" name="FNAME"></label>
-      <label>Last name <input type="text" name="LNAME"></label>
-      <label style="grid-column:1/-1">Email <input type="email" name="EMAIL" required></label>
+      <label>First name <input type="text" name="FNAME" autocomplete="given-name"></label>
+      <label>Last name <input type="text" name="LNAME" autocomplete="family-name"></label>
+      <label class="full">Email <input type="email" name="EMAIL" required autocomplete="email"></label>
       <button class="btn brass" type="submit">Subscribe</button>
     </form>
   </div>

@@ -1,20 +1,20 @@
 {
- "intro": "Books our readers keep coming back to, and the ones the house is proudest of.",
+ "intro": "Selected from across our catalog.",
  "featured": [
   "tohisface",
+  "culture",
+  "seatofwisdom",
+  "afraidofnothing",
+  "lauraslocker",
+  "thealtarofgod",
+  "truemyth",
+  "everdeepeningascent",
   "challengetothechurch",
-  "altaragainstaltar",
-  "divinemosaic",
-  "faithincrisis",
-  "doesgodexist",
-  "memorize-the-mass",
-  "medjugorje",
+  "aiandthecatholicperspective",
+  "defiantshepherds",
+  "thelongingheart",
   "findingflannery",
-  "sacredbraille",
-  "childrenofthechapel",
-  "lucherium",
-  "everywhen",
-  "spiritualhusbands"
+  "divinemosaic"
  ],
  "awards": [
   {
@@ -64,6 +64,10 @@
   {
    "slug": "wiseguy",
    "award": "Third Place, Cover Art, Catholic Book Awards 2020"
+  },
+  {
+   "slug": "sacredheart",
+   "award": "Bronze Medal, Family Life, Catholic Media Association"
   }
  ]
 }

@@ -2,18 +2,48 @@
 layout: base.njk
 title: Contact
 permalink: /contact/
+description: "Write to En Route Books and Media about a manuscript, an order, review copies, rights, or WCAT Radio."
+crumbs: [{ name: "Contact", url: "/contact/" }]
 ---
-<div class="wrap page-head"><h1>Contact</h1><p class="lede">Manuscripts, orders, rights, radio. Everything reaches Sebastian.</p></div>
-<section class="band" style="padding-top:1.5rem">
+<div class="wrap page-head"><h1>Contact</h1><p class="lede">Manuscripts, orders, review copies, rights, radio. Everything reaches Sebastian.</p></div>
+<section class="band">
   <div class="wrap two-col top">
-    <form class="form" action="https://formsubmit.co/{{ site.email }}" method="POST">
-      <input type="hidden" name="_subject" value="Message from enroutebooksandmedia.com">
-      <label>Name <input type="text" name="name" required></label>
-      <label>Email <input type="email" name="email" required></label>
-      <label>About <select name="topic"><option>A manuscript</option><option>A wholesale or bulk order</option><option>An existing order</option><option>WCAT Radio</option><option>Rights and permissions</option><option>Something else</option></select></label>
-      <label>Message <textarea name="message" rows="6" required></textarea></label>
-      <button class="btn" type="submit">Send</button>
+    {%- if site.web3formsKey %}
+    <form class="form contact-form" action="https://api.web3forms.com/submit" method="POST" data-contact>
+      <input type="hidden" name="access_key" value="{{ site.web3formsKey }}">
+      <input type="hidden" name="subject" value="Message from the En Route website">
+      <input type="hidden" name="from_name" value="En Route website">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
+    {%- else %}
+    <form class="form contact-form" action="mailto:{{ site.email }}" method="post" enctype="text/plain" data-contact data-mailto="{{ site.email }}">
+    {%- endif %}
+      <label>Name <input type="text" name="name" required autocomplete="name"></label>
+      <label>Email <input type="email" name="email" required autocomplete="email"></label>
+      <label>About <select name="topic">
+        <option value="manuscript">A manuscript</option>
+        <option value="order">A wholesale or bulk order</option>
+        <option value="existing">An existing order</option>
+        <option value="review">A review copy or course adoption</option>
+        <option value="radio">WCAT Radio</option>
+        <option value="rights">Rights and permissions</option>
+        <option value="other">Something else</option>
+      </select></label>
+      <label>Message <textarea name="message" rows="7" required></textarea></label>
+      <button class="btn" type="submit">{% if site.web3formsKey %}Send{% else %}Open in my email app{% endif %}</button>
+      {%- if not site.web3formsKey %}<p class="form-note">This opens your email app with the message ready to send to {{ site.email }}.</p>{% endif %}
     </form>
-    <div class="facts"><dl><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd><dt>Phone</dt><dd>{{ site.phone }}</dd><dt>Based</dt><dd>{{ site.city }}</dd><dt>Radio</dt><dd><a href="{{ site.wcat }}">wcatradio.com</a></dd></dl></div>
+    <div class="contact-side">
+      <div class="facts"><dl>
+        <dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+        <dt>Phone</dt><dd><a href="tel:{{ site.phone | replace('-', '') }}">{{ site.phone }}</a></dd>
+        <dt>Based</dt><dd>{{ site.city }}</dd>
+        <dt>Radio</dt><dd><a href="{{ site.wcat }}" rel="noopener">wcatradio.com</a></dd>
+      </dl></div>
+      <ul class="res-list quick">
+        <li><a href="/submissions/"><strong>Submitting a manuscript?</strong><span>What to send and what to expect.</span></a></li>
+        <li><a href="/institutions/"><strong>Ordering for a store, parish, or school?</strong><span>Discounts and shipping rates.</span></a></li>
+        <li><a href="/institutions/#seminary"><strong>The Seminary Partnership</strong><span>Books and broadcast for seminaries.</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>

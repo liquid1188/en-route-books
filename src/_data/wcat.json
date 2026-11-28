@@ -1,5 +1,5 @@
 {
- "intro": "En Route's broadcast partner since 2016: a Catholic internet radio station with more than eighty programs and thousands of podcast episodes, and WCAT TV on YouTube. Authors come on to talk about their books; regular hosts run programs on theology, apologetics, family life, and the spiritual journey; and everything stays in the archive.",
+ "intro": "En Route’s broadcast partner since 2016. WCAT Radio is a Catholic internet radio station with more than a hundred programs and thousands of podcast episodes, and WCAT TV carries its video on YouTube. Authors come on to talk about their books, regular hosts run programs on theology, apologetics, family life, and the spiritual journey, and everything stays in the archive.",
  "shows": [
   {
    "title": "Addiction and the Family – A National Association for Children of Addiction Massive Open Online Course",
@@ -355,7 +355,7 @@
    "title": "I Thought You’d Like to Know",
    "path": "/ithoughtyoudliketoknow/",
    "url": "https://wcatradio.com/ithoughtyoudliketoknow/",
-   "desc": "WCAT's founding program, created by Bob Olson in October 2016 to interview interesting people who have a message for you. Sebastian Mahfood is among its regular hosts.",
+   "desc": "WCAT’s founding program, created by Bob Olson in October 2016 to interview interesting people who have a message for you. Sebastian Mahfood is among its regular hosts.",
    "kind": "program",
    "host": "Bob Olson, Pat Flynn, Sebastian Mahfood and others",
    "sebastian": true,
@@ -755,7 +755,7 @@
    "title": "The Voice of Hope (Sauti ya Matumaini), Tabora",
    "path": "/voiceofhope/",
    "url": "https://wcatradio.com/voiceofhope/",
-   "desc": "Peter Kahama's English and Swahili program from Tabora, Tanzania, on living the faith in East Africa.",
+   "desc": "Peter Kahama’s English and Swahili program from Tabora, Tanzania, on living the faith in East Africa.",
    "kind": "program",
    "host": "E. Peter Kahama",
    "featured": true,

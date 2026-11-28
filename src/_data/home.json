@@ -1,0 +1,211 @@
+{
+ "hero": {
+  "kicker": "A Catholic publishing house · St. Louis · Since 2014",
+  "heading": "Make the time.",
+  "lede": "Independent Catholic publishing in theology, philosophy, spirituality, and literature.",
+  "primary": {
+   "label": "Explore our books",
+   "url": "/books/"
+  },
+  "secondary": {
+   "label": "Discover En Route",
+   "url": "/about/"
+  }
+ },
+ "noteworthy": {
+  "heading": "New and noteworthy",
+  "more": "All new releases"
+ },
+ "catalog": {
+  "heading": "Explore the catalog",
+  "note": "Six ways in. Each opens the catalog already filtered.",
+  "shelfLabel": "From the backlist",
+  "shelfHint": "A different shelf every visit. Pick a spine."
+ },
+ "shelves": [
+  {
+   "name": "Theology and Philosophy",
+   "subjects": [
+    "Faith and Morals",
+    "Philosophy",
+    "Practical Theology",
+    "Why Be Catholic?"
+   ]
+  },
+  {
+   "name": "Faith and Spirituality",
+   "subjects": [
+    "Spirituality",
+    "Mary, Our Blessed Mother"
+   ]
+  },
+  {
+   "name": "Literature and Fiction",
+   "subjects": [
+    "Literary Works",
+    "Poetry",
+    "Young Adult Fiction"
+   ]
+  },
+  {
+   "name": "Science and Culture",
+   "subjects": [
+    "Faith and Science",
+    "Business and Education"
+   ]
+  },
+  {
+   "name": "Children and Families",
+   "subjects": [
+    "Children’s Books"
+   ]
+  },
+  {
+   "name": "Biography and Memoir",
+   "subjects": [
+    "Biography and Memoirs"
+   ]
+  }
+ ],
+ "feature": {
+  "kicker": "Reading list",
+  "heading": "Exploring the relationship between faith and science.",
+  "text": "From cosmology and quantum physics to artificial intelligence, a shelf of books on what science can and cannot tell us. En Route also publishes the books of ITEST, the Institute for Theological Encounter with Science and Technology.",
+  "collection": "faith-science-and-the-cosmos",
+  "cta": "See the reading list",
+  "secondary": {
+   "label": "About ITEST",
+   "url": "/about/#itest"
+  }
+ },
+ "also": [
+  {
+   "kicker": "Introducing",
+   "title": "Mater Ecclesiae: Mother of the Church",
+   "text": "By Joseph P. Michael. The first volume of Apologia Pro Sancta Maria.",
+   "url": "/books/motherofthechurch/"
+  },
+  {
+   "kicker": "Author collection",
+   "title": "The Works of Frits Albers",
+   "text": "Nine stand-alone books and four volumes of selected works.",
+   "url": "/authors/frits-albers/"
+  },
+  {
+   "kicker": "Author collection",
+   "title": "The Writings of Dr. Donald G. Boland",
+   "text": "Twelve books on the philosophy of St. Thomas Aquinas.",
+   "url": "/authors/donald-boland/"
+  }
+ ],
+ "authors": {
+  "heading": "Selected authors",
+  "more": "All authors",
+  "people": [
+   {
+    "slug": "ronda-chervin",
+    "line": "Co-founder of En Route. Philosopher, convert, and author of dozens of books on the spiritual life."
+   },
+   {
+    "slug": "dennis-billy",
+    "line": "Redemptorist priest and professor emeritus of the Alphonsian Academy in Rome."
+   },
+   {
+    "slug": "yves-congar",
+    "line": "Dominican theologian of the Second Vatican Council (1904–1995)."
+   },
+   {
+    "slug": "james-likoudis",
+    "line": "Convert from Greek Orthodoxy and Catholic apologist."
+   },
+   {
+    "slug": "mortimer-adler",
+    "line": "American philosopher and educator in the Aristotelian and Thomistic traditions (1902–2001)."
+   },
+   {
+    "slug": "matt-fradd",
+    "line": "Creator and host of the Pints With Aquinas podcast."
+   },
+   {
+    "slug": "james-keating",
+    "line": "Professor of Spiritual Theology at Kenrick-Glennon Seminary in St. Louis."
+   },
+   {
+    "slug": "donald-boland",
+    "line": "Sydney lawyer and philosopher, a founding member of the Centre for Catholic Studies."
+   },
+   {
+    "slug": "peter-redpath",
+    "line": "Retired professor of philosophy at St. John’s University, New York."
+   },
+   {
+    "slug": "gerard-verschuuren",
+    "line": "Human geneticist with a doctorate in the philosophy of science."
+   },
+   {
+    "slug": "francis-etheredge",
+    "line": "Freelance writer and speaker."
+   },
+   {
+    "slug": "mary-kloska",
+    "line": "From Elkhart, Indiana. Spent almost twenty years in the missions serving the poor."
+   }
+  ]
+ },
+ "awards": {
+  "heading": "Award-winning books",
+  "more": "All awards"
+ },
+ "glance": {
+  "heading": "En Route at a glance",
+  "items": [
+   {
+    "value": "{titles}",
+    "label": "titles in the catalog"
+   },
+   {
+    "value": "2014",
+    "label": "founded in St. Louis"
+   },
+   {
+    "value": "{people}",
+    "label": "authors, editors, and illustrators"
+   },
+   {
+    "value": "{languages}",
+    "label": "languages"
+   },
+   {
+    "value": "100+",
+    "label": "programs on WCAT Radio"
+   }
+  ]
+ },
+ "conversation": {
+  "kicker": "WCAT Radio and TV",
+  "heading": "In conversation",
+  "text": "WCAT Radio has been En Route’s broadcast partner since 2016. Author interviews sit beside the books they are about.",
+  "more": "All conversations",
+  "radio": "About WCAT Radio"
+ },
+ "paths": [
+  {
+   "kicker": "For authors",
+   "heading": "Publish with En Route",
+   "text": "En Route is a traditional publisher and assumes the cost of preparing your book. See what we look for and how a manuscript becomes a book.",
+   "label": "Submissions",
+   "url": "/submissions/"
+  },
+  {
+   "kicker": "For institutions",
+   "heading": "Bookstores, parishes, seminaries, and schools",
+   "text": "Wholesale discounts on orders of any size, drop shipping, and the Seminary Partnership.",
+   "label": "Institutional orders",
+   "url": "/institutions/"
+  }
+ ],
+ "newsletter": {
+  "heading": "Hear about new titles.",
+  "text": "New releases, author conversations, and news from En Route."
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "items": [
+  {
+   "slug": "apologia-pro-sancta-maria",
+   "name": "Apologia Pro Sancta Maria",
+   "by": "Joseph P. Michael, Th.D.",
+   "books": [
+    "motherofthechurch",
+    "sacramentsofcharity",
+    "motherofthecityofgod"
+   ]
+  },
+  {
+   "slug": "your-faith-has-saved-you",
+   "name": "Your Faith Has Saved You",
+   "by": "Rev. John P. Cush, STD",
+   "note": "Homilies for the three liturgical years.",
+   "books": [
+    "yourfaithhassavedyou-yeara",
+    "yourfaithhassavedyou-yearb",
+    "yourfaithhassavedyou-yearc"
+   ]
+  },
+  {
+   "slug": "a-not-so-elementary-christian-metaphysics",
+   "name": "A Not-So-Elementary Christian Metaphysics",
+   "by": "Dr. Peter Redpath",
+   "books": [
+    "nsecmvol1",
+    "nsecmvol2"
+   ]
+  },
+  {
+   "slug": "leadership-a-journey-toward-world-peace",
+   "name": "Leadership: A Journey toward World Peace",
+   "by": "Juan Pablo Stegmann, Ph.D.",
+   "note": "Four volumes, also published in Spanish.",
+   "books": [
+    "leadership-vol1",
+    "leadership-vol2",
+    "leadership-vol3",
+    "leadership-vol4",
+    "liderazgo-vol-1",
+    "liderazgo-vol-2",
+    "liderazgo-vol-3",
+    "liderazgo-vol-4"
+   ]
+  },
+  {
+   "slug": "a-new-capstone-for-decision-making",
+   "name": "A New Capstone for Decision Making",
+   "by": "Juan Pablo Stegmann, Ph.D.",
+   "note": "Two volumes, also published in Spanish.",
+   "books": [
+    "anewcapstonevol1",
+    "anewcapstonevol2",
+    "unnuevocapstonevol1",
+    "unnuevocapstonevol2"
+   ]
+  },
+  {
+   "slug": "the-art-of-accompaniment",
+   "name": "The Art of Accompaniment",
+   "by": "Sister Marysia Weber, RSM",
+   "books": [
+    "artofaccompaniment",
+    "practicalsteps"
+   ]
+  },
+  {
+   "slug": "life-in-the-holy-spirit",
+   "name": "Life in the Holy Spirit",
+   "by": "Terry Modica",
+   "note": "Three video books.",
+   "books": [
+    "howtohear",
+    "livinginthepower",
+    "howtopray"
+   ]
+  },
+  {
+   "slug": "jesus-rising",
+   "name": "Jesus Rising",
+   "by": "Zach Engelbert",
+   "books": [
+    "jesusrisingvol1",
+    "jesusrisingvol2"
+   ]
+  },
+  {
+   "slug": "ransom-shadow-of-an-empire",
+   "name": "Ransom: Shadow of an Empire",
+   "by": "Thérèse Judeana",
+   "books": [
+    "crossofsecrets",
+    "trialbytime",
+    "shardsofcrystal"
+   ]
+  },
+  {
+   "slug": "haymarket-town",
+   "name": "Haymarket Town",
+   "by": "Albert E. Stimac",
+   "books": [
+    "haymarkettownv1",
+    "haymarkettownv2"
+   ]
+  },
+  {
+   "slug": "the-three-miracle-cats",
+   "name": "The Three Miracle Cats",
+   "by": "Danielle Catherine Mesa",
+   "books": [
+    "ichigosstory",
+    "kikyosstory",
+    "namisstory",
+    "worldtradecenter"
+   ]
+  },
+  {
+   "slug": "jimmathys-odyssey",
+   "name": "Jimmathy’s Odyssey",
+   "books": [
+    "jimmathysodyssey",
+    "jimmathysodyssey2",
+    "jimmathysodyssey3"
+   ]
+  },
+  {
+   "slug": "today-i",
+   "name": "The Today books",
+   "by": "Dianne Ahern",
+   "note": "Keepsake books for the sacraments and family milestones.",
+   "books": [
+    "baptized",
+    "firstreconciliation",
+    "firstcommunion",
+    "engaged",
+    "passedaway"
+   ]
+  },
+  {
+   "slug": "sister-philomena",
+   "name": "The Sister Philomena books",
+   "by": "Dianne Ahern",
+   "books": [
+    "lostinpeterstomb",
+    "breakinatthebasilica",
+    "curseofthecoins",
+    "secretsofsiena"
+   ],
+   "note": "Mystery adventures that tell the stories of the saints."
+  },
+  {
+   "slug": "a-dear-friend",
+   "name": "A Dear Friend",
+   "by": "Daniel Mahoney",
+   "books": [
+    "adearfriendvol1",
+    "adearfriendvol2"
+   ]
+  },
+  {
+   "slug": "a-look-at-life",
+   "name": "A Look at Life: Poetry for Reflection",
+   "by": "Belinda Terro Mooney",
+   "books": [
+    "alookatlife",
+    "alookatlifevol2"
+   ]
+  },
+  {
+   "slug": "seminary-journal",
+   "name": "Seminary Journal",
+   "books": [
+    "seminaryjournalspring2023",
+    "seminaryjournalspring2025"
+   ]
+  }
+ ]
+}

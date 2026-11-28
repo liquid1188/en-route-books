@@ -1,3 +1,6 @@
 node_modules
 _site
 shot.mjs
+scripts/catalog-sync/work/
+__pycache__/
+itest*.mjs

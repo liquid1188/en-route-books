@@ -1,0 +1,54 @@
+---
+layout: base.njk
+title: In conversation
+permalink: /media/
+description: "Author interviews and book conversations from En Route and WCAT Radio and TV, each beside the book it is about."
+crumbs: [{ name: "In conversation", url: "/media/" }]
+---
+{%- set withVideo = [] %}{% for b in cat.withMedia %}{% if (b.videos | ytOnly).length and withVideo.length < 24 %}{% set withVideo = (withVideo.push(b), withVideo) %}{% endif %}{% endfor %}
+{%- set withAudio = [] %}{% for b in cat.withMedia %}{% if b.audio.length and withAudio.length < 24 %}{% set withAudio = (withAudio.push(b), withAudio) %}{% endif %}{% endfor %}
+<div class="wrap page-head"><p class="kicker">WCAT Radio and TV</p><h1>In conversation</h1><p class="lede">{{ catalog.withInterviews }} En Route titles come with an interview, a talk, or a reading. Each one sits on its book’s page, beside the book it is about.</p></div>
+<section class="band" id="featured">
+  <div class="wrap">
+    <div class="videos">
+    {%- for v in videos.items | limit(3) %}
+      <figure class="video">
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="{{ v.title }}" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div>
+        <figcaption><strong>{{ v.title }}</strong>{% if v.note %}<span>{{ v.note }}</span>{% endif %}{% if v.book and cat.bySlug[v.book] %}<a class="textlink" href="/books/{{ v.book }}/">See the book →</a>{% endif %}</figcaption>
+      </figure>
+    {%- endfor %}
+    </div>
+  </div>
+</section>
+<section class="band white">
+  <div class="wrap media-cols">
+    <div id="watch">
+      <div class="band-head"><div><h2>Watch</h2><p class="band-note">The newest books with video.</p></div></div>
+      <ul class="listen-list">
+      {%- for b in withVideo %}{% set n = (b.videos | ytOnly).length %}
+        <li><a href="/books/{{ b.slug }}/#conversation"><span class="ll-cover"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %}>{% if b.cover %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endif %}</span><span><strong>{{ b.title }}</strong><em>{{ b.author }}</em><small>{{ n }} video{% if n != 1 %}s{% endif %}</small></span></a></li>
+      {%- endfor %}
+      </ul>
+    </div>
+    <div id="listen">
+      <div class="band-head"><div><h2>Listen</h2><p class="band-note">The newest books with a radio interview or podcast episode.</p></div></div>
+      <ul class="listen-list">
+      {%- for b in withAudio %}
+        <li><a href="/books/{{ b.slug }}/#conversation"><span class="ll-cover"{% if b.tone %} style="--tone:{{ b.tone }}"{% endif %}>{% if b.cover %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endif %}</span><span><strong>{{ b.title }}</strong><em>{{ b.author }}</em><small>{{ b.audio.length }} recording{% if b.audio.length != 1 %}s{% endif %}</small></span></a></li>
+      {%- endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap"><p class="caption"><a class="textlink" href="/books/?more=media">Every book with an interview, in the catalog →</a></p></div>
+</section>
+<section class="band harbor">
+  <div class="wrap two-col">
+    <div>
+      <p class="kicker">WCAT Radio and TV</p>
+      <h2>More than a hundred programs. Thousands of episodes.</h2>
+      <p>WCAT Radio, a Catholic internet radio station, has been En Route’s broadcast partner since 2016. Every author does at least one interview there.</p>
+      <div class="hero-actions"><a class="btn brass" href="/radio/">About WCAT Radio</a><a class="btn ghost" href="{{ site.wcat }}" rel="noopener">Listen at wcatradio.com</a></div>
+    </div>
+    <img src="/images/header.jpg" alt="Driftwood and an open book on a beach, with En Route’s motto, Make the time" width="1920" height="900" loading="lazy">
+  </div>
+</section>

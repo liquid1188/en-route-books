@@ -1,0 +1,37 @@
+---
+layout: base.njk
+title: Your reading list
+permalink: /list/
+description: "Books you have saved while browsing the En Route catalog."
+noindex: true
+---
+<div class="wrap page-head"><p class="kicker">Saved on this device</p><h1>Your reading list</h1><p class="lede">Save books as you browse, then come back to buy them, share the list, or send it to En Route as an order.</p></div>
+<section class="band">
+  <div class="wrap list-page" data-list-page data-email="{{ site.email }}" data-rates="{{ institutions.shipping | pairs("books", "price") | dump }}">
+    <div class="list-main">
+      <ul class="saved" data-list-items aria-live="polite"></ul>
+      <div class="list-empty" data-list-empty hidden>
+        <h2>Nothing saved yet.</h2>
+        <p>Open any book and choose “Save to my list.” The list stays on this device, with no account needed.</p>
+        <div class="hero-actions"><a class="btn" href="/books/">Browse the catalog</a><a class="btn ghost" href="/collections/">Start from a reading list</a></div>
+      </div>
+      <noscript><p>Your reading list needs JavaScript. You can still <a href="/books/">browse the catalog</a>.</p></noscript>
+    </div>
+    <aside class="list-side" data-list-side hidden>
+      <div class="side-card">
+        <h2 class="h3">Your list</h2>
+        <dl class="list-totals">
+          <div><dt>Titles</dt><dd data-list-titles>0</dd></div>
+          <div><dt>Copies</dt><dd data-list-copies>0</dd></div>
+          <div><dt>Shipping to one address</dt><dd data-list-ship>$0</dd></div>
+        </dl>
+        <p class="small">Shipping is En Route’s direct-order rate for this many copies to one address in the United States. <a href="/institutions/#order">Rates and discounts</a>.</p>
+        <a class="btn block" href="#" data-list-order>Draft an order email</a>
+        <button class="btn ghost block" type="button" data-list-copy>Copy the list</button>
+        <button class="btn ghost block" type="button" data-list-share>Share the list</button>
+        <button class="textlink as-link" type="button" data-list-clear>Clear the list</button>
+      </div>
+      <p class="small">Ordering one copy for yourself? Each book’s page links to Amazon, Barnes &amp; Noble, and the other stores that carry it.</p>
+    </aside>
+  </div>
+</section>

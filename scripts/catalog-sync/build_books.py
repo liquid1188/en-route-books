@@ -1,0 +1,270 @@
+"""Step 4. Turn parsed posts into book records: titles, contributors, formats and prices, sections, media. Applies overrides.json."""
+import pickle, json, re, html, collections, os, sys
+from erparse import *
+from erbook import build_praise, unwrap_all, fix_tags, AWARD_RX, SEAL_RX, JUNK_IMG
+from erfinal import *
+
+from paths import REPO, here
+raw = pickle.load(open("parsed1.pkl", "rb"))
+media = json.load(open("raw/media.json"))
+midx = build_media_index(media)
+old_books = {}        # the first draft once filled in missing authors; overrides.json covers those now
+featured = json.load(open(f"{REPO}/src/_data/featured.json"))
+curated_awards = {a["slug"]: a["award"] for a in featured["awards"]}
+
+# Posts that are not books (hub pages, courses, author landing pages)
+import datetime
+RECENT = (datetime.date.today() - datetime.timedelta(days=150)).isoformat()
+OV = json.load(open(here("overrides.json")))
+NOT_BOOKS = set(OV["skip"])
+
+
+def split_title(t):
+    t = squash(t)
+    m = re.match(r"^(.{2,}?[^\s])\s*:\s+(.+)$", t)
+    if m and len(m.group(1)) >= 3:
+        return m.group(1), m.group(2)
+    m = re.match(r"^(.{6,}?)\s+[–—]\s+(.{6,})$", t)
+    if m:
+        return m.group(1), m.group(2)
+    return t, ""
+
+
+from build_common import render_blocks
+
+
+def tidy_review_links(h):
+    """'… Click here to read.' with a link labelled 'here' -> '… <a>Read the review</a>'"""
+    return h
+
+
+books = []; skipped = []
+for slug, r in raw.items():
+    if slug in NOT_BOOKS:
+        skipped.append(slug); continue
+    old = old_books.get(slug)
+    ov = OV["books"].get(slug, {})
+    b = {"slug": ov.get("slug", slug), "wpSlug": slug, "wpId": r["wpId"], "url": r["url"], "added": r["added"], "updated": r["updated"]}
+    full = ov.get("title") or r["title"]
+    # author stuck in the title?
+    byline = ov.get("byline") or r["byline"]
+    if not byline:
+        m = re.match(r"^(.{4,}?)\s+(by|por)\s+((?:Fr\.|Dr\.|Sr\.|Rev\.|Deacon|Bishop|Msgr\.)?\s*[A-Z][^:]{3,70})$", full)
+        if m:
+            full, byline = m.group(1), f"{m.group(2)} {m.group(3)}"
+    if not byline:
+        m = re.match(r"^(.*?)(?:,)?\s+((?:authored by|by|ed\. by|edited by|Ed\. by|por|written by)\s+.+)$", r["wpTitle"])
+        if m and len(m.group(1)) > 3:
+            byline = m.group(2)
+    contribs = parse_byline(byline)
+    # "Title by Author" where the author is already in the byline
+    for n, _r in contribs[:1]:
+        m = re.match(r"^(.{4,}?),?\s+(?:by|por)\s+" + re.escape(n.split(",")[0]) + r".{0,12}$", full)
+        if m and not ov.get("title"):
+            full = m.group(1)
+    if not contribs and old and old.get("author") and not re.search(r"(?i)\bby\b|collection|workshop", old["author"]):
+        contribs = parse_byline("by " + old["author"]); b["_authorFromOld"] = True
+    b["fullTitle"] = full
+    b["title"], b["subtitle"] = split_title(full)
+    if ov.get("subtitle"):
+        b["title"], b["subtitle"] = full, ov["subtitle"]
+        full = b["fullTitle"] = full
+    b["byline"] = byline
+    b["_contribs"] = contribs
+    subj = ov.get("subjects") or [s for s in r["subjects"] if s not in ("Uncategorized", "Catholic Special Interests")]
+    b["groups"] = [s for s in subj if s in OV["subjectMoves"]]
+    b["subjects"] = []
+    for s in subj:
+        s2 = OV["subjectMoves"].get(s, s)
+        if s2 not in b["subjects"]:
+            b["subjects"].append(s2)
+    b["cover"] = None if ov.get("cover") is False else cover_record(r["_cover"], media, midx)   # "cover": false = the page's first image is not a cover
+    # ---- description ----
+    desc = [d for d in r["desc"] if plain(d["h"]) and plain(d["h"]).lower() not in (full.lower(), byline.lower(), "testimonials")]
+    for s in r["_sections"]:
+        if s["kind"] == "desc":
+            desc += s["blocks"]
+    first = plain(desc[0]["h"]) if desc else ""
+    epi = bool(desc) and len(desc) >= 2 and len(first) < 300 and bool(re.match(r"^[“\"«]", first)) and not desc[0].get("li")
+    b["desc"] = render_blocks(desc, epigraph=epi)
+    body = [plain(d["h"]) for d in desc[(1 if epi else 0):] if len(plain(d["h"])) > 40]
+    blurb = body[0] if body else (first or "")
+    if len(blurb) > 230:
+        cut = blurb[:230]; cut = cut[:cut.rfind(" ")] if " " in cut else cut
+        blurb = cut.rstrip(" ,;:–—-") + "…"
+    b["blurb"] = blurb
+    alltext = " ".join(plain(d["h"]) for d in desc)
+    b["lang"] = ov.get("lang") or (detect_lang(alltext) if alltext else "en")
+    b["_descRaw"] = b["desc"]
+    if ov.get("dropDesc"):
+        b["desc"] = ""; b["blurb"] = ""
+    # ---- formats ----
+    prices, price_items = parse_prices(r["priceLine"]) if r["priceLine"] else ({}, [])
+    fmts = []; seen = set()
+    flabels = ov.get("formatLabels", {})
+    for f in r["_formats"]:
+        if not f["url"]:
+            continue
+        k = (f["type"], f["url"].rstrip("/"))
+        if k in seen:
+            continue
+        seen.add(k)
+        lab = format_label(f["type"], f["url"], f["raw"])
+        item = {"type": f["type"], "label": lab, "url": f["url"], "store": f["store"]}
+        if f["region"] and f["region"] != "US":
+            item["region"] = f["region"]
+        if f["type"] in prices and not item.get("region"):
+            item["price"] = prices[f["type"]]
+        if f["type"] == "preorder":
+            raw = squash(f["raw"])
+            item["note"] = (raw[:1].upper() + raw[1:].lower().replace("barnes & noble", "Barnes & Noble").replace("amazon", "Amazon")) if len(raw) < 80 else ""
+        else:
+            q = qualifier(f["raw"], f["type"])
+            if q:
+                item["note"] = q
+                if f["type"] == "free":
+                    item["_q"] = q
+        for kk, vv in flabels.items():
+            if kk in f["url"]:
+                item["label"] = vv
+        fmts.append(item)
+    if not fmts:
+        # no purchase buttons: look for retail links in the description that are plainly "buy this book" links
+        tkey = re.sub(r"[^a-z0-9]+", "", full.lower())[:18]
+        for m in re.finditer(r'<a href="([^"]+)"[^>]*>(.*?)</a>', b["_descRaw"]):
+            url, lab = html.unescape(m.group(1)), plain(m.group(2))
+            if not re.search(r"amazon\.|amzn\.|a\.co/|barnesandnoble|audible\.|lulu\.com|pothi\.com", url, re.I):
+                continue
+            lk = re.sub(r"[^a-z0-9]+", "", lab.lower())
+            generic = re.search(r"(?i)\b(order|buy|purchase|click here|here|amazon|kindle|paperback|hardback|hardcover|e-?book|get (it|your))\b|訂購|订购|购买|平裝|平装|電子書|电子书", lab)
+            if not (generic or (tkey and lk.startswith(tkey[:12]))):
+                continue
+            typ = "ebook" if re.search(r"(?i)e-?book|kindle|電子書|电子书", lab + " " + url) else ("paperback" if re.search(r"(?i)paperback|平裝|平装", lab) else ("audiobook" if "audible" in url else "buy"))
+            if any(f["url"].rstrip("/") == url.rstrip("/") for f in fmts):
+                continue
+            item = {"type": typ, "label": format_label(typ, url, lab) if typ != "buy" else "Buy", "url": url, "store": store_of(url)}
+            for kk, vv in flabels.items():
+                if kk in url:
+                    item["label"] = vv
+            fmts.append(item)
+    if not fmts and r.get("paypal_form"):
+        fmts.append({"type": "direct", "label": "Order direct", "url": r["url"], "store": "En Route"})
+    # links that share a label, store and region need something to tell them apart: fall back to a name from the address
+    groups = {}
+    for it in fmts:
+        groups.setdefault((it["label"], it["store"], it.get("region", "")), []).append(it)
+    for g in groups.values():
+        if len(g) > 1:
+            for it in g:
+                if not it.get("note"):
+                    n = url_name(it["url"])
+                    if n:
+                        it["note"] = n
+    # A file link whose button does not call it free (a press release, a media kit, a sample chapter, a poster) is an
+    # extra, not the book itself. Extras leave the purchase list and join the page's links.
+    extras = [it for it in fmts if it["type"] == "free" and it.get("_q")]
+    fmts = [it for it in fmts if it not in extras]
+    for it in fmts:
+        it.pop("_q", None)
+    b["_extras"] = [{"label": it["_q"], "url": it["url"]} for it in extras]
+    fmts.sort(key=lambda x: (1 if x.get("region") else 0, FORMAT_ORDER.index(x["type"]) if x["type"] in FORMAT_ORDER else 9))
+    b["formats"] = fmts
+    b["price"] = r["priceLine"]
+    types = {f["type"] for f in fmts}
+    empty_buttons = [f for f in r["_formats"] if not f["url"]]
+    if types and types <= {"free"}:
+        b["status"] = "free"
+    elif "preorder" in types and not (types - {"preorder"}):
+        b["status"] = "forthcoming"
+    elif not fmts and (r["forthcoming_img"] or (empty_buttons and r["added"] >= RECENT)):
+        b["status"] = "forthcoming"
+    elif not fmts:
+        b["status"] = "inquire"
+    else:
+        b["status"] = "available"
+    # ---- sections ----
+    praise = []; about = []; reviews = []; more = []; contents = ""
+    for si, s in enumerate(r["_sections"]):
+        k = s["kind"]
+        if k in ("related", "desc", "blank"):
+            continue
+        simgs = [im for im in r["_images"] if im.get("sec") == si and im.get("src")]
+        if k == "praise":
+            praise += build_praise(s["blocks"])
+        elif k == "about":
+            about.append({"heading": s["heading"], "blocks": s["blocks"], "imgs": simgs})
+        elif k == "reviews":
+            for bl in s["blocks"]:
+                reviews.append({"html": bl["h"]})
+        elif k == "review_by":
+            h = render_blocks(s["blocks"])
+            if plain(h):
+                reviews.append({"title": squash(s["heading"]).title().replace(" By ", " by ").replace("Testimonio Por", "Testimonio por"), "html": h, "long": True})
+        elif k == "contents":
+            contents += render_blocks(s["blocks"])
+        else:
+            h = render_blocks(s["blocks"])
+            imgs = [{"src": im["src"], "w": im.get("w"), "h": im.get("h"), "alt": im.get("alt", "")} for im in simgs if not JUNK_IMG.search(im["src"].split("/")[-1])]
+            if plain(h) or imgs or k == "toggle":
+                more.append({"kind": k, "heading": squash(s["heading"]), "html": h, **({"imgs": imgs} if imgs else {}), "_si": si})
+    b["praise"] = praise
+    b["_about"] = about
+    b["reviews"] = reviews
+    b["contents"] = contents
+    b["_more"] = more
+    # ---- embeds ----
+    vids = []; audio = []; embeds = []; elinks = []
+    for raw_html, where, heading in r["_embeds_raw"]:
+        if where == "related":
+            continue
+        v, a, e, l = extract_embeds(raw_html, where, heading)
+        for x in v:
+            if where == "toggle" and heading:
+                x["title"] = heading
+            if x not in vids and not any(y.get("id") and y.get("id") == x.get("id") for y in vids):
+                vids.append(x)
+        for x in a:
+            if not any(y.get("url") == x.get("url") for y in audio):
+                audio.append(x)
+        for x in e:
+            if x not in embeds:
+                embeds.append(x)
+        elinks += l
+    b["videos"] = vids; b["audio"] = audio; b["embeds"] = embeds
+    # ---- links (non-purchase buttons) ----
+    links = []
+    for l in b.pop("_extras", []) + r["links"] + [{"label": x["label"], "url": norm_url(x["url"], set(raw))} for x in elinks]:
+        if not l.get("url") or any(l["url"] == y["url"] for y in links):
+            continue
+        if re.search(r"(?i)enroutebooksandmedia\.com/(ordering|contact)", l["url"]):
+            continue
+        links.append({"label": squash(l["label"]), "url": l["url"]})
+    b["links"] = links
+    # ---- notes / honours ----
+    notes = []; honors = []
+    for nt in r["notes"]:
+        t = plain(nt["h"])
+        if not t or t.lower() == full.lower():
+            continue
+        if AWARD_RX.search(t) and len(t) < 260:
+            honors.append(nt["h"])
+        else:
+            notes.append(nt)
+    b["_notes"] = notes
+    b["honors"] = honors
+    b["seals"] = r["seals"][:3]
+    if slug in curated_awards:
+        b["award"] = curated_awards[slug]
+    b["_old"] = bool(old)
+    books.append(b)
+
+pickle.dump(books, open("books1.pkl", "wb"))
+print("books:", len(books), "skipped:", skipped)
+st = collections.Counter()
+for b in books:
+    st["status:" + b["status"]] += 1; st["lang:" + b["lang"]] += 1
+    st["has_contribs"] += bool(b["_contribs"]); st["has_cover"] += bool(b["cover"]); st["cover_set"] += bool(b["cover"] and b["cover"].get("set"))
+    st["praise"] += bool(b["praise"]); st["about"] += bool(b["_about"]); st["reviews"] += bool(b["reviews"]); st["videos"] += bool(b["videos"]); st["audio"] += bool(b["audio"])
+    st["more"] += bool(b["_more"]); st["contents"] += bool(b["contents"]); st["notes"] += bool(b["_notes"]); st["honors"] += bool(b["honors"]); st["seals"] += bool(b["seals"])
+    st["price"] += bool(b["price"]); st["subtitle"] += bool(b["subtitle"]); st["new"] += (not b["_old"])
+print(dict(sorted(st.items())))

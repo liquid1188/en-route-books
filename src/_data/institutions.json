@@ -1,0 +1,115 @@
+{
+ "lede": "En Route sells direct to bookstores, parishes, seminaries, schools, libraries, and religious communities, with a discount on every order and drop shipping anywhere in the world.",
+ "tiers": [
+  {
+   "who": "Retail outlets that stock our books",
+   "discount": "40%",
+   "note": "On any order of any size."
+  },
+  {
+   "who": "Conferences, parishes, and retreat centers",
+   "discount": "30%",
+   "note": "On any order of any size."
+  },
+  {
+   "who": "Schools and other nonprofits",
+   "discount": "20%",
+   "note": "On any order of any size."
+  }
+ ],
+ "order": "To place an order, email {email} or call Sebastian at {phone}. For drop shipping, give the addresses where the books should go. Shipping is priced by quantity per address, so one book sent to one address is $6 and three books sent to three addresses is $18. International postal rates apply outside the United States.",
+ "shipping": [
+  {
+   "books": "1 book",
+   "price": "$6"
+  },
+  {
+   "books": "2 to 5",
+   "price": "$9"
+  },
+  {
+   "books": "6 to 12",
+   "price": "$12"
+  },
+  {
+   "books": "13 to 18",
+   "price": "$18"
+  },
+  {
+   "books": "19 to 22",
+   "price": "$22"
+  },
+  {
+   "books": "23 to 27",
+   "price": "$27"
+  },
+  {
+   "books": "28 to 35",
+   "price": "$35"
+  },
+  {
+   "books": "36 to 40",
+   "price": "$40"
+  },
+  {
+   "books": "41 to 50",
+   "price": "$50"
+  },
+  {
+   "books": "51 to 75",
+   "price": "$65"
+  },
+  {
+   "books": "76 to 100",
+   "price": "$80"
+  },
+  {
+   "books": "Over 100",
+   "price": "$80 plus the increments above"
+  }
+ ],
+ "seminary": {
+  "heading": "The Seminary Partnership",
+  "kicker": "En Route Books and Media and WCAT Radio",
+  "lede": "Invest in formation. Amplify your mission. Expand your reach.",
+  "body": [
+   "For an annual upfront investment of $5,000, the En Route Books and Media and WCAT Radio Seminary Partnership provides a combination of educational resources and institutional visibility. Participating seminaries receive up to 250 eligible paperback books, selected to support priestly formation, theological study, and pastoral ministry, along with 10 WCAT Radio promotional events, including faculty interviews, webinars, panel discussions, and institutional features.",
+   "Through WCAT Radio, seminaries can showcase for bishops and vocation directors their faculty scholarship, academic programs, alumni and benefactor engagement, and the way they advance their distinctive missions."
+  ],
+  "facts": [
+   {
+    "label": "Annual investment",
+    "value": "$5,000"
+   },
+   {
+    "label": "Books",
+    "value": "Up to 250 eligible paperbacks"
+   },
+   {
+    "label": "Media",
+    "value": "10 WCAT Radio promotional events"
+   }
+  ],
+  "contact": "mahfood@wcatradio.com",
+  "contactLine": "To register or to discuss institutional needs, write to Sebastian Mahfood."
+ },
+ "who": [
+  "Seminaries",
+  "Universities and colleges",
+  "Academic and theological libraries",
+  "Catholic schools",
+  "Parishes",
+  "Retreat centers",
+  "Independent bookstores",
+  "Religious communities",
+  "Conferences and organizations"
+ ],
+ "review": {
+  "heading": "Review copies and course adoption",
+  "text": "En Route sends review copies to confirmed reviewers. If you are reviewing a title, considering one for a course, or need bibliographic details for a library order, write to us with the title and how you plan to use it."
+ },
+ "list": {
+  "heading": "Build an order list",
+  "text": "Use the Save button on any book to collect titles as you browse. Your list keeps quantities, shows the shipping rate for the count, and drafts the order email for you."
+ }
+}

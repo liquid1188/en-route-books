@@ -3,20 +3,23 @@ layout: base.njk
 pagination:
   data: categories
   size: 1
-  alias: cat
-permalink: "/category/{{ cat.slug }}/"
+  alias: sub
+permalink: "/category/{{ sub.slug }}/"
 eleventyComputed:
-  title: "{{ cat.name }}"
+  title: "{{ sub.name }}"
+  description: "{{ sub.count }} En Route titles in {{ sub.name }}."
 ---
-<div class="wrap page-head"><p class="kicker"><a href="/books/" style="text-decoration:none;color:inherit">Books</a></p><h1>{{ cat.name }}</h1><p class="lede">{{ cat.count }} titles.</p></div>
-<section class="band" style="padding-top:1.5rem">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Books","item":"{{ site.url }}/books/"},{"@type":"ListItem","position":2,"name":{{ sub.name | dump | safe }},"item":"{{ site.url }}/category/{{ sub.slug }}/"}]}</script>
+<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> Subject</p><h1>{{ sub.name }}</h1><p class="lede">{{ sub.count }} titles, newest first.</p></div>
+<section class="band">
   <div class="wrap">
-    <div class="cats">
-      <a href="/books/">All books<span>{{ books.length }}</span></a>
-    {%- for c in categories %}<a href="/category/{{ c.slug }}/"{% if c.slug == cat.slug %} aria-current="page"{% endif %}>{{ c.name }}<span>{{ c.count }}</span></a>{% endfor %}
-    </div>
-    <div class="books" style="margin-top:2rem">
-    {%- for b in books | inCat(cat.name) %}{% include "bookcard.njk" %}{% endfor %}
+    <nav class="subject-chips" aria-label="Subjects">
+      <a href="/books/">All books</a>
+      {%- for c in categories %}<a href="/category/{{ c.slug }}/"{% if c.slug == sub.slug %} aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
+    </nav>
+    <p class="filter-link"><a class="textlink" href="/books/?subject={{ sub.name | urlencode }}">Search and filter within {{ sub.name }} →</a></p>
+    <div class="books">
+    {%- for b in cat.bySubject[sub.name] | pick(cat.bySlug) %}{% set eager = loop.index0 < 4 %}{% include "bookcard.njk" %}{% endfor %}
     </div>
   </div>
 </section>

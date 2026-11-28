@@ -1,24 +1,64 @@
 ---
 layout: base.njk
-title: Submissions
+title: For authors
 permalink: /submissions/
+description: "How to submit a manuscript to En Route Books and Media: what we publish, what to send, the publishing model, and answers to common questions."
+crumbs: [{ name: "For authors", url: "/submissions/" }]
 ---
-<div class="wrap page-head"><h1>Submit a manuscript</h1><p class="lede">{{ submissions.lede }}</p></div>
-<section class="band" style="padding-top:1.5rem">
-  <div class="wrap two-col top">
-    <div class="prose">
-      {%- for sec in submissions.sections %}
-      <h2>{{ sec.heading }}</h2>
-      {{ sec.text | md | safe }}
+{%- set mail %}<a href="mailto:{{ site.email }}?subject=Manuscript%20submission">{{ site.email | replace("@", "@<wbr>") | safe }}</a>{% endset %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in submissions.faq %}{"@type":"Question","name":{{ f.q | dump | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | dump | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+<div class="wrap page-head"><p class="kicker">For authors</p><h1>Submit a manuscript</h1><p class="lede">{{ submissions.lede }}</p></div>
+
+<section class="band steps-band" aria-label="How it works">
+  <div class="wrap">
+    <ol class="steps">
+      {%- for st in submissions.steps %}
+      <li><h2 class="h3">{{ st.title | replace(r/^\d+\.\s*/, "") }}</h2><p>{{ st.text | fill({ email: mail }) | safe }}</p></li>
       {%- endfor %}
-      <p>Send your manuscript to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    </ol>
+  </div>
+</section>
+
+<section class="band white">
+  <div class="wrap guide">
+    <div class="prose guide-body">
+      {%- for sec in submissions.sections %}
+      <section id="{{ sec.heading | slugify2 }}">
+        <h2>{{ sec.heading }}</h2>
+        {{ sec.text | md | safe }}
+      </section>
+      {%- endfor %}
     </div>
-    <div>
-      <div class="steps" style="grid-template-columns:1fr;gap:1.4rem">
-        {%- for st in submissions.steps %}<div><h3>{{ st.title }}</h3><p>{{ st.text | safe }}</p></div>
-        {%- endfor %}
+    <aside class="guide-side">
+      <div class="side-card">
+        <h2 class="h3">Ready to send it?</h2>
+        <p>Email the complete manuscript in Word, with your cover page and sales plan.</p>
+        <a class="btn block" href="mailto:{{ site.email }}?subject=Manuscript%20submission">Email your manuscript</a>
+        <p class="small">{{ site.email }}</p>
       </div>
-      <p style="margin-top:1.5rem"><a class="btn" href="mailto:{{ site.email }}?subject=Manuscript%20submission">Email your manuscript</a></p>
+      <div class="side-card plain">
+        <h2 class="h3">Read first</h2>
+        <ul class="res-list">
+        {%- for r in submissions.resources %}
+          <li><a href="{{ r.url }}"{% if 'http' in r.url %} rel="noopener"{% endif %}><strong>{{ r.label }}</strong><span>{{ r.note }}</span></a></li>
+        {%- endfor %}
+        </ul>
+      </div>
+      <nav class="side-card plain toc" aria-label="On this page">
+        <h2 class="h3">On this page</h2>
+        <ul>{% for sec in submissions.sections %}<li><a href="#{{ sec.heading | slugify2 }}">{{ sec.heading }}</a></li>{% endfor %}<li><a href="#faq">Questions authors ask</a></li></ul>
+      </nav>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="h-faq">
+  <div class="wrap faq-wrap">
+    <div><h2 id="h-faq">Questions authors ask</h2><p class="band-note">Still unsure? <a class="textlink" href="/contact/?topic=manuscript">Ask us →</a></p></div>
+    <div class="faq">
+    {%- for f in submissions.faq %}
+      <details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}{% if 'institutional orders' in f.a %} <a class="textlink" href="/institutions/">Institutional orders →</a>{% endif %}</p></details>
+    {%- endfor %}
     </div>
   </div>
 </section>

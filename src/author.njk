@@ -1,16 +1,91 @@
 ---
 layout: base.njk
 pagination:
-  data: authors
+  data: authorsList
   size: 1
   alias: a
 permalink: "/authors/{{ a.slug }}/"
+ogType: profile
 eleventyComputed:
   title: "{{ a.name }}"
+  description: "{{ ((a.bio | clip(150)) if a.bio else (a.name ~ ': ' ~ a.count ~ ' title' ~ ('s' if a.count != 1 else '') ~ ' with En Route Books and Media.')) }}"
+  ogImage: "{{ (site.url ~ a.photo) if a.photo else '' }}"
 ---
-<div class="wrap page-head author-head">{% if a.photo %}<img class="author-photo" src="{{ a.photo }}" alt="{{ a.name }}" width="480" height="480">{% endif %}<div><p class="kicker"><a href="/authors/" style="text-decoration:none;color:inherit">Authors</a></p><h1>{{ a.name }}</h1><p class="lede">{{ a.books.length }} title{% if a.books.length != 1 %}s{% endif %} with En Route.</p></div></div>
-{%- set bio = "" %}{% for b in books | bySlugs(a.books) %}{% if not bio and b.about %}{% set bio = b.about %}{% endif %}{% endfor %}
-<section class="band" style="padding-top:1.5rem"><div class="wrap{% if bio %} two-col top{% endif %}">
-  {% if bio or a.photo %}<div class="prose author-bio"><h2>About</h2>{% for p in bio %}<p>{{ p }}</p>{% endfor %}{% if a.links.length %}<p class="author-links">{% for l in a.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}</div>{% endif %}
-  <div><h2 style="font-size:1.4rem;margin-bottom:1rem">Books</h2><div class="books">{%- for b in books | bySlugs(a.books) %}{% include "bookcard.njk" %}{% endfor %}</div></div>
-</div></section>
+{%- set set = cat.authorset[a.slug] %}
+{%- set groups = a.books | groupRoles %}
+{%- set mine = [] %}{% for x in a.books %}{% set bk = cat.bySlug[x.slug] %}{% if bk and bk not in mine %}{% set mine = (mine.push(bk), mine) %}{% endif %}{% endfor %}
+{%- set flowOn = (a.slug in showcase.authors) and mine.length >= 3 %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"{{ 'Organization' if a.org else 'Person' }}","@id":"{{ site.url }}/authors/{{ a.slug }}/#person","name":{{ a.plain | dump | safe }},"url":"{{ site.url }}/authors/{{ a.slug }}/"{% if a.honorific %},"honorificPrefix":{{ a.honorific | dump | safe }}{% endif %}{% if a.credentials %},"honorificSuffix":{{ a.credentials | dump | safe }}{% endif %}{% if a.photo %},"image":"{{ site.url }}{{ a.photo }}"{% endif %}{% if a.bio %},"description":{{ a.bio | clip(300) | dump | safe }}{% endif %}{% if a.aliases.length %},"alternateName":{{ a.aliases | dump | safe }}{% endif %}{% if a.links.length %},"sameAs":[{% for l in a.links %}{{ l.url | dump | safe }}{% if not loop.last %},{% endif %}{% endfor %}]{% endif %}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Authors","item":"{{ site.url }}/authors/"},{"@type":"ListItem","position":2,"name":{{ a.name | dump | safe }},"item":"{{ site.url }}/authors/{{ a.slug }}/"}]}</script>
+
+<div class="wrap page-head author-head">
+  {%- if a.photo %}<img class="author-photo" src="{{ a.photo }}" alt="{{ a.name }}" width="480" height="480">{% else %}<span class="author-photo monogram" aria-hidden="true">{{ a.sort | truncate(1, true, "") }}</span>{% endif %}
+  <div>
+    <p class="kicker"><a href="/authors/">Authors</a>{% if a.roles.length %} <span aria-hidden="true">/</span> {{ a.roles | join(", ") }}{% endif %}</p>
+    <h1>{{ a.name }}</h1>
+    <p class="lede">{{ a.count }} title{% if a.count != 1 %}s{% endif %} with En Route.</p>
+    {%- if a.aliases.length %}<p class="aka">Also credited as {{ a.aliases | join("; ") }}.</p>{% endif %}
+  </div>
+</div>
+
+{%- if flowOn %}
+<section class="band harbor flow-band" aria-label="Books by {{ a.name }}">
+  <div class="wrap">
+    {%- set flow = mine %}{% set flowLabel = "Books by " ~ a.name %}
+    {% include "coverflow.njk" %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="band author-body">
+  <div class="wrap author-grid{% if not (a.bio or set) %} solo{% endif %}">
+    {%- if a.bio or set %}
+    <div class="author-about">
+      {%- if set %}
+      <img class="collection-banner" src="{{ set.banner }}" alt="{{ set.name }}" loading="lazy">
+      <p class="kicker">Author collection</p>
+      <h2>{{ set.name }}</h2>
+      <p class="lede">{{ set.tagline }}</p>
+      <div class="prose small clamp" id="set-intro">{% for p in set.intro %}<p>{{ p }}</p>{% endfor %}</div>
+      <button class="more-btn" type="button" data-expand="set-intro" aria-expanded="false">Read the full introduction</button>
+      {%- endif %}
+      {%- if a.bio %}
+      <h2 class="h3">About {{ a.name | firstName if not a.org else a.name }}</h2>
+      <div class="prose small{% if (a.bio | textlen) > 1300 %} clamp{% endif %}" id="bio">{{ a.bio | safe }}</div>
+      {%- if (a.bio | textlen) > 1300 %}<button class="more-btn" type="button" data-expand="bio" aria-expanded="false">Read more</button>{% endif %}
+      {%- endif %}
+      {%- if a.links.length %}<ul class="link-list">{% for l in a.links %}<li><a href="{{ l.url }}" rel="noopener">{{ l.label }}</a></li>{% endfor %}</ul>{% endif %}
+    </div>
+    {%- endif %}
+    <div class="author-books">
+      {%- for g in groups %}
+      {%- set label = { "author": "Books", "with": "With other authors", "editor": "As editor", "translator": "As translator", "illustrator": "As illustrator", "compiler": "As compiler", "foreword": "Forewords", "preface": "Prefaces", "afterword": "Afterwords", "introduction": "Introductions", "commentary": "Commentary", "translation editor": "Translations edited" }[g.role] or (g.role | capitalize) %}
+      <h2 class="h3">{{ label }} <span class="n">{{ g.slugs.length }}</span></h2>
+      {%- if flowOn or g.role in ["foreword", "preface", "afterword", "introduction", "commentary"] %}
+      <ul class="title-list">
+        {%- for b in g.slugs | pick(cat.bySlug) %}
+        <li><a href="/books/{{ b.slug }}/"><strong>{{ b.title }}</strong>{% if b.subtitle %}<span>{{ b.subtitle | clip(110) }}</span>{% endif %}</a>{% if g.role != "author" and b.author %}<small>{{ b.author }}</small>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+      {%- else %}
+      <div class="books">{% for b in g.slugs | pick(cat.bySlug) %}{% include "bookcard.njk" %}{% endfor %}</div>
+      {%- endif %}
+      {%- endfor %}
+      <p class="author-foot"><a class="textlink" href="/books/?author={{ a.slug }}">Open these in the catalog →</a></p>
+    </div>
+  </div>
+</section>
+
+{%- set vids = [] %}{% for b in mine %}{% for v in b.videos %}{% if v.id and vids.length < 3 %}{% set vids = (vids.push({ id: v.id, book: b }), vids) %}{% endif %}{% endfor %}{% endfor %}
+{%- if vids.length %}
+<section class="band white">
+  <div class="wrap">
+    <div class="band-head"><h2>In conversation</h2><a class="textlink" href="/media/">All conversations →</a></div>
+    <div class="videos">
+    {%- for v in vids %}
+      <figure class="video"><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="Video about {{ v.book.title }}" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div><figcaption><span>On</span> <a class="textlink" href="/books/{{ v.book.slug }}/">{{ v.book.title }}</a></figcaption></figure>
+    {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

@@ -2,23 +2,57 @@
 layout: base.njk
 title: Books
 permalink: /books/
+description: "Search and browse every En Route title by subject, format, language, and more."
+crumbs: [{ name: "Books", url: "/books/" }]
 ---
-<div class="wrap page-head"><h1>Books</h1><p class="lede">{{ books.length }} titles. Search by title or author, or browse by subject.</p></div>
-<section class="band" style="padding-top:1.5rem">
-  <div class="wrap">
-    <form class="search-bar" onsubmit="return false"><input id="q" type="search" placeholder="Search by title or author" aria-label="Search books" autocomplete="off"><button class="btn brass" type="button" onclick="run()">Search</button></form>
-    <div class="cats" style="margin-top:1.5rem">
-    {%- for c in categories %}<a href="/category/{{ c.slug }}/">{{ c.name }}<span>{{ c.count }}</span></a>{% endfor %}
+<div class="wrap page-head catalog-head">
+  <h1>Books</h1>
+  <p class="lede">{{ catalog.titles }} titles. Search by title, author, or subject, then narrow the shelf.</p>
+</div>
+<section class="band catalog-wrap">
+  <div class="wrap catalog" data-catalog data-featured="{{ featured.featured | dump }}">
+    <aside class="filters" id="filters" aria-label="Filter the catalog">
+      <div class="filters-head"><h2>Filter</h2><button class="filters-close" type="button" aria-label="Close filters">Done</button></div>
+      <fieldset data-facet="subject"><legend>Subject</legend>
+        {%- for c in categories %}<label><input type="checkbox" value="{{ c.name }}"><span>{{ c.name }}</span><small>{{ c.count }}</small></label>{% endfor %}
+      </fieldset>
+      <fieldset data-facet="format"><legend>Format</legend>
+        <label><input type="checkbox" value="p"><span>Paperback</span></label>
+        <label><input type="checkbox" value="h"><span>Hardcover</span></label>
+        <label><input type="checkbox" value="e"><span>eBook</span></label>
+        <label><input type="checkbox" value="a"><span>Audiobook</span></label>
+        <label><input type="checkbox" value="f"><span>Free to read</span></label>
+      </fieldset>
+      <fieldset data-facet="lang"><legend>Language</legend>
+        <label><input type="checkbox" value="en"><span>English</span></label>
+        <label><input type="checkbox" value="es"><span>Spanish</span></label>
+        <label><input type="checkbox" value="fr"><span>French</span></label>
+        <label><input type="checkbox" value="other"><span>Other languages</span></label>
+      </fieldset>
+      <fieldset data-facet="year"><legend>Added to the catalog</legend>
+        <select aria-label="Added to the catalog"><option value="">Any time</option><option value="recent">Last six months</option>{% for y in ["2026","2025","2024","2023","2022","2021","2020"] %}<option value="{{ y }}">{{ y }}</option>{% endfor %}<option value="early">2019 and earlier</option></select>
+      </fieldset>
+      <fieldset data-facet="more"><legend>More</legend>
+        <label><input type="checkbox" value="award"><span>Award winners</span></label>
+        <label><input type="checkbox" value="soon"><span>Forthcoming</span></label>
+        <label><input type="checkbox" value="media"><span>With an author interview</span></label>
+      </fieldset>
+      <button class="btn ghost small filters-reset" type="button" data-reset>Clear all filters</button>
+    </aside>
+    <div class="results-col">
+      <div class="toolbar">
+        <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Title, author, subject, or keyword" aria-label="Search the catalog" autocomplete="off"><button class="clear-q" type="button" aria-label="Clear search" hidden>×</button></div>
+        <button class="btn ghost small filters-open" type="button" aria-controls="filters" aria-expanded="false">Filters<span data-filter-count hidden></span></button>
+        <label class="sort"><span>Sort</span><select id="sort" aria-label="Sort"><option value="new">Newest</option><option value="featured">Featured first</option><option value="title">Title, A to Z</option><option value="author">Author, A to Z</option><option value="old">Oldest</option><option value="rel" hidden>Best match</option></select></label>
+        <div class="view-toggle" role="group" aria-label="View"><button type="button" data-view="grid" aria-pressed="true" aria-label="Covers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" data-view="list" aria-pressed="false" aria-label="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      </div>
+      <div class="active-chips" data-chips></div>
+      <p id="count" class="count" aria-live="polite">{{ catalog.titles }} titles</p>
+      <div id="results" class="books">
+      {%- for b in books | limit(48) %}{% include "bookcard.njk" %}{% endfor %}
+      </div>
+      <div class="more-row"><button class="btn ghost" type="button" data-more hidden>Show more</button><a class="textlink" href="#" data-random>Open a book at random</a></div>
+      <noscript><p class="caption">Search and filters need JavaScript. You can still browse by subject: {% for c in categories %}<a href="/category/{{ c.slug }}/">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p></noscript>
     </div>
-    <p id="count" class="caption" style="margin-top:2rem;color:var(--ink-2)"></p>
-    <div id="results" class="books"></div>
   </div>
 </section>
-<script>
-let idx=null;const q=document.getElementById('q'),out=document.getElementById('results'),count=document.getElementById('count');
-async function load(){ if(!idx){ const r=await fetch('/search.json'); idx=await r.json(); } }
-function render(list,label){ count.textContent=label; out.innerHTML=list.slice(0,120).map(b=>`<a class="book" href="/books/${b.s}/"><img src="${b.c}" alt="" loading="lazy" width="400" height="600"><h3>${b.t}</h3>${b.a?`<p>${b.a}</p>`:''}</a>`).join(''); }
-async function run(){ await load(); const v=q.value.trim().toLowerCase(); if(!v){ render(idx,`${idx.length} titles`); return; } const hits=idx.filter(b=>(b.t+' '+b.a).toLowerCase().includes(v)); render(hits,`${hits.length} result${hits.length===1?'':'s'} for “${q.value.trim()}”`); }
-q.addEventListener('input',()=>{ clearTimeout(window._t); window._t=setTimeout(run,180); });
-const p=new URLSearchParams(location.search).get('q'); if(p){ q.value=p; } run();
-</script>

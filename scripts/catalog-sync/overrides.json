@@ -1,0 +1,173 @@
+{
+ "_readme": "Hand corrections applied by the scripts in scripts/catalog-sync after parsing the live En Route site. Keys are the live site's post slugs. skipLinks says where links to a skipped post should go on the new site; a skipped post with no entry keeps its link to the current site.",
+ "skip": {
+  "keating": "Author landing page (Deacon James Keating Collection)",
+  "kucer": "Author landing page (Fr. Peter Samuel Kucer)",
+  "francisetheredge": "Author landing page (Francis Etheredge)",
+  "verschuuren": "Author landing page (Gerard Verschuuren)",
+  "researchstrategies": "Workshop page, not a book",
+  "facultyworkshop": "Workshop page, not a book",
+  "aiutadante": "Italian project page for Help Dante Help Italy",
+  "horses": "Not a book page",
+  "rondachervinhome-htm": "Ronda Chervin landing page",
+  "rondachervin": "Ronda Chervin landing page",
+  "spiritualityrunningtogod": "Project page, not a book",
+  "virtualrealityfutures": "Project page, not a book",
+  "thenewmediaandreligiouslife": "Video course page, not a book",
+  "itest": "ITEST landing page",
+  "findingourwaytogod": "Course page for a Liguori title, not an En Route book"
+ },
+ "books": {
+  "theguilty": {
+   "byline": "by Ivan Arthur"
+  },
+  "pavementprayers": {
+   "byline": "by Ivan Arthur"
+  },
+  "sayntlachmi": {
+   "byline": "by Ivan Arthur"
+  },
+  "thebookoflove": {
+   "byline": "by Rick Clements"
+  },
+  "lacrisisenlaiglesia": {
+   "byline": "por Ronda Chervin"
+  },
+  "crisis": {
+   "byline": "by Ronda Chervin"
+  },
+  "becomingahandmaid": {
+   "byline": "by Ronda Chervin"
+  },
+  "quotablesaints": {
+   "byline": "by Ronda Chervin"
+  },
+  "the-fabric-of-our-lives": {
+   "byline": "Edited by Ronda Chervin"
+  },
+  "squiresjourney": {
+   "byline": "by Dr. James L. Papandrea"
+  },
+  "returninghome": {
+   "byline": "by Fr. Dennis J. Billy, C.Ss.R."
+  },
+  "healingmeditations": {
+   "byline": "by Dr. Ross Porter and Ronda Chervin"
+  },
+  "givemeyourheart": {
+   "title": "Give Me Your Heart: Preparing for Eternal Life",
+   "byline": "by Charles Rich, edited by Ronda Chervin"
+  },
+  "50000miracles": {
+   "title": "Tony’s 50,000 Co-Incidence Miracles",
+   "byline": "by Anthony F. J. Coscia",
+   "dropDesc": true
+  },
+  "50000miracles2": {
+   "title": "Tony’s 50,000 Co-Incidence Miracles, Book 2",
+   "byline": "by Anthony F. J. Coscia",
+   "dropDesc": true
+  },
+  "tonys50ktraditional": {
+   "title": "東尼的50,000個 巧合神蹟",
+   "subtitle": "Tony’s 50,000 Co-Incidence Miracles (Traditional Chinese)",
+   "byline": "by Anthony F. J. Coscia"
+  },
+  "tonys50ksimplified": {
+   "title": "东尼的50,000个 巧合神迹",
+   "subtitle": "Tony’s 50,000 Co-Incidence Miracles (Simplified Chinese)",
+   "byline": "by Anthony F. J. Coscia"
+  },
+  "%d0%b8%d0%b7-%d1%82%d1%8c%d0%bc%d1%8b": {
+   "slug": "iz-tmy",
+   "title": "Из Тьмы…",
+   "subtitle": "Out of the Darkness (Russian edition)",
+   "lang": "ru"
+  },
+  "helpdantehelpitaly": {
+   "subtitle": "Dante’s Divine Comedy in a new translation by Daniel Fitzpatrick, with sculptures by Timothy Schmalz",
+   "byline": "Translated by Daniel Fitzpatrick",
+   "formatLabels": {
+    "1952464129": "Inferno, paperback",
+    "1952464242": "Purgatorio, paperback",
+    "1952464722": "Paradiso, paperback",
+    "B08BX4CV5C": "Inferno, Kindle",
+    "B08L5BGNSQ": "Purgatorio, Kindle",
+    "B08ZV9MT2P": "Paradiso, Kindle"
+   }
+  },
+  "sadsongs": {
+   "subjects": [
+    "Faith and Morals"
+   ]
+  },
+  "johnpaulheil": {
+   "cover": false
+  }
+ },
+ "subjectMoves": {
+  "Dianne Ahern Collection": "Children's Books",
+  "Deacon James Keating Collection": "Practical Theology"
+ },
+ "people": {
+  "aliases": {
+   "rick akins": "richard akins",
+   "dick bishirjian": "richard bishirjian",
+   "john michael klink": "john klink",
+   "mary elizabeth anne kloska": "mary kloska",
+   "peter anthony achilles redpath": "peter redpath",
+   "phillip emile mahfood": "phillip mahfood",
+   "sebastian phillip mahfood": "sebastian mahfood",
+   "patti hershwitzky": "patricia hershwitzky",
+   "nadya izotova": "nadia izotova",
+   "chris seith": "christopher seith",
+   "larry tucker": "lawrence tucker",
+   "lorenzo eduardo tucker": "lawrence tucker",
+   "lawrence edward tucker": "lawrence tucker",
+   "pd dave basconi": "pd basconi",
+   "helen adaku ogbuji": "adaku helen ogbuji",
+   "irvin louis kloska": "irvin kloska",
+   "james adrian erlinger": "james erlinger",
+   "henry ogbuji": "henry onwusoro ogbuji",
+   "kathryn casey": "kathryn anne casey",
+   "rich may": "richard may",
+   "al hughes": "albert hughes",
+   "larry hopperton": "lawrence hopperton",
+   "dg boland": "donald boland"
+  },
+  "display": {
+   "pd basconi": "P. D. Basconi",
+   "the association of st teresa": "The Association of St. Teresa",
+   "good counsel": "Good Counsel, Inc.",
+   "richard connor": "Fr. Richard O Connor, D.D.",
+   "anne frances ai le": "Sr. Anne Frances Ai Le, OP",
+   "sydney march": "Sydney March",
+   "dennis billy": "Fr. Dennis Billy, C.Ss.R.",
+   "peter redpath": "Dr. Peter Redpath",
+   "sebastian mahfood": "Dr. Sebastian Mahfood, OP"
+  },
+  "orgs": [
+   "the association of st teresa",
+   "good counsel",
+   "amoris christi",
+   "the congregation for the doctrine of the faith"
+  ],
+  "drop": [
+   "the english department at marin catholic college preparatory high school"
+  ]
+ },
+ "photoSkip": [
+  "elsie-schwarz",
+  "randal-mandock",
+  "stephen-schwarz"
+ ],
+ "skipLinks": {
+  "keating": "/authors/james-keating/",
+  "kucer": "/authors/peter-samuel-kucer/",
+  "francisetheredge": "/authors/francis-etheredge/",
+  "verschuuren": "/authors/gerard-verschuuren/",
+  "rondachervin": "/authors/ronda-chervin/",
+  "rondachervinhome-htm": "/authors/ronda-chervin/",
+  "itest": "/about/#itest"
+ }
+}
