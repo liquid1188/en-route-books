@@ -585,16 +585,6 @@
     }
   }
 
-  /* ---------- videos: the poster is shown first; the player loads when someone presses play ---------- */
-  doc.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest("a.yt[data-yt]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    const box = doc.createElement("div"); box.className = "yt playing";
-    const title = ($(".sr", a)?.textContent || "Video").replace(/^Play:?\s*/, "") || "Video";
-    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(a.dataset.yt)}?autoplay=1&rel=0" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-    a.replaceWith(box); $("iframe", box).focus();
-  });
-
   /* ---------- author directory: one letter at a time ---------- */
   const az = $("[data-az]");
   if (az) {

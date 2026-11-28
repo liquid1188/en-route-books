@@ -5,7 +5,7 @@ permalink: /media/
 description: "Author interviews and book conversations from En Route and WCAT Radio and TV, each beside the book it is about."
 crumbs: [{ name: "Conversations", url: "/media/" }]
 ---
-{%- set withVideo = [] %}{% for b in cat.withMedia %}{% if (b.videos | ytOnly).length and b.cover and withVideo.length < 12 %}{% set withVideo = (withVideo.push(b), withVideo) %}{% endif %}{% endfor %}
+{%- set withVideo = [] %}{% for b in cat.withMedia %}{% if (b.videos | ytOnly).length and b.cover and withVideo.length < 6 %}{% set withVideo = (withVideo.push(b), withVideo) %}{% endif %}{% endfor %}
 {%- set withAudio = [] %}{% for b in cat.withMedia %}{% if b.audio.length and b.cover and withAudio.length < 18 %}{% set withAudio = (withAudio.push(b), withAudio) %}{% endif %}{% endfor %}
 <div class="wrap page-head"><h1>Conversations with Our Authors</h1><p class="lede">{{ catalog.withInterviews }} En Route titles come with an interview, a talk, or a reading. Each one sits on its book’s page, beside the book it is about.</p></div>
 <section class="band" id="featured">
@@ -13,7 +13,7 @@ crumbs: [{ name: "Conversations", url: "/media/" }]
     <div class="talks">
     {%- for v in videos.items | limit(3) %}
       <figure class="video{% if loop.first %} lead{% endif %}">
-        {% set yid = v.id %}{% set ytTitle = v.title %}{% set ytSizes = "(max-width: 900px) calc(100vw - 2.2rem), 726px" if loop.first else "(max-width: 900px) calc(100vw - 2.2rem), 414px" %}{% include "yt.njk" %}
+        {% set yid = v.id %}{% set ytTitle = v.title %}{% include "yt.njk" %}
         <figcaption><strong>{{ v.title }}</strong>{% if v.note %}<span>{{ v.note }}</span>{% endif %}{% if v.book and cat.bySlug[v.book] %}<a class="textlink" href="/books/{{ v.book }}/">See the book</a>{% endif %}</figcaption>
       </figure>
     {%- endfor %}

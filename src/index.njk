@@ -147,7 +147,7 @@ permalink: /
     <div class="talks">
     {%- for v in videos.items | limit(3) %}
       <figure class="video{% if loop.first %} lead{% endif %}">
-        {% set yid = v.id %}{% set ytTitle = v.title %}{% set ytSizes = "(max-width: 900px) calc(100vw - 2.2rem), 726px" if loop.first else "(max-width: 900px) calc(100vw - 2.2rem), 414px" %}{% include "yt.njk" %}
+        {% set yid = v.id %}{% set ytTitle = v.title %}{% include "yt.njk" %}
         <figcaption><strong>{{ v.title }}</strong>{% if v.note %}<span>{{ v.note }}</span>{% endif %}{% if v.book and cat.bySlug[v.book] %}<a class="textlink" href="/books/{{ v.book }}/">See the book</a>{% endif %}</figcaption>
       </figure>
     {%- endfor %}

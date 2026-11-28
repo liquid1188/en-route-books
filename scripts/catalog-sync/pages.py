@@ -122,9 +122,9 @@ def render(root, title):
             src = site_url(fr.get("src") or fr.get("data-src") or "")
             yid = youtube_id(src)
             if yid:
-                media.append(f'<figure class="video"><a class="yt" href="https://www.youtube.com/watch?v={yid}" data-yt="{yid}" rel="noopener">'
-                             f'<img src="https://i.ytimg.com/vi/{yid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="yt-play" aria-hidden="true"></span>'
-                             f'<span class="sr">Play video</span></a></figure>')
+                # YouTube's own player, loaded as the reader nears it, so one tap plays it on a phone
+                media.append(f'<figure class="video"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/{yid}?rel=0" title="Video" loading="lazy" '
+                             f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></figure>')
             elif re.search(r"spreaker\.com|vimeo\.com|soundcloud\.com|podbean\.com|anchor\.fm", src):
                 media.append(f'<iframe class="embed" src="{html.escape(src, quote=True)}" loading="lazy" title="Player" height="{fr.get("height") or 200}"></iframe>')
             elif src.startswith("http"):

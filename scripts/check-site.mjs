@@ -37,9 +37,9 @@ const mk = async (w,h,mobile=false)=>{ const ctx=await browser.newContext({viewp
   const st1=await page.locator("[data-stage-title]").innerText(); const tone1=await page.locator("[data-stage]").evaluate(e=>e.style.getPropertyValue("--tone"));
   ok("stage switches book and colour", st1!==st0 && tone1!==tone0 && /\/books\//.test(await page.locator(".stage-cover").getAttribute("href")), st0+" -> "+st1);
   ok("stage stays on the homepage", new URL(page.url()).pathname==="/");
-  // video poster becomes a player
-  const yt=page.locator(".talks a.yt").first(); await yt.scrollIntoViewIfNeeded(); await yt.click(); await page.waitForTimeout(300);
-  ok("video poster loads the player on play", await page.locator(".talks .yt.playing iframe").count()===1);
+  // videos are YouTube's own player (one tap plays on a phone), loaded only when the reader gets near
+  const ytf=page.locator(".talks .yt iframe");
+  ok("videos use the real player, loaded lazily", await ytf.count()===3 && await ytf.first().getAttribute("loading")==="lazy" && /youtube-nocookie\.com\/embed\//.test(await ytf.first().getAttribute("src")) && await page.locator("a.yt[data-yt]").count()===0);
   // spine peek + reshuffle
   const sp=page.locator(".spine").nth(5); await sp.scrollIntoViewIfNeeded(); await sp.hover(); await page.waitForTimeout(400);
   ok("spine peek shows", await page.locator(".spine-peek").isVisible());

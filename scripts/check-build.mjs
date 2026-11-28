@@ -1,12 +1,14 @@
-// Checks the built site in _site without a browser. Fast enough to run after every catalog sync.
-//   node scripts/check-build.mjs
+// Checks the built site without a browser. Fast enough to run after every catalog sync.
+//   node scripts/check-build.mjs                              the normal build in _site
+//   node scripts/check-build.mjs <folder> /en-route-books     a build made with --pathprefix (the GitHub Pages copy)
 // Fails (exit 1) when a page links to something that is not there, when a page shows template
 // leftovers, or when the catalog pages do not match the catalog data.
 import fs from "fs";
 import path from "path";
 
-const root = path.resolve("_site");
-if (!fs.existsSync(root)) { console.error("No _site folder. Build first: npx @11ty/eleventy"); process.exit(1); }
+const root = path.resolve(process.argv[2] || "_site");
+const prefix = (process.argv[3] || "").replace(/\/$/, "");      // "" for the normal build
+if (!fs.existsSync(root)) { console.error(`No ${root} folder. Build first: npx @11ty/eleventy`); process.exit(1); }
 
 const problems = [];
 const fail = (kind, where, detail = "") => problems.push({ kind, where, detail });
@@ -26,7 +28,8 @@ function there(urlPath) {
   if (exists.has(urlPath)) return exists.get(urlPath);
   let ok = false;
   try {
-    const clean = decodeURIComponent(urlPath);
+    if (prefix && urlPath !== prefix && !urlPath.startsWith(prefix + "/")) { exists.set(urlPath, false); return false; }   // a link that forgot the prefix
+    const clean = decodeURIComponent(prefix ? urlPath.slice(prefix.length) || "/" : urlPath);
     const f = path.join(root, clean);
     if (f.startsWith(root) && fs.existsSync(f)) {
       ok = fs.statSync(f).isDirectory() ? fs.existsSync(path.join(f, "index.html")) : true;
@@ -80,12 +83,12 @@ for (const file of pages) {
 // the catalog pages match the catalog data
 const data = (name) => JSON.parse(fs.readFileSync(path.join("src/_data", name), "utf8"));
 const books = data("books.json"), people = data("people.json");
-const missingBooks = books.filter((b) => !there(`/books/${b.slug}/`));
+const missingBooks = books.filter((b) => !there(`${prefix}/books/${b.slug}/`));
 if (missingBooks.length) fail("books without a page", "/books/", missingBooks.slice(0, 8).map((b) => b.slug).join(", "));
-const missingPeople = people.filter((p) => p.listed !== false && !there(`/authors/${p.slug}/`));
+const missingPeople = people.filter((p) => p.listed !== false && !there(`${prefix}/authors/${p.slug}/`));
 if (missingPeople.length) fail("authors without a page", "/authors/", missingPeople.slice(0, 8).map((p) => p.slug).join(", "));
 for (const must of ["/", "/books/", "/authors/", "/new/", "/about/", "/contact/", "/list/", "/search.json", "/404.html", "/admin/", "/admin/guide/", "/admin/history/", "/admin/config.yml"]) {
-  if (!there(must)) fail("page missing", must);
+  if (!there(prefix + must)) fail("page missing", must);
 }
 
 // the homepage has its main parts

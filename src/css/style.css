@@ -1112,17 +1112,10 @@ main, .site-foot { overflow-wrap: break-word; }
 
 /* Videos show their poster; the player loads on play. */
 .yt { display: block; position: relative; aspect-ratio: 16 / 9; background: var(--harbor-3); overflow: hidden; }
-.yt img { width: 100%; height: 100%; object-fit: cover; opacity: .93; transition: transform .5s var(--ease), opacity .3s; }
-.yt:hover img, .yt:focus-visible img { transform: scale(1.035); opacity: 1; }
-.yt-play { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: rgba(12, 35, 52, .84); border: 1.5px solid rgba(255, 255, 255, .92); display: grid; place-items: center; transition: transform .25s var(--ease), background .2s; }
-.yt-play::after { content: ""; margin-left: 5px; border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
-.yt:hover .yt-play, .yt:focus-visible .yt-play { transform: scale(1.08); background: var(--brass); }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .talks { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.6rem 1.9rem; align-items: start; }
 .talks .video.lead { grid-row: 1 / span 2; }
 .talks .video.lead figcaption strong { font-size: 1.45rem; }
-.talks .video:not(.lead) .yt-play { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
-.talks .video:not(.lead) .yt-play::after { border-left-width: 13px; border-top-width: 8px; border-bottom-width: 8px; }
 .talk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 1.6rem; }
 .talk-book { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: .9rem; align-items: start; text-decoration: none; color: inherit; margin-top: -1.7rem; position: relative; padding-left: .8rem; }
 .talk-book img { width: 54px; box-shadow: 0 10px 16px -8px rgba(0, 0, 0, .6), 0 0 0 3px var(--bg, var(--white)); }
@@ -1331,7 +1324,7 @@ main, .site-foot { overflow-wrap: break-word; }
   .rl-none { width: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stage, .stage-cover img, .stage-text, .fan img, .feature2-covers a, .portrait-photo img, .yt img, .bead { transition: none !important; }
+  .stage, .stage-cover img, .stage-text, .fan img, .feature2-covers a, .portrait-photo img, .bead { transition: none !important; }
 }
 
 /* Each book page takes a wash of its own cover colour at the top. */
@@ -1560,3 +1553,8 @@ pre { white-space: pre-wrap; }
   .hero3 .search-bar input { padding-left: .7rem; padding-right: .5rem; }
   .hero3 .search-bar .btn { padding-left: .8rem; padding-right: .8rem; }
 }
+
+/* Videos are YouTube's own player, so nothing may sit on top of them: the book beside a video goes below it. */
+.talk-book { margin-top: .95rem; padding-left: 0; }
+.talk-book span { padding-top: 0; }
+.talk-book img { box-shadow: var(--shadow-book); }
