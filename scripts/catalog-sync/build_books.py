@@ -61,14 +61,19 @@ def _caption(slug, src, title):
         cut = t[:180]; t = cut[:max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? ")) + 1] or ""
     return t
 
-# the same banner file goes to the same place on every page, even where one page left the link off
-_BANNER_LINK = {}
+# A picture that links to the author's Patreon or shop on most of the pages it appears on is a promo banner.
+# It goes to the same place on every page, even where one page left the link off. Sizes are not always known,
+# so this goes by how the picture is used, not by its shape.
+_seen_n = collections.Counter(); _linked = {}
 for _r in raw.values():
     for _im in _r.get("_images") or []:
+        if not _im.get("src"):
+            continue
+        _k = _base(_im["src"]); _seen_n[_k] += 1
         _l = _im.get("link") or ""
-        if _im.get("src") and re.match(r"(?i)https?://([\w-]+[.])*(patreon|threadless)[.]com/", _l):
-            _BANNER_LINK.setdefault(_base(_im["src"]), collections.Counter())[_l] += 1
-_BANNER_LINK = {k: v.most_common(1)[0][0] for k, v in _BANNER_LINK.items()}
+        if re.match(r"(?i)https?://([\w-]+[.])*(patreon|threadless)[.]com/", _l):
+            _linked.setdefault(_k, collections.Counter())[_l] += 1
+_BANNER_LINK = {k: v.most_common(1)[0][0] for k, v in _linked.items() if sum(v.values()) * 2 >= _seen_n[k]}
 
 def book_photos(slug, r, b):
     own = _base((b.get("cover") or {}).get("src", "")) if isinstance(b.get("cover"), dict) else ""
@@ -88,14 +93,13 @@ def book_photos(slug, r, b):
         seen.add(base)
         # a banner that only sends the reader to the author's Patreon or shop is a small link card, not a photo
         h = im.get("h") or 0
-        banner = bool(w and h and w >= 1.6 * h)
-        link = im.get("link") or (_BANNER_LINK.get(base, "") if banner else "")
+        link = im.get("link") or _BANNER_LINK.get(base, "")
         m = re.match(r"https?://([^/]+)", link)
         host = re.sub(r"^www[.]", "", m.group(1).lower()) if m else ""
-        promo = "Patreon" if host.endswith("patreon.com") else ("Art shop" if host.endswith("threadless.com") and banner else "")
+        promo = "Patreon" if host.endswith("patreon.com") else ("Art shop" if host.endswith("threadless.com") and (base in _BANNER_LINK or (w and h and w >= 1.6 * h)) else "")
         if promo:
             if not any(l["url"].rstrip("/") == link.rstrip("/") for l in b["links"]):
-                b["links"].append({"label": promo, "url": link, "img": {"src": src, "w": w, "h": h}})
+                b["links"].append({"label": promo, "url": link, "img": {"src": src, "w": im.get("w"), "h": im.get("h")}})
             continue
         title = squash(html.unescape(im.get("alt") or im.get("title") or ""))
         alt = "" if _DULL.match(title or "x") or re.search(r"[_]|\d{4,}", title) else title
