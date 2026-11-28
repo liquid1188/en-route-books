@@ -1626,3 +1626,14 @@ pre { white-space: pre-wrap; }
 .doors { border-top: 1px solid var(--rule); }
 .acad-standard { max-width: 46rem; margin-top: 1.6rem; }
 .bulk { margin-bottom: 1.6rem; } .price-note { line-height: 1.5; }
+/* Series covers fan out like a hand of cards, each with a thin edge and a shadow on its left, so volumes
+   with the same design stay distinct. */
+.series-covers { justify-content: center; padding-top: 1.6rem; }
+.series-covers img { height: 136px; margin: 0 -22px -14px 0; outline: 1px solid rgba(0, 0, 0, .12); outline-offset: -1px; position: relative; transform-origin: 50% 100%;
+  box-shadow: -7px 4px 12px -5px rgba(0, 0, 0, .45), var(--shadow-book); }
+.series-covers img:nth-child(1) { transform: rotate(-7deg); z-index: 1; }
+.series-covers img:nth-child(2) { transform: rotate(-2.5deg) translateY(-4px); z-index: 2; }
+.series-covers img:nth-child(3) { transform: rotate(2.5deg) translateY(-4px); z-index: 3; }
+.series-covers img:nth-child(4) { transform: rotate(7deg); z-index: 4; }
+.series-covers img:only-child { transform: none; }
+.series-card:hover .series-covers img { transform: translateY(-6px); }
