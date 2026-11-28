@@ -41,9 +41,9 @@ body = (("This is a test of the En Route website notices.\n\n" if test else "")
         + f"{'This book was' if n == 1 else 'These books were'} added or changed in WordPress and "
         f"{'is' if n == 1 else 'are'} missing something the website needs:\n\n"
         + "\n".join(plain(l) for l in items)
-        + "\n\nPlease fix it in WordPress. The website picks up the change within the hour.\n\n"
+        + f"\n\nPlease fix it in WordPress. The website picks up the change within the hour, or right away if you press the button at {site}/refresh.\n\n"
         "Sent automatically by the En Route website. Questions: Andrew Likoudis, arlikoudis@gmail.com\n")
-msg = {"from": "En Route website <notices@lickitysplitweb.com>", "to": to,
+msg = {"from": "Andrew Likoudis, Lickity Split <hello@lickitysplitweb.com>", "to": to,
        "subject": ("Test: " if test else "") + f"En Route: {n} book{'s' if n != 1 else ''} missing details",
        "text": body, "reply_to": "arlikoudis@gmail.com"}
 if cc:
