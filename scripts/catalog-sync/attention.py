@@ -1,5 +1,5 @@
 """After a sync: list books that are new or changed in WordPress and are missing a description, a cover,
-or any way to buy or open them. The workflow posts the list to a GitHub issue, which emails the owner.
+or any way to buy or open them. The workflow posts the list to a GitHub issue and notify.py emails it to En Route.
 Books that were already missing these before stay quiet, so each problem is reported once."""
 import json, re, subprocess
 import paths  # noqa: F401  (moves into the work folder)

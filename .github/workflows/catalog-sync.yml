@@ -26,6 +26,10 @@ on:
         description: "Download the hand-built pages again instead of only the ones that changed"
         type: boolean
         default: false
+      test_email:
+        description: "Only send a test of the missing-details email to Andrew, then stop"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,6 +40,9 @@ env:
   # Vercel rebuilds only for commits by an author it knows, so the sync's commits are authored as the
   # repository owner. The committer stays the Actions bot, and the message says the sync made it.
   SYNC_AUTHOR: "Andrew Likoudis <arlikoudis@gmail.com>"
+  # Who gets the "books missing details" email (scripts/catalog-sync/notify.py), sent through Resend.
+  NOTICE_TO: "mahfood@wcatradio.com"
+  NOTICE_CC: "arlikoudis@gmail.com"
   # Where WordPress lives is set once, as "wpOrigin" in src/_data/site.json.
 
 concurrency:
@@ -43,7 +50,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Run by hand with "test_email" ticked: sends a sample missing-details email to NOTICE_CC and does nothing else.
+  test-email:
+    if: ${{ inputs.test_email }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Send a test email
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: python3 scripts/catalog-sync/notify.py --test
+
   sync:
+    if: ${{ !inputs.test_email }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -143,3 +162,10 @@ jobs:
           n=$(gh issue list --state open --search "Books missing details in:title" --json number -q '.[0].number')
           if [ -n "$n" ]; then gh issue comment "$n" --body-file "$f"
           else gh issue create --title "Books missing details" --body-file "$f"; fi
+
+      # The same list goes to En Route by email, so it can be fixed in WordPress. Each book is sent once.
+      - name: Email En Route about books missing details
+        if: hashFiles('scripts/catalog-sync/work/attention.md') != ''
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: python3 scripts/catalog-sync/notify.py
