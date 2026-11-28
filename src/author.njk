@@ -55,8 +55,7 @@ eleventyComputed:
       {%- if (a.bio | textlen) > 1300 %}<button class="more-btn" type="button" data-expand="bio" aria-expanded="false">Read more</button>{% endif %}
       {%- endif %}
       {%- if a.links.length %}<ul class="link-list">{% for l in a.links %}<li>
-        {%- if "substack.com" in l.url %}<a class="substack-link" href="{{ l.url }}" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#FF6719" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><span>{{ l.label }}<small>Read on Substack</small></span></a>
-        {%- else %}<a href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
+        {% include "linkitem.njk" %}</li>{% endfor %}</ul>{% endif %}
     </div>
     {%- endif %}
     <div class="author-books">

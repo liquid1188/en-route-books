@@ -61,6 +61,15 @@ def _caption(slug, src, title):
         cut = t[:180]; t = cut[:max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? ")) + 1] or ""
     return t
 
+# the same banner file goes to the same place on every page, even where one page left the link off
+_BANNER_LINK = {}
+for _r in raw.values():
+    for _im in _r.get("_images") or []:
+        _l = _im.get("link") or ""
+        if _im.get("src") and re.match(r"(?i)https?://([\w-]+[.])*(patreon|threadless)[.]com/", _l):
+            _BANNER_LINK.setdefault(_base(_im["src"]), collections.Counter())[_l] += 1
+_BANNER_LINK = {k: v.most_common(1)[0][0] for k, v in _BANNER_LINK.items()}
+
 def book_photos(slug, r, b):
     own = _base((b.get("cover") or {}).get("src", "")) if isinstance(b.get("cover"), dict) else ""
     shown = json.dumps({k: v for k, v in b.items() if k != "photos"}, default=str).lower()   # already on the page elsewhere
@@ -77,6 +86,17 @@ def book_photos(slug, r, b):
         if im.get("where") == "praise" and w and w < 320:   # small portraits beside endorsements
             continue
         seen.add(base)
+        # a banner that only sends the reader to the author's Patreon or shop is a small link card, not a photo
+        h = im.get("h") or 0
+        banner = bool(w and h and w >= 1.6 * h)
+        link = im.get("link") or (_BANNER_LINK.get(base, "") if banner else "")
+        m = re.match(r"https?://([^/]+)", link)
+        host = re.sub(r"^www[.]", "", m.group(1).lower()) if m else ""
+        promo = "Patreon" if host.endswith("patreon.com") else ("Art shop" if host.endswith("threadless.com") and banner else "")
+        if promo:
+            if not any(l["url"].rstrip("/") == link.rstrip("/") for l in b["links"]):
+                b["links"].append({"label": promo, "url": link, "img": {"src": src, "w": w, "h": h}})
+            continue
         title = squash(html.unescape(im.get("alt") or im.get("title") or ""))
         alt = "" if _DULL.match(title or "x") or re.search(r"[_]|\d{4,}", title) else title
         rec = {"src": src, "w": im.get("w"), "h": im.get("h"), "alt": alt}

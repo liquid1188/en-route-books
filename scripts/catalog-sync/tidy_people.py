@@ -107,8 +107,34 @@ def listify(bio):
         return html
     return re.sub(r"<p>(.*?)</p>", one_para, bio, flags=re.S)
 
+# Link cards (Patreon, art shop) on books written by one person alone also go on that person's page,
+# with the same small picture.
+import os
+cards = {}
+books_path = os.path.join(os.path.dirname(path), "books.json")
+if os.path.exists(books_path):
+    for b in json.load(open(books_path)):
+        who = [x.get("slug") if isinstance(x, dict) else x for x in (b.get("people") or [])]
+        if len(who) != 1:
+            continue
+        for l in b.get("links") or []:
+            if l.get("img"):
+                cards.setdefault(who[0], {}).setdefault(l["url"].rstrip("/"), l)
+
 changed = 0
 for p in people:
+    mine = cards.get(p["slug"], {})
+    if mine:
+        links = [dict(l) for l in (p.get("links") or [])]
+        for l in links:
+            c = mine.get((l.get("url") or "").rstrip("/"))
+            if c and not l.get("img"):
+                l["img"] = c["img"]
+        for u, c in mine.items():
+            if "patreon.com/" in u and not any("patreon.com/" in (l.get("url") or "") for l in links):
+                links.append({"label": c["label"], "url": c["url"], "img": c["img"]})
+        if links != (p.get("links") or []):
+            p["links"] = links; changed += 1
     bio = p.get("bio") or ""
     new = listify(fix_vague(bio, p["slug"])) if bio else bio
     if new != bio:

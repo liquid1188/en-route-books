@@ -223,7 +223,7 @@ for b in books:
     # links & editions
     links = []; editions = []
     for l in b["links"]:
-        if MONEY_RX.search(l["url"]):
+        if MONEY_RX.search(l["url"]) and "patreon.com/" not in l["url"]:   # an author's Patreon shows as a small link card (Nov 2026)
             continue
         url = fix_internal(f'href="{l["url"]}"')[6:-1]
         lab = l["label"]
@@ -235,7 +235,7 @@ for b in books:
         if m and lang and re.search(r"(?i)read it|ahora|now in|disponible|available in|edition|edici[oó]n|version|versi[oó]n|en espa|in english|l[eé]elo|lisez", l["label"]):
             editions.append({"slug": m.group(1), "lang": lang})
             continue
-        links.append({"label": lab, "url": url})
+        links.append({"label": lab, "url": url, **({"img": l["img"]} if l.get("img") else {})})
     rec["links"] = links
     rec["_editions"] = editions
     rec["notes"] = [fix_internal(n["h"]) for n in b["_notes"] if len(plain(n["h"])) > 8][:8]
