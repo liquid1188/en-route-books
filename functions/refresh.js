@@ -5,8 +5,11 @@
 //   GITHUB_TOKEN  a fine-grained token for liquid1188/en-route-books with Actions: Read and write
 const REPO = "liquid1188/en-route-books";
 const WF = "catalog-sync.yml";
+// The token is read from GITHUB_TOKEN, or from any secret holding a GitHub token (the one saved in Cloudflare is
+// named "En Route scoped GitHub token").
+const tokenOf = env => env.GITHUB_TOKEN || Object.values(env).find(v => typeof v === "string" && /^(github_pat_|ghp_)/.test(v));
 const gh = (env, path, init = {}) => fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WF}${path}`, {
-  ...init, headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "en-route-refresh", ...(init.headers || {}) } });
+  ...init, headers: { Authorization: `Bearer ${tokenOf(env)}`, Accept: "application/vnd.github+json", "User-Agent": "en-route-refresh", ...(init.headers || {}) } });
 
 const page = (msg) => new Response(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Update the website</title><body style="font:18px/1.5 system-ui;max-width:34rem;margin:3rem auto;padding:0 1rem;color:#13293d">
@@ -17,7 +20,7 @@ const page = (msg) => new Response(`<!doctype html><meta name="viewport" content
 
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
-  if (!env.GITHUB_TOKEN) return page("This button is not set up yet.");
+  if (!tokenOf(env)) return page("This button is not set up yet.");
   const auto = url.searchParams.get("auto") === "1";
   if (request.method !== "POST" && !auto) return page("Press the button after you finish editing in WordPress.");
   // skip if a run is already going or started in the last 10 minutes
