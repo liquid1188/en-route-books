@@ -12,5 +12,6 @@
  "preview": "https://en-route-books.vercel.app",
  "web3formsKey": "cd257f0f-19ad-4263-96da-e3345890fbc4",
  "manuscriptUploads": false,
- "wpOrigin": "https://wp.enroutebooksandmedia.com"
+ "wpOrigin": "https://wp.enroutebooksandmedia.com",
+ "shareHost": "https://en-route-books.pages.dev"
 }

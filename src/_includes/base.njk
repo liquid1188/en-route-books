@@ -26,7 +26,11 @@
   {#- While the site is a proposal, link previews point at the preview address, where the page and its picture can be found. -#}
   {%- set shareBase = site.preview if (site.setupMode and site.preview) else site.url %}
   <meta property="og:url" content="{{ shareBase }}{{ page.url }}">
-  <meta property="og:image" content="{{ ogImage or (shareBase ~ '/images/share-card.png') }}">
+  {#- Pictures for link previews that live on this site are served from its second address (site.shareHost), which
+      every network can reach even while the main domain's move is still spreading. -#}
+  {%- set shareImg = ogImage or (shareBase ~ '/images/share-card.png') %}
+  {%- if site.shareHost and not site.setupMode %}{% set shareImg = shareImg | replace(site.url ~ '/images/', site.shareHost ~ '/images/') %}{% endif %}
+  <meta property="og:image" content="{{ shareImg }}">
   {%- if not ogImage %}
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">

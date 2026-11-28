@@ -558,6 +558,10 @@ collections:
           - { name: wcattv, label: WCAT TV link }
           - { name: web3formsKey, label: Form key (Web3Forms), required: false, hint: "Leave empty and the contact form opens the visitor's email app instead. With En Route's own Web3Forms key, messages go straight to En Route's inbox." }
           - { name: setupMode, label: Design proposal mode, widget: boolean, hint: "On: a short preview note shows at the bottom of every page and search engines are asked not to list the site. Turn off at launch." }
+          # Kept as they are when Settings is saved. They are set in the file, not here.
+          - { name: wpOrigin, widget: hidden }
+          - { name: manuscriptUploads, widget: hidden }
+          - { name: shareHost, widget: hidden }
 
   # The lists the search boxes read. Written by the hourly sync. Hidden from the editor on purpose.
   - name: lists
