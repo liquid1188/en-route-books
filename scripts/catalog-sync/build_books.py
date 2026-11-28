@@ -87,7 +87,13 @@ for slug, r in raw.items():
     first = plain(desc[0]["h"]) if desc else ""
     epi = bool(desc) and len(desc) >= 2 and len(first) < 300 and bool(re.match(r"^[“\"«]", first)) and not desc[0].get("li")
     b["desc"] = render_blocks(desc, epigraph=epi)
-    body = [plain(d["h"]) for d in desc[(1 if epi else 0):] if len(plain(d["h"])) > 40]
+    # The short blurb is the first real paragraph: not the epigraph, and not a heading that is only a label.
+    # A heading is a label when it is in capitals, names contributors, or is not a sentence.
+    def label_line(d):
+        t = plain(d["h"])
+        return bool(re.match(r"h[1-6]$", d.get("tag") or "")) and (t.upper() == t or not re.search(r"[.?!…”\"]$", t)
+               or bool(re.match(r"(?i)(contributing authors|contributors|assembled|edited|compiled|translated|by)\b", t)))
+    body = [plain(d["h"]) for d in desc[(1 if epi else 0):] if len(plain(d["h"])) > 40 and not label_line(d)]
     blurb = body[0] if body else (first or "")
     if len(blurb) > 230:
         cut = blurb[:230]; cut = cut[:cut.rfind(" ")] if " " in cut else cut

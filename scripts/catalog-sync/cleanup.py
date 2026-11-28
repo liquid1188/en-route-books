@@ -160,6 +160,9 @@ def run(final, people, links):
         d = re.sub(r"(?i)\s*Pre-?order now by clicking[^.<]*\.", "", d)
         d = re.sub(r"(?i)\s*Books will be ready for shipping[^.<]*\.", "", d)
         d = re.sub(r"(?i)\s*(?:To order|Order)[^.<]{0,60}\bPayPal\b[^.<]*\.", "", d)
+        # the offer stays, the pointer to a button that is not on this site goes: "Just pay shipping by clicking on the PayPal link below."
+        d = re.sub(r"(?i)\s+by clicking (?:on )?the PayPal (?:link|button)(?: below)?", "", d)
+        d = re.sub(r"(?i)\s+via (?:this|the) PayPal (?:link|button)(?: below)?", "", d)
         d = re.sub(r"<p>\s*</p>", "", d)
         if len(d) != n0:
             st["stale order notes"] += 1

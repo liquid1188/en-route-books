@@ -131,12 +131,19 @@ def unwrap_all(s):
     return fix_tags(s)
 
 
+# a price that ends a paragraph of description: "… Paperback $7.95| Kindle $5.99"
+PRICE_TAIL = re.compile(r"((?:Paperback|Hardcover|Hardback|Kindle|eBook|e-Book|Audible|Audiobook|Nook)\s*:?\s*\$\s?\d+(?:[.,]\d\d)?(?:\s*(?:\||,|/|and)?\s*(?:Paperback|Hardcover|Hardback|Kindle|eBook|e-Book|Audible|Audiobook|Nook)\s*:?\s*\$\s?\d+(?:[.,]\d\d)?)*)\s*$", re.I)
+
+
 def parse_post(post, root, media, known_slugs, cats):
     """root: BeautifulSoup node holding the Divi content."""
     for g in root.select(".et_pb_blog_grid_wrapper, .et_pb_posts, .et_pb_blog_grid, .et_pb_shop, script, style, noscript"):
         if g.name == "script" and "spreaker" in (g.get("src") or ""):
             continue
         g.decompose()
+    for f in root.select("form"):
+        if not f.find(["input", "select", "textarea", "button"]):
+            f.unwrap()          # a form with no fields is a leftover wrapper; its text is ordinary page text
     paypal_form = bool(root.select('form[action*="paypal"]'))
     wp_title = squash(html.unescape(post["title"]["rendered"]))
     b = {"slug": post["slug"], "wpId": post["id"], "url": f"https://enroutebooksandmedia.com/{post['slug']}/",
@@ -233,10 +240,14 @@ def parse_post(post, root, media, known_slugs, cats):
                     if kind == "blank":
                         continue
                     # a heading inside the title block that repeats the title or carries the byline
-                    if state == "main" and i == title_idx and not byline and re.match(r"(?i)^(by|authored by|edited by|ed\. by|editors?,|por|par|di|written by|compiled by|translated by)\b", t):
+                    if state == "main" and i == title_idx and not byline and (re.match(r"(?i)^(by|authored by|edited by|ed\. by|editors?,|por|par|di|written by|compiled by|translated by)\b", t) or re.match(r"(?i)^eds?\.\s+\S", t)):
                         byline = t; continue
                     if state == "pre" and kind == "other":
                         pre_notes.append({"h": inline_html(el, known_slugs), "tag": "h"}); continue
+                    # A line in capitals that opens the description (before any text, price or button) is the book's
+                    # tagline, not the start of a new section. Without this the whole description lands in a side section.
+                    if state == "main" and kind == "other" and tag in ("h3", "h4") and not desc and not buttons and not price_line and not sections:
+                        add_block_to(desc, el, {**ctx, "tag": "h4"}); continue
                     cur = {"kind": kind, "heading": squash(label), "blocks": [], "level": tag}
                     sections.append(cur); state = "section"; desc_open = False
                     continue
@@ -254,6 +265,14 @@ def parse_post(post, root, media, known_slugs, cats):
                         price_line = t; continue
                     if not byline and not desc and len(t) < 160 and re.match(r"(?i)^(by|authored by|edited by|ed\. by|editors?[,:]|por|par|written by|compiled by|translated by|illustrated by)\b", t):
                         byline = t; continue
+                    tail = PRICE_TAIL.search(t) if not price_line else None
+                    if tail and tail.start() > 30:
+                        price_line = tail.group(1)
+                        h = inline_html(el, known_slugs); cut = h.rfind(tail.group(1)[:14])
+                        if cut > 0 and plain(h[:cut]):
+                            desc.append({"h": h[:cut].rstrip(" |,;"), "tag": ctx.get("tag", "p"), "quote": bool(ctx.get("quote")), "li": bool(ctx.get("li"))})
+                            continue
+                        price_line = ""        # could not separate it cleanly: leave the paragraph as it is
                     add_block_to(desc, el, ctx); continue
                 if state == "section" and cur is not None:
                     add_block_to(cur["blocks"], el, ctx)
