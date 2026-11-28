@@ -21,9 +21,16 @@
   <meta property="og:type" content="{{ ogType or 'website' }}">
   <meta property="og:title" content="{{ title or site.name }}">
   <meta property="og:description" content="{{ pageDesc }}">
-  <meta property="og:url" content="{{ canon }}">
-  <meta property="og:image" content="{{ ogImage or (site.url ~ '/images/crest-512.png') }}">
-  <meta name="twitter:card" content="{% if ogImage %}summary_large_image{% else %}summary{% endif %}">
+  {#- While the site is a proposal, link previews point at the preview address, where the page and its picture can be found. -#}
+  {%- set shareBase = site.preview if (site.setupMode and site.preview) else site.url %}
+  <meta property="og:url" content="{{ shareBase }}{{ page.url }}">
+  <meta property="og:image" content="{{ ogImage or (shareBase ~ '/images/share-card.png') }}">
+  {%- if not ogImage %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.name }}. {{ site.tagline }}">
+  {%- endif %}
+  <meta name="twitter:card" content="summary_large_image">
   <script>/* The book's cover travels between a card and its page. Runs before first paint, in browsers that support it. */
   addEventListener("pagereveal",function(e){try{var d=document,r=d.documentElement;d.querySelectorAll("[data-vt]").forEach(function(el){el.style.viewTransitionName="";el.removeAttribute("data-vt")});r.classList.remove("vt-card");if(!e.viewTransition||!window.navigation||!navigation.activation||!navigation.activation.from)return;var m=new URL(navigation.activation.from.url).pathname.match(/\/books\/([^\/]+)\/$/);if(!m)return;if(/\/books\/[^\/]+\/$/.test(location.pathname)&&navigation.activation.navigationType!=="traverse")return;var img=d.querySelector('a[data-slug="'+CSS.escape(decodeURIComponent(m[1]))+'"] img');if(!img)return;img.style.viewTransitionName="cover";img.setAttribute("data-vt","");r.classList.add("vt-card");e.viewTransition.finished.finally(function(){img.style.viewTransitionName="";img.removeAttribute("data-vt");r.classList.remove("vt-card")})}catch(x){}});</script>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin/*"}}]},"eagerness":"moderate"}]}</script>

@@ -530,6 +530,7 @@ collections:
           - { name: city, label: City }
           - { name: url, label: Web address of the finished site }
           - { name: live, label: Web address of the current site }
+          - { name: preview, label: Web address of this preview, required: false, hint: "Used for link previews while design proposal mode is on." }
           - { name: wcat, label: WCAT Radio link }
           - { name: wcattv, label: WCAT TV link }
           - { name: web3formsKey, label: Form key (Web3Forms), required: false, hint: "Leave empty and the contact form opens the visitor's email app instead. With En Route's own Web3Forms key, messages go straight to En Route's inbox." }
