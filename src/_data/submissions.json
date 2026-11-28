@@ -128,9 +128,9 @@
   "consult": {
     "enabled": false,
     "heading": "Theological Review",
-    "text": "An optional read of a manuscript for doctrinal clarity before it goes to the editors, with Andrew Likoudis, MA in Catholic Studies.",
+    "text": "A second opinion on your manuscript before it goes to the editors. Andrew Likoudis, MA in Catholic Studies, reads it and gives qualified feedback on its theological coherence.",
     "cta": "Ask about a review",
     "url": "https://andrewlikoudis.com",
-    "note": "An optional service, arranged directly with Andrew Likoudis. It is not an imprimatur and has no bearing on whether En Route accepts a manuscript."
+    "note": "An optional service. It is not an imprimatur and has no bearing on whether En Route accepts a manuscript."
   }
 }
