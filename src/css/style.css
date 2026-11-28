@@ -1625,3 +1625,4 @@ pre { white-space: pre-wrap; }
 .shelf-band { background: var(--white); --bg: var(--white); }
 .doors { border-top: 1px solid var(--rule); }
 .acad-standard { max-width: 46rem; margin-top: 1.6rem; }
+.bulk { margin-bottom: 1.6rem; } .price-note { line-height: 1.5; }

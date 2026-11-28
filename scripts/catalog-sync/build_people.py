@@ -181,7 +181,9 @@ for b in books:
                         pos = t.find(l)
                         if hit is None or pos < hit[0]:
                             hit = (pos, k)
-                if hit and hit[0] < 70:
+                # a paragraph that opens with "He" or "She" goes on about the person before it, even when it names someone else
+                cont = cur is not None and i > 0 and re.match(r"(he|she|his|her)\b", t)
+                if hit and hit[0] < 70 and not cont:
                     cur = hit[1]
                 elif cur and other_person(traw, cur):
                     cur = None

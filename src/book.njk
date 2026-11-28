@@ -52,7 +52,7 @@ eleventyComputed:
       {%- endif %}
       {%- set anyPrice = false %}{% for f in b.formats %}{% if f.price %}{% set anyPrice = true %}{% endif %}{% endfor %}
       {%- if b.price and not anyPrice %}<p class="price-line">{{ b.price }}</p>{% endif %}
-      {%- if anyPrice %}<p class="price-note">Prices as listed by En Route. The retailer’s price may differ.</p>{% endif %}
+      {%- if anyPrice %}<p class="price-note">Prices as listed by En Route.<br>The retailer’s price may differ.</p>{% endif %}
       {%- if b.intl.length %}
       <details class="intl"><summary>Buying outside the United States</summary>
         <ul>{% for f in b.intl %}<li><a href="{{ f.url }}" rel="noopener">{{ f.label }}, {{ f.region }}</a><span>{{ f.store }}{% if f.note %} · {{ f.note }}{% endif %}</span></li>{% endfor %}</ul>
@@ -62,7 +62,7 @@ eleventyComputed:
         <button class="tool-btn" type="button" data-save aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span data-save-label>Save to my list</span></button>
         <button class="tool-btn" type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 13v6h14v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share</span></button>
       </div>
-      <p class="bulk">Bookstores, parishes, and schools: <a href="/institutions/">order direct at a discount</a>.</p>
+      <p class="bulk">Bookstores, parishes, and schools:<br><a href="/institutions/">Order direct at a discount</a>.</p>
     </div>
     <dl class="details">
       {%- if b.subjects.length %}<dt>Subject</dt><dd>{% for c in b.subjects %}<a href="/category/{{ cat.subjectSlug[c] }}/">{{ c }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
@@ -93,14 +93,6 @@ eleventyComputed:
 
     </header>
 
-    <nav class="jump" aria-label="On this page">
-      {%- if b.desc %}<a href="#about-book">About the Book</a>{% endif %}
-      {%- if b.praise.length %}<a href="#praise">Praise <span>{{ b.praise.length }}</span></a>{% endif %}
-      {%- if b.about.length %}<a href="#author">{{ b.about[0].label }}</a>{% endif %}
-      {%- if b.reviews.length %}<a href="#reviews">Reviews <span>{{ b.reviews.length }}</span></a>{% endif %}
-      {%- if hasMedia %}<a href="#conversation">Watch and Listen <span>{{ yt.length + b.audio.length + b.embeds.length }}</span></a>{% endif %}
-      {%- if b.contents %}<a href="#contents">Contents</a>{% endif %}
-    </nav>
 
     {%- if b.desc %}
     <section class="prose desc{% if (b.desc | textlen) > 1900 %} clamp{% endif %}" id="about-book" aria-label="About the book">
