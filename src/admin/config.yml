@@ -16,7 +16,7 @@ logo_url: /images/crest-512.png
 # HOW THIS EDITOR IS ORGANIZED
 # Books and authors are never typed in by hand here. Every "Book" or "Author" box is a search box:
 # start typing a title or a name and pick from the list. The catalog itself (titles, covers, prices,
-# author biographies) is edited in WordPress as always; the nightly sync copies it here and adds any
+# author biographies) is edited in WordPress as always; the hourly sync copies it here and adds any
 # new book to these search boxes. Plain-words help is at /admin/guide/.
 
 collections:
@@ -98,7 +98,7 @@ collections:
                 label_singular: author
                 widget: list
                 summary: "{{fields.slug}}"
-                hint: "These show on the homepage and at the top of the Authors page. The homepage row starts in a different place each day so the same faces do not always lead."
+                hint: "These show on the homepage and at the top of the Authors page, in this order. The first six always lead. After them, the homepage row starts in a different place each day so everyone gets a turn near the front."
                 fields:
                   - { name: slug, label: Author, widget: relation, collection: lists, file: picker, value_field: "people.*.slug", display_fields: ["people.*.label"], search_fields: ["people.*.label"], hint: "Start typing a name." }
                   - { name: line, label: One line about them, widget: text, hint: "One plain sentence. Only what their biography supports." }
@@ -534,9 +534,9 @@ collections:
           - { name: wcat, label: WCAT Radio link }
           - { name: wcattv, label: WCAT TV link }
           - { name: web3formsKey, label: Form key (Web3Forms), required: false, hint: "Leave empty and the contact form opens the visitor's email app instead. With En Route's own Web3Forms key, messages go straight to En Route's inbox." }
-          - { name: setupMode, label: Design proposal mode, widget: boolean, hint: "On: the proposal banner shows and search engines are asked not to list the site. Turn off at launch." }
+          - { name: setupMode, label: Design proposal mode, widget: boolean, hint: "On: a short preview note shows at the bottom of every page and search engines are asked not to list the site. Turn off at launch." }
 
-  # The lists the search boxes read. Written by the nightly sync. Hidden from the editor on purpose.
+  # The lists the search boxes read. Written by the hourly sync. Hidden from the editor on purpose.
   - name: lists
     label: Search lists
     hide: true

@@ -1,7 +1,7 @@
 name: Catalog sync
 
-# Copies the catalog from WordPress into this site every night, so a book published in WordPress
-# shows up here the next morning without anyone running anything.
+# Copies the catalog from WordPress into this site every hour, so a book published in WordPress
+# shows up here within about an hour without anyone running anything.
 #
 # What a run does, in order:
 #   1. downloads posts, pages and images from enroutebooksandmedia.com (only what changed since last time)
@@ -15,7 +15,7 @@ name: Catalog sync
 
 on:
   schedule:
-    - cron: "23 9 * * *"          # 09:23 UTC every day, before the US morning
+    - cron: "23 * * * *"          # 23 minutes past every hour (off the hour, when GitHub is less busy)
   workflow_dispatch:
     inputs:
       allow_big_change:
@@ -65,7 +65,8 @@ jobs:
 
       # Downloads from earlier runs. Without them the run still works; it only takes longer.
       - name: Bring back earlier downloads
-        uses: actions/cache@v6
+        id: downloads
+        uses: actions/cache/restore@v6
         with:
           path: scripts/catalog-sync/work
           key: catalog-work-${{ github.run_id }}
@@ -84,6 +85,7 @@ jobs:
         run: node scripts/check-build.mjs
 
       - name: Save the changes
+        id: save
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -92,6 +94,7 @@ jobs:
             echo "Nothing changed in WordPress since the last run."
             exit 0
           fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit --author="$SYNC_AUTHOR" -F scripts/catalog-sync/work/summary.txt
@@ -100,3 +103,12 @@ jobs:
           git push origin HEAD:main
           # a push made by a workflow does not start other workflows, so start the Pages copy by hand
           gh workflow run deploy.yml --ref main || echo "Could not start the GitHub Pages deploy; the Vercel site is not affected."
+
+      # Most hourly runs find nothing new, and the downloads they started with are still good, so
+      # they are kept again only when something changed or there were none to start from.
+      - name: Keep the downloads for next time
+        if: steps.save.outputs.changed == 'true' || steps.downloads.outputs.cache-matched-key == ''
+        uses: actions/cache/save@v6
+        with:
+          path: scripts/catalog-sync/work
+          key: catalog-work-${{ github.run_id }}

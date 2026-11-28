@@ -43,7 +43,6 @@
 </head>
 <body class="{% if page.url == '/' %}home{% endif %}{% if bodyClass %} {{ bodyClass }}{% endif %}">
 <a class="skip" href="#main">Skip to content</a>
-{% if site.setupMode %}<p class="proposal-bar">Design proposal for En Route Books and Media. The current site is <a href="{{ site.live }}">enroutebooksandmedia.com</a>.</p>{% endif %}
 <header class="site-head" id="top">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="En Route Books and Media, home"><img src="/images/wordmark-white.png" alt="En Route Books and Media. Make the time." width="1707" height="355"></a>
@@ -138,6 +137,9 @@
     <span class="copy">&copy; {{ today | year }} En Route Books and Media, LLC. Member, Association of Catholic Publishers.</span>
     <span class="util"><a href="/ai-policy/">AI Policy</a><a href="/privacy/">Privacy</a><a href="/admin/">Editor sign-in</a><a href="https://lickitysplitweb.com">Site by Lickity Split Web Design</a><a href="#top">Back to top</a></span>
   </div>
+  {%- if site.setupMode %}
+  <p class="wrap preview-note">Preview of a proposed new site. The current site is <a href="{{ site.live }}">enroutebooksandmedia.com</a>.</p>
+  {%- endif %}
 </footer>
 <div class="toast" role="status" aria-live="polite" hidden></div>
 <script src="/js/site.js?v={{ buildId }}" defer></script>

@@ -1,7 +1,7 @@
 # En Route Books and Media
 
 The website for En Route Books and Media. A static site built with Eleventy. While `setupMode` is on
-in `src/_data/site.json` it is a design proposal: it shows a banner saying so and asks search engines
+in `src/_data/site.json` it is a design proposal: a line at the bottom of every page says so, and search engines are asked
 not to list it.
 
 Preview: https://en-route-books.vercel.app (redeploys on every push to `main`).
@@ -38,15 +38,16 @@ The catalog files are written by the sync. Do not edit them by hand. Corrections
 ## WordPress stays the place books are edited
 
 Books, authors and the standing pages are still edited in WordPress. The workflow in
-`.github/workflows/catalog-sync.yml` copies them here every night at 09:23 UTC, checks the result,
-and saves it to `main`, which rebuilds the preview. To run it sooner, open the Actions tab on GitHub,
+`.github/workflows/catalog-sync.yml` copies them here every hour (at 23 minutes past), checks the result,
+and saves it to `main`, which rebuilds the preview. A book published in WordPress is on this site
+within about an hour. To run it sooner, open the Actions tab on GitHub,
 choose Catalog sync, and press Run workflow.
 
 A run saves nothing when the download looks wrong (the catalog shrank, covers or prices went missing,
 a page links nowhere). GitHub emails the repository owner, and the site stays as it was.
 
 GitHub switches off scheduled workflows in a repository that has had no commits for 60 days. If the
-nightly copy has stopped, open the Actions tab and switch it back on.
+hourly copy has stopped, open the Actions tab and switch it back on.
 
 ## Pages
 

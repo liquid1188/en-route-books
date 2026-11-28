@@ -91,12 +91,8 @@
     "more": "All authors",
     "people": [
       {
-        "slug": "ronda-chervin",
-        "line": "Co-founder of En Route. Philosopher, convert, and author of dozens of books on the spiritual life."
-      },
-      {
-        "slug": "dennis-billy",
-        "line": "Redemptorist priest and professor emeritus of the Alphonsian Academy in Rome."
+        "slug": "matt-fradd",
+        "line": "Creator and host of the Pints With Aquinas podcast."
       },
       {
         "slug": "yves-congar",
@@ -107,16 +103,24 @@
         "line": "Convert from Greek Orthodoxy and Catholic apologist."
       },
       {
-        "slug": "jane-adolphe",
-        "line": "Canon lawyer and civil attorney. Professor of law at Ave Maria School of Law."
-      },
-      {
         "slug": "mortimer-adler",
         "line": "American philosopher and educator in the Aristotelian and Thomistic traditions (1902–2001)."
       },
       {
-        "slug": "andrew-likoudis",
-        "line": "Catholic scholar working in ecclesiology, ecumenism, and liturgy. Digital Editor of Where Peter Is."
+        "slug": "alfred-hughes",
+        "line": "Archbishop Emeritus of New Orleans."
+      },
+      {
+        "slug": "john-cush",
+        "line": "Priest of the Diocese of Brooklyn and Editor-in-Chief of Homiletic and Pastoral Review."
+      },
+      {
+        "slug": "ronda-chervin",
+        "line": "Co-founder of En Route. Philosopher, convert, and author of dozens of books on the spiritual life."
+      },
+      {
+        "slug": "dennis-billy",
+        "line": "Redemptorist priest and professor emeritus of the Alphonsian Academy in Rome."
       },
       {
         "slug": "james-keating",
@@ -127,56 +131,44 @@
         "line": "Professor of dogmatic theology at Sacred Heart Major Seminary in Detroit."
       },
       {
-        "slug": "matt-fradd",
-        "line": "Creator and host of the Pints With Aquinas podcast."
+        "slug": "jane-adolphe",
+        "line": "Canon lawyer and civil attorney. Professor of law at Ave Maria School of Law."
       },
       {
-        "slug": "annabelle-moseley",
-        "line": "Award-winning American poet and author of nine books."
+        "slug": "andrew-likoudis",
+        "line": "Catholic scholar working in ecclesiology, ecumenism, and liturgy. Digital Editor of Where Peter Is."
       },
       {
-        "slug": "donald-boland",
-        "line": "Sydney lawyer and philosopher, a founding member of the Centre for Catholic Studies."
+        "slug": "fulvio-di-blasi",
+        "line": "Thomistic philosopher and attorney. Director of the Thomas International Center for Philosophical Studies."
       },
       {
         "slug": "peter-redpath",
         "line": "Retired professor of philosophy at St. John’s University, New York."
       },
       {
-        "slug": "alfred-hughes",
-        "line": "Archbishop Emeritus of New Orleans."
-      },
-      {
-        "slug": "gerard-verschuuren",
-        "line": "Human geneticist with a doctorate in the philosophy of science."
+        "slug": "kevin-vost",
+        "line": "Doctor of clinical psychology who has taught at Aquinas College in Nashville."
       },
       {
         "slug": "donald-demarco",
         "line": "Senior Fellow of Human Life International and professor emeritus at St. Jerome’s University."
       },
       {
-        "slug": "francis-etheredge",
-        "line": "Freelance writer and speaker."
-      },
-      {
-        "slug": "lawrence-tucker",
-        "line": "Missionary priest of the Society of Our Lady of the Most Holy Trinity."
-      },
-      {
-        "slug": "john-cush",
-        "line": "Priest of the Diocese of Brooklyn and Editor-in-Chief of Homiletic and Pastoral Review."
-      },
-      {
-        "slug": "mary-kloska",
-        "line": "From Elkhart, Indiana. Spent almost twenty years in the missions serving the poor."
-      },
-      {
-        "slug": "kevin-vost",
-        "line": "Doctor of clinical psychology who has taught at Aquinas College in Nashville."
-      },
-      {
         "slug": "dennis-bonnette",
         "line": "Taught philosophy at Niagara University for thirty-six years."
+      },
+      {
+        "slug": "gerard-verschuuren",
+        "line": "Human geneticist with a doctorate in the philosophy of science."
+      },
+      {
+        "slug": "francis-tiso",
+        "line": "Priest and scholar of inter-religious dialogue. Teaches Tibetan Buddhism at the Pontifical Gregorian University."
+      },
+      {
+        "slug": "annabelle-moseley",
+        "line": "Award-winning American poet and author of nine books."
       },
       {
         "slug": "fiorella-de-maria",
@@ -185,6 +177,30 @@
       {
         "slug": "marysia-weber",
         "line": "Religious Sister of Mercy of Alma, Michigan, and a physician certified in psychiatry."
+      },
+      {
+        "slug": "mary-kloska",
+        "line": "From Elkhart, Indiana. Spent almost twenty years in the missions serving the poor."
+      },
+      {
+        "slug": "andrew-mioni",
+        "line": "Author of Altar Against Altar, an analysis of radical traditionalism, and The Sacrifice of Praise."
+      },
+      {
+        "slug": "gary-campbell",
+        "line": "Writer in Australia and a former priest of the Society of St Pius X."
+      },
+      {
+        "slug": "donald-boland",
+        "line": "Sydney lawyer and philosopher, a founding member of the Centre for Catholic Studies."
+      },
+      {
+        "slug": "lawrence-tucker",
+        "line": "Missionary priest of the Society of Our Lady of the Most Holy Trinity."
+      },
+      {
+        "slug": "francis-etheredge",
+        "line": "Freelance writer and speaker."
       },
       {
         "slug": "paul-likoudis",

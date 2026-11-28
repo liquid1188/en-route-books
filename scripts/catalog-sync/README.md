@@ -3,9 +3,9 @@
 These scripts read the live WordPress site (enroutebooksandmedia.com) and write the data files the
 new site is built from. WordPress stays the place books, authors and standing pages are edited.
 
-## It runs by itself every night
+## It runs by itself every hour
 
-`.github/workflows/catalog-sync.yml` runs the sync at 09:23 UTC, then `guard.py`, then a build and
+`.github/workflows/catalog-sync.yml` runs the sync at 23 minutes past each hour, then `guard.py`, then a build and
 `scripts/check-build.mjs`, and saves the result to `main` only when all of that passes and something
 changed. To run it sooner, use Run workflow on the Actions tab. The two boxes there:
 
@@ -25,7 +25,7 @@ Vercel rebuilds for them; the committer is the Actions bot.
 ```
 pip install -r requirements.txt
 ./sync.sh
-python3 guard.py              # optional: the same safety check the nightly run uses
+python3 guard.py              # optional: the same safety check the hourly run uses
 npx @11ty/eleventy            # from the repo root, to build the site
 node scripts/check-build.mjs  # from the repo root
 ```

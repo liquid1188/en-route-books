@@ -110,7 +110,7 @@ permalink: /
     <div class="band-head"><h2 id="h-authors">{{ home.authors.heading }}</h2><a class="textlink" href="/authors/">{{ home.authors.more }}</a></div>
     <div class="rail portraits-rail" data-rail>
       <div class="rail-track" tabindex="0" role="group" aria-label="{{ home.authors.heading }}">
-      {%- for a in home.authors.people | rotate(today) %}{% set p = cat.person[a.slug] %}{% if p %}
+      {%- for a in home.authors.people | rotate(today, home.authors.lead or 6) %}{% set p = cat.person[a.slug] %}{% if p %}
         <a class="portrait" href="/authors/{{ p.slug }}/">
           <span class="portrait-photo">{% if p.photo %}<img src="{{ p.photo }}" alt="" width="480" height="480" loading="lazy" decoding="async">{% else %}<span class="monogram" aria-hidden="true">{{ p.sort | truncate(1, true, "") }}</span>{% endif %}</span>
           <strong>{{ p.name }}</strong><span class="line">{{ a.line }}</span>

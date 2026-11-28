@@ -67,7 +67,8 @@ export default function (eleventyConfig) {
   // the first n books that each have a different lead author
   eleventyConfig.addFilter("spread", (arr, n = 3) => { const seen = new Set(); const out = []; for (const b of arr || []) { const k = b.authorSlug || b.author || b.slug; if (seen.has(k)) continue; seen.add(k); out.push(b); if (out.length >= n) break; } return out; });
   // Start a list at a different place each day, so a long row of featured names does not always lead with the same faces.
-  eleventyConfig.addFilter("rotate", (arr, date) => { const a = arr || []; if (!a.length) return a; const d = new Date(date || Date.now()); const day = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); const k = (day * 3) % a.length; return a.slice(k).concat(a.slice(0, k)); });
+  // A different starting point each day, so everyone on a long list gets a turn near the front. The first `keep` stay where they are.
+  eleventyConfig.addFilter("rotate", (arr, date, keep = 0) => { const all = arr || []; const head = all.slice(0, keep); const a = all.slice(keep); if (!a.length) return all; const d = new Date(date || Date.now()); const day = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); const k = (day * 3) % a.length; return head.concat(a.slice(k), a.slice(0, k)); });
   // What the homepage stage needs to show a book.
   eleventyConfig.addFilter("stage", (b) => ({ s: b.slug, t: b.title, u: b.subtitle || "", a: b.author + (b.authorNote ? `, ${b.authorNote}` : ""), d: clipText(b.blurb, 190), c: b.tone || "#123047", k: b.ink === "d" ? 1 : 0, i: b.cover.src, r: b.cover.set || "", w: b.cover.w, h: b.cover.h, f: b.fullTitle }));
   // Books that belong to a section built from subjects (see imprints.json).

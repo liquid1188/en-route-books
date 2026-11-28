@@ -72,8 +72,9 @@ p { margin: 0 0 1.1em; max-width: 66ch; text-wrap: pretty; }
 .search-bar input { flex: 1; min-width: 0; font: inherit; padding: .85rem 1rem; border: 1px solid var(--rule); background: #fff; border-radius: 0; }
 
 /* ---------- 3. Header ---------- */
-.proposal-bar { margin: 0; max-width: none; background: var(--paper-2); color: var(--ink-2); font-size: .82rem; text-align: center; padding: .45rem var(--gutter); border-bottom: 1px solid var(--rule); }
-.proposal-bar a { color: var(--ink); }
+/* While the site is a proposal, one quiet line at the very bottom says so. */
+.preview-note { margin: 0 auto; padding-bottom: 1.1rem; font-size: .8rem; color: rgba(255, 255, 255, .62); }
+.preview-note a { color: rgba(255, 255, 255, .8); }
 .site-head { position: sticky; top: 0; z-index: 40; background: var(--harbor); color: #fff; transition: box-shadow .2s; view-transition-name: site-head; }
 .site-head.scrolled { box-shadow: 0 6px 24px -12px rgba(0, 0, 0, .6); }
 .bar { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.8rem); height: var(--head); position: relative; }
@@ -939,7 +940,7 @@ table.rates tr.on td { background: var(--paper-2); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
 @media print {
-  .proposal-bar, .site-head, .site-foot, .buybar, .toast, .jump, .buy-tools, .rail-nav, .filters, .toolbar, .view-desktop { display: none !important; }
+  .site-head, .site-foot, .buybar, .toast, .jump, .buy-tools, .rail-nav, .filters, .toolbar, .view-desktop { display: none !important; }
   body { background: #fff; }
   .clamp { max-height: none; }
   .clamp::after { display: none; }
@@ -1094,7 +1095,7 @@ main, .site-foot { overflow-wrap: break-word; }
 .portrait strong { display: block; font-family: var(--display); font-weight: 500; font-size: 1.24rem; line-height: 1.15; }
 .portrait .line { display: block; font-size: .87rem; line-height: 1.42; color: var(--ink-2); margin-top: .3rem; }
 .portrait:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.portrait-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 2.2rem 1.4rem; }
+.portrait-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 2.2rem 1.4rem; } /* six to a row at full width */
 .portrait-grid .portrait { flex: none; }
 
 /* Award-winning books */
