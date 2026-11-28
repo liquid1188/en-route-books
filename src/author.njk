@@ -51,7 +51,7 @@ eleventyComputed:
       {%- endif %}
       {%- if a.bio %}
       <h2 class="h3">About {{ a.name | firstName if not a.org else a.name }}</h2>
-      <div class="prose small{% if (a.bio | textlen) > 1300 %} clamp{% endif %}" id="bio">{{ a.bio | safe }}</div>
+      <div class="prose small{% if (a.bio | textlen) > 1300 %} clamp{% endif %}" id="bio">{{ a.bio | hl(3) | safe }}</div>
       {%- if (a.bio | textlen) > 1300 %}<button class="more-btn" type="button" data-expand="bio" aria-expanded="false">Read more</button>{% endif %}
       {%- endif %}
       {%- if a.links.length %}<ul class="link-list">{% for l in a.links %}<li><a href="{{ l.url }}" rel="noopener">{{ l.label }}</a></li>{% endfor %}</ul>{% endif %}

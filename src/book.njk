@@ -8,6 +8,7 @@ permalink: "/books/{{ b.slug }}/"
 ogType: book
 eleventyComputed:
   title: "{{ b.fullTitle | safe }}"
+  tabTitle: "{{ cat.tabTitle[b.slug] | safe }}"
   description: "{{ ((b.blurb | clip(158)) if b.blurb else (b.fullTitle ~ (', by ' ~ b.author if b.author else '') ~ '. Published by En Route Books and Media.')) | safe }}"
   ogImage: "{{ b.cover.src if b.cover else '' }}"
   lang: "{{ b.lang }}"
@@ -103,7 +104,7 @@ eleventyComputed:
 
     {%- if b.desc %}
     <section class="prose desc{% if (b.desc | textlen) > 1900 %} clamp{% endif %}" id="about-book" aria-label="About the book">
-      {{ b.desc | safe }}
+      {{ b.desc | hl(2) | safe }}
     </section>
     {%- if (b.desc | textlen) > 1900 %}<button class="more-btn" type="button" data-expand="about-book" aria-expanded="false">Read the full description</button>{% endif %}
     {%- else %}
@@ -135,7 +136,7 @@ eleventyComputed:
       {%- for part in sec.parts %}
       <div class="bio{% if part.photo %} has-photo{% endif %}">
         {%- if part.photo %}<a class="bio-photo" href="/authors/{{ part.person }}/" tabindex="-1" aria-hidden="true"><img src="{{ part.photo }}" alt="" width="480" height="480" loading="lazy" decoding="async"></a>{% endif %}
-        <div class="bio-text{% if (part.html | textlen) > 1100 %} clamp{% endif %}" id="bio-{{ si }}-{{ loop.index }}">{{ part.html | safe }}</div>
+        <div class="bio-text{% if (part.html | textlen) > 1100 %} clamp{% endif %}" id="bio-{{ si }}-{{ loop.index }}">{{ part.html | hl(3) | safe }}</div>
         {%- if (part.html | textlen) > 1100 %}<button class="more-btn" type="button" data-expand="bio-{{ si }}-{{ loop.index }}" aria-expanded="false">Read more</button>{% endif %}
         {%- if part.person and cat.person[part.person].listed and cat.person[part.person].count > 1 %}<p class="bio-link"><a class="textlink" href="/authors/{{ part.person }}/">All {{ cat.person[part.person].count }} books with {{ part.name | firstName }}</a></p>{% elif part.person and cat.person[part.person].listed %}<p class="bio-link"><a class="textlink" href="/authors/{{ part.person }}/">{{ part.name | firstName }}’s author page</a></p>{% endif %}
       </div>
@@ -191,14 +192,14 @@ eleventyComputed:
 
     {%- if b.contents %}
     <section class="sec" id="contents">
-      <details class="fold"><summary><h2>Table of Contents</h2></summary><div class="prose small">{{ b.contents | safe }}</div></details>
+      <details class="fold"><summary><h2>Table of Contents</h2></summary><div class="prose small">{{ b.contents | hl(3) | safe }}</div></details>
     </section>
     {%- endif %}
 
     {%- for m in b.more %}
     <section class="sec more-sec">
       <details class="fold"{% if loop.index0 < 2 and (m.html | textlen) < 1400 %} open{% endif %}><summary><h2>{{ m.heading }}</h2></summary>
-        <div class="prose small">{{ m.html | safe }}</div>
+        <div class="prose small">{{ m.html | hl(3) | safe }}</div>
         {%- if m.imgs %}<div class="more-imgs">{% for im in m.imgs %}<img src="{{ im.src }}" alt="{{ im.alt }}" loading="lazy" decoding="async"{% if im.w and im.h %} width="{{ im.w }}" height="{{ im.h }}"{% endif %}>{% endfor %}</div>{% endif %}
       </details>
     </section>

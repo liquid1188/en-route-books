@@ -186,7 +186,7 @@ p { margin: 0 0 1.1em; max-width: 66ch; text-wrap: pretty; }
 .prose p, .prose li { font-size: 1.08rem; }
 .prose.small p, .prose.small li { font-size: 1rem; }
 .prose a { color: var(--harbor); text-underline-offset: 3px; }
-.prose h3, .prose h4 { font-family: var(--display); font-weight: 500; font-size: 1.3rem; margin: 1.6em 0 .5em; }
+.prose h2, .prose h3, .prose h4 { font-family: var(--display); font-weight: 500; font-size: 1.3rem; margin: 1.6em 0 .5em; }
 .prose ul, .prose ol { padding-left: 1.2rem; margin: 0 0 1.1em; }
 .prose li { margin-bottom: .3em; }
 .prose blockquote { margin: 1.4em 0; padding-left: 1.1rem; border-left: 3px solid var(--brass-2); }
@@ -813,7 +813,7 @@ table.rates tr.on td { background: var(--paper-2); }
 .foot-motto { font-family: var(--display); font-style: italic; font-size: 1.35rem; color: var(--brass-2); margin: 0 0 .8rem; }
 .foot-tag { font-size: .95rem; max-width: 38ch; line-height: 1.55; margin: 0; }
 .fcol { min-width: 0; }
-.fcol h3 { font-family: var(--body); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .7); margin: .3rem 0 .9rem; font-weight: 600; }
+.fcol h2, .fcol h3 { font-family: var(--body); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .7); margin: .3rem 0 .9rem; font-weight: 600; }
 .fcol > a { display: block; padding: .28rem 0; color: rgba(255, 255, 255, .88); font-size: .97rem; }
 .fcol > a:hover { color: var(--brass-2); }
 .fcol .crow { display: flex; align-items: center; gap: .75rem; padding: .28rem 0; color: rgba(255, 255, 255, .88); font-size: .97rem; }
@@ -965,7 +965,7 @@ table.rates tr.on td { background: var(--paper-2); }
 /* Small labels are set in sentence case, never in tracked capitals. */
 .kicker { font-size: .92rem; letter-spacing: 0; text-transform: none; }
 .sub-label { font-size: .86rem; letter-spacing: 0; text-transform: none; }
-.fcol h3 { font-size: .9rem; letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, .72); }
+.fcol h2, .fcol h3 { font-size: .9rem; letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, .72); }
 .textlink { display: inline-block; padding: .3rem 0; }
 main, .site-foot { overflow-wrap: break-word; }
 .prose a, .doc-prose a, .bio a, .author-about a, .book-main a, .details a, .free-links a { overflow-wrap: anywhere; }
@@ -1429,7 +1429,7 @@ pre { white-space: pre-wrap; }
 .flock .fmark { height: 58px; margin: 0; flex: none; }
 .flock .foot-brand { margin: 0; font-size: 1.36rem; line-height: 1.15; }
 .flock .foot-motto { margin: .1rem 0 0; font-size: 1.16rem; }
-.fcol h3 { margin: .2rem 0 .6rem; }
+.fcol h2, .fcol h3 { margin: .2rem 0 .6rem; line-height: 1.3; }
 .fcol > a { padding: .2rem 0; }
 .fcol .crow { padding: .2rem 0; }
 .socials { margin-top: .6rem; }
@@ -1450,7 +1450,7 @@ pre { white-space: pre-wrap; }
   .foot-tag { display: none; }
   .flock { margin-bottom: 0; }
   .fcontact { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; align-items: center; border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 1rem; }
-  .fcontact h3 { display: none; }
+  .fcontact h2, .fcontact h3 { display: none; }
   .fcontact .socials { margin: 0; }
   .foot-bottom { flex-direction: column; align-items: flex-start; gap: .5rem; }
 }

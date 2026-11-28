@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>/* Desktop view on a phone, chosen from the footer: lay the page out 1200 wide and scale it to fit the screen. */try{if(sessionStorage.getItem("lsw-desktop")==="1")document.querySelector('meta[name="viewport"]').setAttribute("content","width=1200, initial-scale="+(Math.min(screen.width,screen.height)/1200).toFixed(4))}catch(e){}</script>
-  {%- set pageTitle = ((title | clip(60)) ~ " | " ~ site.name) if title else (site.name ~ " | Independent Catholic Publishing") %}
+  {%- set pageTitle = ((tabTitle or (title | clip(60))) ~ " | " ~ site.name) if title else (site.name ~ " | Independent Catholic Publishing") %}
   {%- set pageDesc = description or "A Catholic publishing house in St. Louis. " ~ catalog.titles ~ " titles in theology, philosophy, spirituality, literature, poetry, and children's books since 2014." %}
   {%- set canon = site.url ~ page.url %}
   <title>{{ pageTitle }}</title>
@@ -118,10 +118,10 @@
       <div class="flock"><img class="fmark" src="/images/crest-white.png" alt="" width="512" height="637" loading="lazy"><div><p class="foot-brand">En Route Books and Media</p><p class="foot-motto">Make the time.</p></div></div>
       <p class="foot-tag">A Catholic publishing house in St. Louis, Missouri, founded in 2014 by Dr. Ronda Chervin and Dr. Sebastian Mahfood, OP.</p>
     </div>
-    <div class="fcol"><h3>Books</h3><a href="/books/">All Books</a><a href="/new/">New &amp; Forthcoming</a><a href="/collections/">Curated Collections</a><a href="/series/">Series</a><a href="/awards/">Award Winners</a><a href="/free/">Free Books</a></div>
-    <div class="fcol"><h3>En Route</h3><a href="/about/">About En Route</a><a href="/authors/">Our Authors</a><a href="/media/">Conversations</a><a href="/radio/">WCAT Radio &amp; TV</a><a href="/submissions/">Publish with En Route</a><a href="/institutions/">Institutional Orders</a></div>
+    <div class="fcol"><h2>Books</h2><a href="/books/">All Books</a><a href="/new/">New &amp; Forthcoming</a><a href="/collections/">Curated Collections</a><a href="/series/">Series</a><a href="/awards/">Award Winners</a><a href="/free/">Free Books</a></div>
+    <div class="fcol"><h2>En Route</h2><a href="/about/">About En Route</a><a href="/authors/">Our Authors</a><a href="/media/">Conversations</a><a href="/radio/">WCAT Radio &amp; TV</a><a href="/submissions/">Publish with En Route</a><a href="/institutions/">Institutional Orders</a></div>
     <div class="fcol fcontact">
-      <h3>Contact</h3>
+      <h2>Contact</h2>
       <a class="crow" href="mailto:{{ site.email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 6h18v12H3z"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="m3 7 9 6 9-6"/></svg><span>{{ site.email | replace("@", "@<wbr>") | safe }}</span></a><a class="crow" href="tel:{{ site.phone | replace('-', '') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>{{ site.phone }}</span></a><span class="crow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>{{ site.city }}</span></span>
       <a class="crow" href="/contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4 5h16v11H9l-5 4z"/></svg><span>Send a message</span></a>
       <div class="socials"><a class="soc" href="{{ site.wcattv }}" aria-label="WCAT TV on YouTube" title="WCAT TV on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 8.5C3 6.6 4.5 5 6.4 5h11.2C19.5 5 21 6.6 21 8.5v7c0 1.9-1.5 3.5-3.4 3.5H6.4C4.5 19 3 17.4 3 15.5z"/><path fill="currentColor" d="m10 9 5 3-5 3z"/></svg></a></div>

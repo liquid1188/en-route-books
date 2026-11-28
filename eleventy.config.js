@@ -83,6 +83,12 @@ export default function (eleventyConfig) {
     if (!wrote && roles.size === 1 && roles.has("illustrator")) return `More Illustrated by ${name}`;
     return `More Books and Editorial Work from ${name}`;
   });
+  // Headings inside text that came from WordPress start at the level the page needs (2 under the page title, 3 under a section heading).
+  eleventyConfig.addFilter("hl", (html, start = 2) => {
+    if (!html || !/<h[1-6]\b/i.test(html)) return html;
+    const min = Math.min(...[...html.matchAll(/<h([1-6])\b/gi)].map((m) => +m[1]));
+    return html.replace(/<(\/?)h([1-6])\b/gi, (m, slash, l) => `<${slash}h${Math.min(6, +l - min + start)}`);
+  });
   eleventyConfig.addFilter("slugs", (arr) => (arr || []).map((b) => b.slug));
   // Purchase links for the buy box. Four or more links that share a label and store fold into one group.
   eleventyConfig.addFilter("fmtRows", (formats) => {

@@ -27,6 +27,22 @@ export default function () {
   const withMedia = books.filter((b) => b.videos.some((v) => v.id) || b.audio.length);
   const newSlugs = new Set(books.filter((b) => days(b.added) <= 120).map((b) => b.slug));
   const subjectSlug = Object.fromEntries(subjects.map((s) => [s.name, s.slug]));
-  return { bySlug, person, bySubject, seriesOf, collectionsOf, authorset, recent, forthcoming, free, withMedia, newSlugs: [...newSlugs], subjectSlug,
+  // The title shown in the browser tab and in search results. Long titles are cut at about sixty letters; books whose
+  // cut titles come out the same (volumes of one work, an edition in another language) get enough more to tell them apart.
+  const cut = (t, n) => { if (t.length <= n) return t; const c = t.slice(0, n); return c.slice(0, c.lastIndexOf(" ")).replace(/[\s,;:–—-]+$/, "") + "…"; };
+  const tabTitle = {};
+  const sameCut = new Map();
+  for (const b of books) { const t = cut(b.fullTitle, 60); if (!sameCut.has(t)) sameCut.set(t, []); sameCut.get(t).push(b); }
+  for (const [t, list] of sameCut) {
+    for (const b of list) {
+      const others = list.filter((x) => x !== b);
+      let n = 60; let mine = t;
+      while (others.some((o) => cut(o.fullTitle, n) === mine) && n < b.fullTitle.length) { n += 4; mine = cut(b.fullTitle, n); }
+      if (mine !== t && b.fullTitle.length - n <= 12) mine = b.fullTitle;      // a few letters short of whole: show it whole
+      if (others.some((o) => cut(o.fullTitle, n) === mine) && b.lang !== "en") mine = `${mine} (${b.langName})`;
+      tabTitle[b.slug] = mine;
+    }
+  }
+  return { bySlug, person, bySubject, seriesOf, collectionsOf, authorset, recent, forthcoming, free, withMedia, newSlugs: [...newSlugs], subjectSlug, tabTitle,
     series: Object.fromEntries(series.map((s) => [s.slug, s])) };
 }
