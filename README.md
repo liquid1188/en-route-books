@@ -68,7 +68,10 @@ hourly copy has stopped, open the Actions tab and switch it back on.
   En Route's inbox. Until then both open the visitor's email app. Manuscript uploads need a paid
   Web3Forms plan (attachments are a Pro feature, one file up to 5 MB with the standard uploader).
   Send one test manuscript with the real key before launch.
-- Move cover and media files off the WordPress server, or keep that server reachable. Covers are
-  linked from it today.
+- Give WordPress its own address before the domain moves (for example wp.enroutebooksandmedia.com,
+  set as the WordPress and Site Address in WordPress settings), then set `WP_ORIGIN` in
+  `.github/workflows/catalog-sync.yml` to it. The sync downloads from that address and points every
+  cover and photo at it, so the publisher keeps signing in and publishing in WordPress as before.
+  Covers are linked from WordPress, so it has to stay online.
 - Point the old domain at the new site. Every current book, author, subject and collection address
   already has a redirect page here.

@@ -35,6 +35,9 @@ env:
   # Vercel rebuilds only for commits by an author it knows, so the sync's commits are authored as the
   # repository owner. The committer stays the Actions bot, and the message says the sync made it.
   SYNC_AUTHOR: "Andrew Likoudis <arlikoudis@gmail.com>"
+  # Where WordPress lives. When enroutebooksandmedia.com moves to the new site, WordPress gets its own
+  # address (for example https://wp.enroutebooksandmedia.com) and this line changes to it.
+  WP_ORIGIN: "https://enroutebooksandmedia.com"
 
 concurrency:
   group: catalog-sync

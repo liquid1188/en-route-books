@@ -1,6 +1,7 @@
 """Step 2. Fetch the public page for posts the API returns unrendered, then the size table for every image used."""
 import json, os, re, time, urllib.request, sys
 import paths  # noqa: F401
+from paths import WP
 from concurrent.futures import ThreadPoolExecutor
 posts=json.load(open('raw/posts.json'))
 UA={"User-Agent":"Mozilla/5.0 (catalog sync for En Route redesign)"}
@@ -19,7 +20,7 @@ def page(slug):
     fn=f'raw/html/{slug}.html'; stamp=fn+'.mod'
     fresh=os.path.exists(fn) and os.path.getsize(fn)>5000 and os.path.exists(stamp) and open(stamp).read().strip()==modified.get(slug,'')
     if fresh and "--refetch" not in sys.argv: return
-    b=get(f'https://enroutebooksandmedia.com/{slug}/')
+    b=get(f'{WP}/{slug}/')
     if b and len(b)>5000:
         open(fn,'wb').write(b); open(stamp,'w').write(modified.get(slug,''))
     else: print("kept the earlier copy of", slug, file=sys.stderr)
@@ -39,7 +40,7 @@ if os.path.exists('raw/media.json'): media={int(k):v for k,v in json.load(open('
 todo=[i for i in ids if i not in media]
 chunks=[todo[i:i+80] for i in range(0,len(todo),80)]
 def fetch(ch):
-    url="https://enroutebooksandmedia.com/wp-json/wp/v2/media?per_page=100&include="+",".join(map(str,ch))+"&_fields=id,source_url,alt_text,media_details,mime_type"
+    url=WP+"/wp-json/wp/v2/media?per_page=100&include="+",".join(map(str,ch))+"&_fields=id,source_url,alt_text,media_details,mime_type"
     b=get(url); return json.loads(b) if b else []
 with ThreadPoolExecutor(3) as ex:
     for res in ex.map(fetch, chunks):

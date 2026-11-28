@@ -9,6 +9,7 @@ import time
 import urllib.request
 
 import paths  # noqa: F401
+from paths import WP
 from bs4 import BeautifulSoup, Tag
 from erparse import inline_html, leaf_blocks, plain, youtube_id, text_of
 import cleanup
@@ -38,7 +39,7 @@ def fetch(slug, modified):
         return None
     for i in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(f"https://enroutebooksandmedia.com/{slug}/", headers=UA), timeout=90) as r:
+            with urllib.request.urlopen(urllib.request.Request(f"{WP}/{slug}/", headers=UA), timeout=90) as r:
                 b = r.read().decode("utf-8", "ignore")
             open(fn, "w", encoding="utf-8").write(b); open(stamp, "w").write(modified)
             return b

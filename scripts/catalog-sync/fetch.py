@@ -1,7 +1,7 @@
 """Step 1. Download posts, pages, categories and tags from the live site's WordPress REST API into work/raw/."""
 import json, os, sys, time, urllib.request, urllib.error
-import paths  # noqa: F401  (moves into the work folder)
-BASE="https://enroutebooksandmedia.com/wp-json/wp/v2"
+import paths  # moves into the work folder
+BASE=paths.WP+"/wp-json/wp/v2"
 os.makedirs("raw", exist_ok=True)
 def get(url, tries=4):
     for i in range(tries):

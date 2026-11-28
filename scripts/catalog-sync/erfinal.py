@@ -2,6 +2,10 @@
 import re, html, json, unicodedata
 from bs4 import BeautifulSoup
 from erparse import *
+try:
+    from paths import WP
+except Exception:
+    WP = "https://enroutebooksandmedia.com"
 from erbook import build_praise, unwrap_all, fix_tags, split_attribution, AWARD_RX, SEAL_RX, JUNK_IMG
 
 # ---------------- contributors ----------------
@@ -228,7 +232,7 @@ def detect_lang(text):
 
 # ---------------- cover ----------------
 def base_upload(u):
-    return re.sub(r"-\d{2,4}x\d{2,4}(?=\.(?:jpe?g|png|gif|webp)$)", "", u or "", flags=re.I).replace("-scaled.", ".").replace("http://", "https://").replace("https://www.enroutebooksandmedia.com", "https://enroutebooksandmedia.com").replace("sst.hgs.mybluehost.me", "enroutebooksandmedia.com")
+    return re.sub(r"-\d{2,4}x\d{2,4}(?=\.(?:jpe?g|png|gif|webp)$)", "", u or "", flags=re.I).replace("-scaled.", ".").replace("http://", "https://").replace("https://www.enroutebooksandmedia.com", "https://enroutebooksandmedia.com").replace("sst.hgs.mybluehost.me", "enroutebooksandmedia.com").replace("https://enroutebooksandmedia.com", WP)
 
 
 def build_media_index(media):
@@ -242,7 +246,7 @@ def build_media_index(media):
 def cover_record(c, media, midx):
     if not c or not c.get("src"):
         return None
-    src = c["src"].replace("http://", "https://").replace("sst.hgs.mybluehost.me", "enroutebooksandmedia.com").replace("https://www.enroutebooksandmedia.com", "https://enroutebooksandmedia.com")
+    src = c["src"].replace("http://", "https://").replace("sst.hgs.mybluehost.me", "enroutebooksandmedia.com").replace("https://www.enroutebooksandmedia.com", "https://enroutebooksandmedia.com").replace("https://enroutebooksandmedia.com", WP)
     m = None
     if c.get("id") and str(c["id"]) in media:
         m = media[str(c["id"])]
