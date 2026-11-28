@@ -711,3 +711,31 @@ document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener("c
   e.preventDefault(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   const skip = document.querySelector(".skip"); if (skip) skip.focus({ preventScroll: true });
 }));
+
+// Required fields: say what is missing next to the button, and mark each empty field,
+// so a submit with blanks never looks like the page just jumped (phones show no browser bubble).
+document.querySelectorAll("form.form").forEach((f) => {
+  const btn = f.querySelector('[type="submit"]'); if (!btn) return;
+  const note = document.createElement("p"); note.className = "form-status bad form-check"; note.setAttribute("role", "alert"); note.hidden = true;
+  btn.before(note);
+  const nameOf = (el) => { const l = el.closest("label"); const t = l ? [...l.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ").trim() : el.name; return t.toLowerCase(); };
+  const list = (a) => (a.length < 2 ? a[0] : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
+  let queued = false;
+  const refresh = () => {
+    queued = false;
+    const bad = [...f.elements].filter((el) => el.willValidate && !el.validity.valid);
+    if (!bad.length) { note.hidden = true; return; }
+    const empty = bad.filter((el) => el.validity.valueMissing).map(nameOf);
+    const wrong = bad.filter((el) => !el.validity.valueMissing).map(nameOf);
+    const parts = [];
+    if (empty.length) parts.push(`Please fill in ${list(empty)}.`);
+    if (wrong.length) parts.push(`Please check ${list(wrong)}.`);
+    note.textContent = parts.join(" "); note.hidden = false;
+  };
+  f.addEventListener("invalid", (e) => {
+    e.target.classList.add("is-invalid"); e.target.setAttribute("aria-invalid", "true");
+    if (!queued) { queued = true; setTimeout(refresh, 0); }
+  }, true);
+  const clear = (e) => { const el = e.target; if (el.classList && el.classList.contains("is-invalid") && el.validity.valid) { el.classList.remove("is-invalid"); el.removeAttribute("aria-invalid"); } if (!note.hidden) refresh(); };
+  f.addEventListener("input", clear); f.addEventListener("change", clear);
+});

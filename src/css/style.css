@@ -1691,3 +1691,5 @@ pre { white-space: pre-wrap; }
 .consultant-list strong { font-family: var(--display); font-weight: 500; font-size: 1.15rem; line-height: 1.2; }
 .consultant-list .c-text { font-size: .92rem; color: var(--ink-2); }
 .consultant-list a { font-weight: 600; color: var(--harbor); text-underline-offset: 3px; justify-self: start; }
+.form .is-invalid { border-color: #a33a2a; box-shadow: inset 3px 0 0 #a33a2a; }
+.form-check { margin: 0 0 .9rem; }

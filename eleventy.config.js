@@ -16,6 +16,14 @@ export default function (eleventyConfig) {
     if (!wp || wp === "https://enroutebooksandmedia.com" || !(this.page.outputPath || "").match(/\.(html|json|xml)$/)) return content;
     return content.replace(/https?:\/\/(?:www\.)?enroutebooksandmedia\.com\/wp-content\//g, wp + "/wp-content/");
   });
+  // search.json is copied as is rather than built, so the transform above never sees it. Rewrite it after the build.
+  eleventyConfig.on("eleventy.after", ({ dir }) => {
+    const wp = (process.env.WP_ORIGIN || JSON.parse(fs.readFileSync("src/_data/site.json", "utf8")).wpOrigin || "").replace(/\/$/, "");
+    const file = `${dir.output}/search.json`;
+    if (!wp || wp === "https://enroutebooksandmedia.com" || !fs.existsSync(file)) return;
+    const t = fs.readFileSync(file, "utf8");
+    fs.writeFileSync(file, t.replace(/https?:\/\/(?:www\.)?enroutebooksandmedia\.com\/wp-content\//g, wp + "/wp-content/"));
+  });
   eleventyConfig.addGlobalData("today", () => new Date().toISOString().slice(0, 10));
 
   eleventyConfig.addFilter("md", (t) => mdlib.render(t || ""));
