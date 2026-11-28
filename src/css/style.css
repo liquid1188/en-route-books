@@ -1596,3 +1596,10 @@ pre { white-space: pre-wrap; }
 .yt-link:hover { border-color: rgba(255, 255, 255, .55); color: #fff; }
 .news-msg { margin: .6rem 0 0; font-size: .92rem; flex-basis: 100%; }
 .site-foot .news-msg { color: rgba(255, 255, 255, .85); }
+/* The sign-up band is white so it does not run into the pale "Publish with En Route" panel above it. */
+.news-band input[type="email"] { background: var(--paper); border: 1px solid var(--harbor); border-radius: 6px; }
+.news-band input[type="email"]:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
+/* Reading lists are not rankings, so the books carry no numbers. */
+.reading-list li { grid-template-columns: 118px minmax(0, 1fr); }
+.reading-list li::before { content: none; display: none; }
+@media (max-width: 700px) { .reading-list li { grid-template-columns: 84px minmax(0, 1fr); } }
