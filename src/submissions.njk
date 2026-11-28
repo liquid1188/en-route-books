@@ -41,6 +41,18 @@ crumbs: [{ name: "For authors", url: "/submissions/" }]
         <p>{{ submissions.editor.text }}</p>
         <a class="btn ghost small" href="/contact/?topic=editor">{{ submissions.editor.cta }}</a>
       </div>
+      {%- set cons = submissions.consultants %}
+      {%- if cons and cons.enabled and cons.people.length %}
+      <div class="side-card plain consultants" id="consultants">
+        <h2 class="h3">{{ cons.heading }}</h2>
+        <p class="small">{{ cons.text }}</p>
+        <ul class="consultant-list">
+        {%- for c in cons.people %}
+          <li><span class="c-role">{{ c.role }}</span><strong>{{ c.name }}</strong>{% if c.text %}<span class="c-text">{{ c.text }}</span>{% endif %}{% if c.url %}<a href="{{ c.url }}"{% if 'http' in c.url %} rel="noopener"{% endif %}>{{ c.cta or "Get in touch" }}</a>{% endif %}</li>
+        {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
       {%- if submissions.website and submissions.website.enabled %}
       <div class="side-card plain">
         <h2 class="h3">{{ submissions.website.heading }}</h2>
@@ -48,14 +60,6 @@ crumbs: [{ name: "For authors", url: "/submissions/" }]
         <a class="partner-mark" href="{{ submissions.website.url }}" rel="noopener"><span>{{ submissions.website.partner or "In partnership with" }}</span><img src="/images/lickity-split-web.svg" alt="Lickity Split Web Design" width="174" height="32" loading="lazy"></a>
         <a class="btn ghost small" href="{{ submissions.website.url }}" rel="noopener">{{ submissions.website.cta }}</a>
         <p class="small">{{ submissions.website.note }}</p>
-      </div>
-      {%- endif %}
-      {%- if submissions.consult and submissions.consult.enabled %}
-      <div class="side-card plain">
-        <h2 class="h3">{{ submissions.consult.heading }}</h2>
-        <p>{{ submissions.consult.text }}</p>
-        <a class="btn ghost small" href="{{ submissions.consult.url }}" rel="noopener">{{ submissions.consult.cta }}</a>
-        <p class="small">{{ submissions.consult.note }}</p>
       </div>
       {%- endif %}
       <div class="side-card plain">

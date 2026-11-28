@@ -1683,3 +1683,11 @@ pre { white-space: pre-wrap; }
 .link-list a.substack-link:hover { border-color: #FF6719; }
 .link-list a.substack-link span { display: grid; line-height: 1.25; }
 .link-list a.substack-link small { font-weight: 400; color: var(--ink-2); font-size: .85rem; }
+
+/* For Authors: independent consultants, listed by role */
+.consultant-list { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .9rem; }
+.consultant-list li { display: grid; gap: .15rem; padding-top: .8rem; border-top: 1px solid var(--rule); }
+.consultant-list .c-role { font-size: .85rem; color: var(--brass-ink); }
+.consultant-list strong { font-family: var(--display); font-weight: 500; font-size: 1.15rem; line-height: 1.2; }
+.consultant-list .c-text { font-size: .92rem; color: var(--ink-2); }
+.consultant-list a { font-weight: 600; color: var(--harbor); text-underline-offset: 3px; justify-self: start; }
