@@ -30,6 +30,16 @@ collections:
         file: src/_data/featured.json
         fields:
           - { name: featured, label: "Noteworthy books (the newest books show in the hero on their own)", widget: list, label_singular: book, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"], hint: "Start typing a title or an author." }, hint: "Use the up and down arrows to reorder. The first few show first. Eight to sixteen books works well." }
+          - name: subjectCovers
+            label: Covers shown for each subject
+            label_singular: subject
+            widget: list
+            collapsed: true
+            summary: "{{fields.name}}"
+            hint: "The three covers in each subject picture on the homepage and the En Route Academic page. Pick well-known titles with strong covers. The name must match the subject or shelf name exactly."
+            fields:
+              - { name: name, label: Subject or shelf name }
+              - { name: books, label: Covers, widget: list, label_singular: book, max: 3, field: { name: slug, label: Book, widget: relation, collection: lists, file: picker, value_field: "books.*.slug", display_fields: ["books.*.label"], search_fields: ["books.*.label"] } }
           - name: awards
             label: Award winners
             label_singular: award

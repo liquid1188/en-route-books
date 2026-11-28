@@ -1,23 +1,24 @@
 {
   "intro": "",
   "featured": [
-    "tohisface",
-    "culture",
     "doesgodexist",
+    "tohisface",
+    "sacrificeofpraise",
+    "challengetothechurch",
+    "divinemosaic",
+    "thealtarofgod",
+    "discerningstirrings",
+    "aiandthecatholicperspective",
+    "faithincrisis",
+    "culture",
     "seatofwisdom",
     "afraidofnothing",
     "lauraslocker",
-    "thealtarofgod",
-    "faithincrisis",
     "truemyth",
-    "sacrificeofpraise",
     "everdeepeningascent",
-    "challengetothechurch",
-    "aiandthecatholicperspective",
     "defiantshepherds",
     "thelongingheart",
-    "findingflannery",
-    "divinemosaic"
+    "findingflannery"
   ],
   "awards": [
     {
@@ -71,6 +72,88 @@
     {
       "slug": "sacredheart",
       "award": "Bronze Medal, Family Life, Catholic Media Association"
+    }
+  ],
+  "subjectCovers": [
+    {
+      "name": "Theology and Philosophy",
+      "books": [
+        "altaragainstaltar",
+        "heresy",
+        "deification"
+      ]
+    },
+    {
+      "name": "Faith and Spirituality",
+      "books": [
+        "wordinyourheart",
+        "rekindlingwonder",
+        "33days"
+      ]
+    },
+    {
+      "name": "Literature and Fiction",
+      "books": [
+        "sacredbraille",
+        "nicodemus",
+        "rhymesofrepentance"
+      ]
+    },
+    {
+      "name": "Science and Culture",
+      "books": [
+        "everywhen",
+        "spiritualhusbands",
+        "orphanedfrozenembryos"
+      ]
+    },
+    {
+      "name": "Children and Families",
+      "books": [
+        "childrenofthechapel",
+        "lightoftheworld",
+        "adventuresingodscountry"
+      ]
+    },
+    {
+      "name": "Biography and Memoir",
+      "books": [
+        "catholicheart",
+        "whenheartspeakstoheart",
+        "eugeniozolli"
+      ]
+    },
+    {
+      "name": "Faith and Morals",
+      "books": [
+        "heresy",
+        "deification",
+        "divinemosaic"
+      ]
+    },
+    {
+      "name": "Philosophy",
+      "books": [
+        "fourcatholicphilosophers",
+        "recentcatholicphilosophy",
+        "thegreatideas"
+      ]
+    },
+    {
+      "name": "Practical Theology",
+      "books": [
+        "artofaccompaniment",
+        "formationactivities",
+        "curingandhealing"
+      ]
+    },
+    {
+      "name": "Faith and Science",
+      "books": [
+        "everywhen",
+        "orphanedfrozenembryos",
+        "scienceoftheday"
+      ]
     }
   ]
 }

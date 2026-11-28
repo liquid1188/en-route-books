@@ -20,6 +20,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("clip", clipText);
   // pick books by slug, keeping the order of the slug list
   eleventyConfig.addFilter("pick", (slugs, bySlug) => (slugs || []).map((s) => bySlug[typeof s === "string" ? s : s.slug]).filter(Boolean));
+  // hand-picked covers for a subject or shelf (featured.json subjectCovers), or nothing
+  eleventyConfig.addFilter("coversFor", (list, name, bySlug) => { const g = (list || []).find((x) => x.name === name); return g ? (g.books || []).map((k) => bySlug[k]).filter((b) => b && b.cover && b.cover.src) : []; });
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("inSubjects", (books, list) => books.filter((b) => b.subjects.some((s) => list.includes(s))));
   eleventyConfig.addFilter("without", (arr, slug) => (arr || []).filter((b) => b.slug !== slug));

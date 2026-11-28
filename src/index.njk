@@ -53,7 +53,7 @@ permalink: /
     <div class="subjects">
     {%- for s in home.shelves %}
       {%- set sb = books | inSubjects(s.subjects) %}
-      {%- set fan = sb | upright | notIn(used) | spread(3) %}
+      {%- set fan = featured.subjectCovers | coversFor(s.name, cat.bySlug) %}{% if not fan.length %}{% set fan = sb | upright | notIn(used) | spread(3) %}{% endif %}
       <a class="subject" href="/books/?subject={% for x in s.subjects %}{{ x | urlencode }}{% if not loop.last %}|{% endif %}{% endfor %}" style="--tone:{{ fan[0].tone if fan.length else '#e6dfd0' }}">
         <span class="fan" aria-hidden="true">{% for b in fan %}<img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async">{% endfor %}</span>
         <span class="subject-text"><strong>{{ s.name }}</strong><span>{{ sb.length }} titles</span></span>
