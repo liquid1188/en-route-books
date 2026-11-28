@@ -41,6 +41,15 @@ crumbs: [{ name: "About", url: "/about/" }]
   </div>
 </section>
 
+{%- if videos.about %}
+<section class="band white" aria-labelledby="h-film">
+  <div class="wrap two-col about-film">
+    <div><h2 id="h-film">From the Archive</h2><p>{{ videos.about.note }}</p></div>
+    <figure class="video">{% set yid = videos.about.id %}{% set ytTitle = videos.about.title %}{% include "yt.njk" %}<figcaption><strong>{{ videos.about.title }}</strong></figcaption></figure>
+  </div>
+</section>
+{%- endif %}
+
 {%- if about.glance %}
 <section class="glance-strip" aria-label="{{ about.glance.heading }}">
   <dl class="wrap">

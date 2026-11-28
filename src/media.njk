@@ -26,7 +26,7 @@ crumbs: [{ name: "Conversations", url: "/media/" }]
     <div class="talk-grid">
     {%- for b in withVideo %}{% set vids = b.videos | ytOnly %}
       <figure class="video talk">
-        {% set yid = vids[0].id %}{% set ytTitle = b.title %}{% include "yt.njk" %}
+        {% set yid = vids[0].id %}{% set ytTitle = (vids[0].title | epTitle) or b.title %}{% include "yt.njk" %}{% if vids[0].title %}<p class="ep-title">{{ vids[0].title | epTitle }}</p>{% endif %}
         <figcaption><a class="talk-book" href="/books/{{ b.slug }}/#conversation"><img src="{{ b.cover.sm or b.cover.src }}" alt="" width="{{ b.cover.w }}" height="{{ b.cover.h }}" loading="lazy" decoding="async"><span><strong>{{ b.title }}</strong><em>{{ b.author }}</em>{% if vids.length > 1 %}<small>{{ vids.length }} videos on the book’s page</small>{% endif %}</span></a></figcaption>
       </figure>
     {%- endfor %}

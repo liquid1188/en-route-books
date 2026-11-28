@@ -163,7 +163,7 @@ permalink: /
     {%- for v in videos.items | limit(3) %}
       <figure class="video{% if loop.first %} lead{% endif %}">
         {% set yid = v.id %}{% set ytTitle = v.title %}{% include "yt.njk" %}
-        <figcaption><strong>{{ v.title }}</strong>{% if v.note %}<span>{{ v.note }}</span>{% endif %}{% if v.book and cat.bySlug[v.book] %}<a class="textlink" href="/books/{{ v.book }}/">See the book</a>{% endif %}</figcaption>
+        <figcaption><strong>{{ v.title }}</strong>{% if v.note %}<span>{{ v.note }}</span>{% endif %}{% if v.book and cat.bySlug[v.book] %}<a class="textlink" href="/books/{{ v.book }}/">{{ cat.bySlug[v.book].title }}</a>{% endif %}</figcaption>
       </figure>
     {%- endfor %}
     </div>

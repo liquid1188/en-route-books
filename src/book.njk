@@ -154,7 +154,7 @@ eleventyComputed:
       {%- if yt.length %}
       <div class="videos book-videos">
       {%- for v in yt %}
-        <figure class="video{% if loop.index > 2 %} extra{% endif %}"{% if loop.index > 2 %} hidden{% endif %}>{% set yid = v.id %}{% set ytTitle = v.title or b.title %}{% include "yt.njk" %}{% if v.title %}<figcaption>{{ v.title }}</figcaption>{% endif %}</figure>
+        <figure class="video{% if loop.index > 2 %} extra{% endif %}"{% if loop.index > 2 %} hidden{% endif %}>{% set yid = v.id %}{% set ytTitle = (v.title | epTitle) or b.title %}{% include "yt.njk" %}{% if v.title %}<figcaption><strong>{{ v.title | epTitle }}</strong>{% if v.channel %}<span>{{ v.channel }}</span>{% endif %}</figcaption>{% endif %}</figure>
       {%- endfor %}
       </div>
       {%- if yt.length > 2 %}<button class="more-btn" type="button" data-reveal="conversation" data-target=".video.extra" aria-expanded="false">Show {{ yt.length - 2 }} more video{% if yt.length - 2 != 1 %}s{% endif %}</button>{% endif %}

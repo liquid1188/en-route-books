@@ -76,14 +76,14 @@ eleventyComputed:
   </div>
 </section>
 
-{%- set vids = [] %}{% for b in mine %}{% for v in b.videos %}{% if v.id and vids.length < 3 %}{% set vids = (vids.push({ id: v.id, book: b }), vids) %}{% endif %}{% endfor %}{% endfor %}
+{%- set vids = [] %}{% for b in mine %}{% for v in b.videos %}{% if v.id and vids.length < 3 %}{% set vids = (vids.push({ id: v.id, title: v.title, book: b }), vids) %}{% endif %}{% endfor %}{% endfor %}
 {%- if vids.length %}
 <section class="band white">
   <div class="wrap">
     <div class="band-head"><h2>Conversations</h2><a class="textlink" href="/media/">All conversations</a></div>
     <div class="videos">
     {%- for v in vids %}
-      <figure class="video">{% set yid = v.id %}{% set ytTitle = "the book " ~ v.book.title %}{% include "yt.njk" %}<figcaption><span>On</span> <a class="textlink" href="/books/{{ v.book.slug }}/">{{ v.book.title }}</a></figcaption></figure>
+      <figure class="video">{% set yid = v.id %}{% set ytTitle = (v.title | epTitle) or ("the book " ~ v.book.title) %}{% include "yt.njk" %}<figcaption>{% if v.title %}<strong>{{ v.title | epTitle }}</strong>{% endif %}<span>On</span> <a class="textlink" href="/books/{{ v.book.slug }}/">{{ v.book.title }}</a></figcaption></figure>
     {%- endfor %}
     </div>
   </div>

@@ -13,7 +13,11 @@ crumbs: [{ name: "In conversation", url: "/media/" }, { name: "WCAT Radio and TV
       <div class="hero-actions"><a class="btn" href="{{ site.wcat }}">Listen at wcatradio.com</a><a class="btn ghost" href="{{ site.wcattv }}">WCAT TV on YouTube</a></div>
       <p class="caption">Looking for an interview about a particular book? <a class="textlink" href="/media/">Author conversations sit beside their books</a></p>
     </div>
+    {%- if videos.wcat %}
+    <figure class="video radio-video">{% set yid = videos.wcat.id %}{% set ytTitle = videos.wcat.title %}{% include "yt.njk" %}<figcaption><strong>{{ videos.wcat.title }}</strong><span>{{ videos.wcat.note }}</span></figcaption></figure>
+    {%- else %}
     <img src="/images/header.jpg" alt="Driftwood and an open book on a beach, with En Route’s motto, Make the time" width="1920" height="900" loading="lazy">
+    {%- endif %}
   </div>
 </section>
 

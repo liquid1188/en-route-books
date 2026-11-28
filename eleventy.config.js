@@ -22,6 +22,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("pick", (slugs, bySlug) => (slugs || []).map((s) => bySlug[typeof s === "string" ? s : s.slug]).filter(Boolean));
   // hand-picked covers for a subject or shelf (featured.json subjectCovers), or nothing
   eleventyConfig.addFilter("coversFor", (list, name, bySlug) => { const g = (list || []).find((x) => x.name === name); return g ? (g.books || []).map((k) => bySlug[k]).filter((b) => b && b.cover && b.cover.src) : []; });
+  // A video's own title without the channel's stock opening ("WCAT TV presents . . .").
+  eleventyConfig.addFilter("epTitle", (t) => String(t || "").replace(/^\s*WCAT TV(?:\s+presents)?\s*[.\s…-]*/i, "").replace(/^[\s.…:-]+/, "").trim());
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("inSubjects", (books, list) => books.filter((b) => b.subjects.some((s) => list.includes(s))));
   eleventyConfig.addFilter("without", (arr, slug) => (arr || []).filter((b) => b.slug !== slug));
