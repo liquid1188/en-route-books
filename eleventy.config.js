@@ -7,7 +7,7 @@ const strip = (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g,
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
-  eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/admin": "admin", "src/images": "images", "src/search.json": "search.json" });
+  eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/admin": "admin", "src/images": "images", "src/search.json": "search.json", "src/favicon.ico": "favicon.ico", "src/apple-touch-icon.png": "apple-touch-icon.png" });
   eleventyConfig.addGlobalData("buildId", () => Date.now().toString(36));
   // WordPress moves to its own address at launch (site.json "wpOrigin"). Files it serves, such as covers, photos and
   // free PDFs, are then linked there, wherever they appear on a page; book pages keep the main domain.
