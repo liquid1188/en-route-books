@@ -1559,3 +1559,24 @@ pre { white-space: pre-wrap; }
 .talk-book { margin-top: .95rem; padding-left: 0; }
 .talk-book span { padding-top: 0; }
 .talk-book img { box-shadow: var(--shadow-book); }
+
+/* Collection covers fan out like a hand of cards, each with a thin light edge and a shadow on its left,
+   so covers of the same colour stay distinct instead of running together. */
+.col-chip-covers { height: 104px; padding: 6px 0 0 4px; }
+.col-chip-covers img { margin-right: -20px; outline: 1px solid rgba(255, 255, 255, .28); outline-offset: -1px;
+  box-shadow: -6px 4px 12px -4px rgba(0, 0, 0, .7), 0 10px 16px -8px rgba(0, 0, 0, .75); transform-origin: 50% 100%; }
+.col-chip-covers img:nth-child(1) { transform: rotate(-6deg); }
+.col-chip-covers img:nth-child(2) { transform: translateY(-5px); position: relative; z-index: 1; }
+.col-chip-covers img:nth-child(3) { transform: rotate(6deg); position: relative; z-index: 2; }
+.col-chip:hover .col-chip-covers img:nth-child(1) { transform: rotate(-9deg) translateX(-4px); }
+.col-chip:hover .col-chip-covers img:nth-child(2) { transform: translateY(-11px); }
+.col-chip:hover .col-chip-covers img:nth-child(3) { transform: rotate(9deg) translateX(4px); }
+.col-strip.light .col-chip-covers img { outline-color: rgba(0, 0, 0, .12); box-shadow: -5px 3px 10px -4px rgba(0, 0, 0, .35), var(--shadow-book); }
+.col-covers { padding: 8px 0 0 6px; }
+.col-covers img { outline: 1px solid rgba(0, 0, 0, .1); outline-offset: -1px; transform-origin: 50% 100%;
+  box-shadow: -6px 4px 12px -5px rgba(0, 0, 0, .4), var(--shadow-book); position: relative; }
+.col-covers img:nth-child(1) { transform: rotate(-5deg); }
+.col-covers img:nth-child(2) { transform: rotate(-1.5deg) translateY(-3px); z-index: 1; }
+.col-covers img:nth-child(3) { transform: rotate(2deg) translateY(-3px); z-index: 2; }
+.col-covers img:nth-child(4) { transform: rotate(5.5deg); z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .col-chip:hover .col-chip-covers img { transition: none; } }
