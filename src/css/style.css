@@ -1603,3 +1603,24 @@ pre { white-space: pre-wrap; }
 .reading-list li { grid-template-columns: 118px minmax(0, 1fr); }
 .reading-list li::before { content: none; display: none; }
 @media (max-width: 700px) { .reading-list li { grid-template-columns: 84px minmax(0, 1fr); } }
+
+/* Bottom of the footer: copyright and policies, a separate Back to top, the site credit on its own line,
+   and the desktop-view switch alone below a rule. */
+.site-foot .foot-bottom { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "copy top" "util top"; gap: .7rem 2rem; align-items: center; padding-top: 1.5rem; padding-bottom: 1.2rem; }
+.site-foot .foot-bottom .copy { grid-area: copy; }
+.site-foot .foot-bottom .util { grid-area: util; gap: .3rem 1.6rem; }
+.site-foot .util a { padding: .35rem 0; }
+.to-top { grid-area: top; display: inline-flex; align-items: center; gap: .5rem; color: rgba(255, 255, 255, .85); text-decoration: none; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; padding: .55rem 1rem; font-size: .88rem; white-space: nowrap; }
+.to-top svg { width: 16px; height: 16px; }
+.to-top:hover { border-color: var(--brass-2); color: var(--brass-2); }
+.foot-credit { padding-bottom: 1.6rem; font-size: .85rem; }
+.foot-credit a { color: rgba(255, 255, 255, .62); }
+.foot-credit a:hover { color: var(--brass-2); }
+.site-foot .view-desktop, .view-desktop { border-top: 1px solid rgba(255, 255, 255, .12); margin: 0 var(--gutter); }
+@media (max-width: 700px) {
+  .site-foot .foot-bottom { grid-template-columns: 1fr; grid-template-areas: "copy" "util" "top"; gap: .9rem; }
+  .to-top { justify-self: start; }
+}
+/* The backlist shelf now sits between the pale award band and the institution panels, so it is white. */
+.shelf-band { background: var(--white); --bg: var(--white); }
+.doors { border-top: 1px solid var(--rule); }
