@@ -294,7 +294,7 @@ collections:
   - name: pages
     label: Page text
     icon: article
-    description: "The words on the About, For authors, For institutions and radio pages."
+    description: "The words on the About, For authors and For institutions pages. Book and author pages are edited in WordPress."
     files:
       - name: about
         label: About En Route
