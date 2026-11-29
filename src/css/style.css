@@ -1712,56 +1712,67 @@ pre { white-space: pre-wrap; }
 .bw-unit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem); }
   .bw-head h1 { margin-bottom: .35em; }
   .bw-head p { color: var(--ink-2); max-width: 34rem; }
-  /* the scene: a warm pool of light on the paper, the wheel standing in it */
-  .bw-scene { position: relative; width: min(100%, 500px); aspect-ratio: 4 / 5; margin: 0 auto; perspective: 1500px; perspective-origin: 50% 42%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
-    background: radial-gradient(60% 55% at 50% 44%, rgba(255, 246, 228, .9), rgba(246, 242, 234, 0) 70%), radial-gradient(42% 7% at 50% 93%, rgba(40, 26, 12, .32), rgba(40, 26, 12, 0) 100%); }
+  /* the scene: one great wooden wheel on its stand, seen from the side as in the 1719 engraving */
+  .bw-scene { position: relative; width: min(100%, 540px); aspect-ratio: 4 / 5; margin: 0 auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+    --T: calc(var(--R) * .1); --Rd: calc(var(--R) + var(--cw) * 1.58);
+    background: radial-gradient(58% 52% at 50% 42%, rgba(255, 246, 228, .95), rgba(246, 242, 234, 0) 72%); }
   .bw-scene.is-dragging { cursor: grabbing; }
   .bw-scene:focus-visible { outline-offset: 6px; border-radius: 8px; }
-  .bw-rig { position: absolute; left: 50%; top: 45%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-6deg) rotateY(-19deg); }
-  .bw-rig > * { position: absolute; transform-style: preserve-3d; }
-  /* side wheels: solid walnut discs with an inlaid ring, turned spokes and a brass boss, seen at an angle */
-  .bw-disc { --Rd: calc(var(--R) + var(--cw) * 1.25); left: calc(var(--Rd) * -1); top: calc(var(--Rd) * -1); width: calc(var(--Rd) * 2); height: calc(var(--Rd) * 2); border-radius: 50%;
+  /* Browsers disagree about which of many 3D planes is in front, so nothing is left to them: each piece carries the
+     whole view transform and is painted in a set order, back to front (z-index), as a scene painter would. */
+  .bw-rig { position: absolute; left: 47.5%; top: 45%; width: 0; height: 0; perspective: 1700px; perspective-origin: calc(var(--R) * -.2) calc(var(--R) * -.35); --view: rotateX(-5deg) rotateY(33deg); }
+  .bw-rig > * { position: absolute; }
+  /* the two faces of the wheel: planked walnut, an iron-dark hoop, a turned boss */
+  .bw-disc { left: calc(var(--Rd) * -1); top: calc(var(--Rd) * -1); width: calc(var(--Rd) * 2); height: calc(var(--Rd) * 2); border-radius: 50%; }
+  .bw-disc.near { z-index: 140; transform: var(--view) translateX(calc(var(--W) / -2 - var(--T))) rotateY(-90deg); }
+  .bw-disc.far { z-index: 7; transform: var(--view) translateX(calc(var(--W) / 2)) rotateY(-90deg); }
+  .bw-face { position: absolute; inset: 0; border-radius: 50%; transform: rotate(calc(var(--spin, 0rad) * -1));
     background:
-      radial-gradient(circle, #e7c27a 0 3.2%, #9c7436 3.6% 5.2%, rgba(0,0,0,0) 5.6%),
-      radial-gradient(circle, rgba(0,0,0,0) 0 82%, rgba(20,10,4,.55) 82.6% 83.4%, rgba(255,226,170,.16) 84% 85%, rgba(0,0,0,0) 85.6% 96%, rgba(20,10,4,.6) 97% 100%),
-      repeating-conic-gradient(from 0deg, rgba(20,10,4,.38) 0 1.1deg, rgba(0,0,0,0) 1.1deg 45deg),
-      radial-gradient(circle at 38% 34%, rgba(255,236,200,.22), rgba(0,0,0,0) 60%),
-      url("/images/wheel/walnut-board.jpg") center / cover;
-    box-shadow: inset 0 0 0 2px rgba(25,12,4,.75), inset 0 0 40px rgba(25,12,4,.45);
-    /* open the disc into a rim, six spokes and a hub, so the books show through */
-    --rim: radial-gradient(circle closest-side, transparent 0 86%, #000 86.5% 100%, transparent 100.5%);
-    --hub: radial-gradient(circle closest-side, #000 0 13%, transparent 13.5%);
-    --spokes: repeating-conic-gradient(from -2.2deg, #000 0 4.4deg, transparent 4.4deg 60deg);
-    -webkit-mask: var(--rim), var(--hub), var(--spokes); mask: var(--rim), var(--hub), var(--spokes); }
-  .bw-disc.l { transform: translateX(calc(var(--W) / -2 - 8px)) rotateY(90deg) rotate(var(--spin)); }
-  .bw-disc.r { transform: translateX(calc(var(--W) / 2 + 8px)) rotateY(90deg) rotate(var(--spin)); }
-  .bw-disc.edge { filter: brightness(.55); }
-  .bw-disc.l.edge { transform: translateX(calc(var(--W) / -2 - 20px)) rotateY(90deg) rotate(var(--spin)); }
-  .bw-disc.r.edge { transform: translateX(calc(var(--W) / 2 + 20px)) rotateY(90deg) rotate(var(--spin)); }
+      radial-gradient(circle, #f3d48f 0 2.1%, #b98a3c 2.3% 3.1%, #5b3a12 3.3% 3.9%, rgba(0,0,0,0) 4.1%),
+      radial-gradient(circle, rgba(0,0,0,0) 0 4%, rgba(22,10,3,.5) 4.2% 4.6%, rgba(255,226,170,.22) 5% 8.6%, rgba(22,10,3,.55) 9% 9.5%, rgba(0,0,0,0) 9.9%),
+      radial-gradient(circle, rgba(0,0,0,0) 0 92.6%, rgba(255,226,170,.28) 92.9% 93.5%, #2a170a 93.8% 100%),
+      radial-gradient(circle, rgba(0,0,0,0) 0 58%, rgba(22,10,3,.32) 58.3% 58.7%, rgba(255,226,170,.12) 59% 59.5%, rgba(0,0,0,0) 59.9%),
+      repeating-linear-gradient(90deg, rgba(18,8,2,.55) 0 1.5px, rgba(255,228,176,.13) 1.5px 3px, rgba(0,0,0,0) 3px 14.2857%),
+      url("/images/wheel/walnut-board.jpg") center / cover; }
+  /* light falls from the upper left and does not turn with the wheel */
+  .bw-disc.near::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle at 34% 24%, rgba(255, 238, 205, .26), rgba(255, 238, 205, 0) 52%), linear-gradient(155deg, rgba(0,0,0,0) 42%, rgba(12, 5, 1, .46) 100%);
+    box-shadow: inset 0 0 0 1.5px rgba(14, 6, 2, .8); }
+  .bw-disc.far .bw-face { filter: brightness(.5) saturate(.85); }
+  .bw-disc.far::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 60% 40%, rgba(10,4,1,.1), rgba(10,4,1,.55) 85%); }
+  /* the thickness of each face, seen as a lit crescent on its near edge */
+  .bw-disc.edge { background: linear-gradient(168deg, #b98a52 0%, #7a4d26 38%, #3a2010 72%, #1d0f06 100%); box-shadow: inset 0 0 0 1px rgba(14, 6, 2, .55); }
+  .bw-disc.edge.near { z-index: calc(130 + var(--n)); transform: var(--view) translateX(calc(var(--W) / -2 - var(--T) * var(--k))) rotateY(-90deg); }
+  .bw-disc.edge.far { z-index: calc(6 - var(--n)); transform: var(--view) translateX(calc(var(--W) / 2 + var(--T) * var(--k))) rotateY(-90deg); filter: brightness(.8); }
   /* brass axle through the middle */
-  .bw-axle { left: calc(var(--W) / -2 - 44px); top: -9px; width: calc(var(--W) + 88px); height: 18px; border-radius: 9px;
-    background: linear-gradient(180deg, #6e4c1c 0%, #e9c983 28%, #fff0c9 40%, #c9994a 58%, #6a461a 100%); box-shadow: 0 6px 12px -6px rgba(0,0,0,.5); }
-  /* the stand: two turned walnut frames outside the wheels, on a plinth */
-  .bw-stand { width: calc(var(--R) * 2.9); height: calc(var(--R) * 1.9); left: calc(var(--R) * -1.45); top: -14px; }
-  .bw-stand svg { width: 100%; height: 100%; overflow: visible; }
-  .bw-stand.l { transform: translateX(calc(var(--W) / -2 - 40px)) rotateY(90deg); }
-  .bw-stand.r { transform: translateX(calc(var(--W) / 2 + 40px)) rotateY(90deg); }
-  .bw-plinth { left: calc(var(--W) / -2 - 70px); width: calc(var(--W) + 140px); height: calc(var(--R) * 1.5); top: calc(var(--R) * 1.88 - 14px); margin-top: calc(var(--R) * -.75);
-    transform: rotateX(90deg); background: linear-gradient(rgba(20,10,4,.25), rgba(20,10,4,.45)), url("/images/wheel/walnut-board.jpg") center / 60%; box-shadow: 0 0 0 2px rgba(20,10,4,.6); border-radius: 3px; }
-  /* shelves */
-  .bw-shelf { left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; will-change: transform, filter; }
+  .bw-axle { z-index: 8; left: calc(var(--W) / -2); top: calc(var(--R) * -.045); width: var(--W); height: calc(var(--R) * .09); transform: var(--view);
+    background: linear-gradient(180deg, #6e4c1c 0%, #e9c983 28%, #fff0c9 40%, #c9994a 58%, #6a461a 100%); }
+  .bw-axle.stub { z-index: 141; left: calc(var(--W) / -2 - var(--T) - var(--R) * .16); width: calc(var(--R) * .16); border-radius: 99px 0 0 99px; }
+  /* the stand: an upright post on a trestle foot at each end, as in the engraving */
+  .bw-stand { width: calc(var(--Rd) * 1.5); height: calc(var(--Rd) * 1.16); left: calc(var(--Rd) * -.75); top: calc(var(--Rd) * -.06); }
+  .bw-stand svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .bw-stand.near { z-index: 142; transform: var(--view) translateX(calc(var(--W) / -2 - var(--T) - var(--R) * .13)) rotateY(-90deg); }
+  .bw-stand.far { z-index: 1; transform: var(--view) translateX(calc(var(--W) / 2 + var(--T) + var(--R) * .13)) rotateY(-90deg); filter: brightness(.7); }
+  /* the floor is the page itself: only the wheel's shadow lies on it */
+  .bw-floor { left: calc(var(--Rd) * -1.7); top: calc(var(--Rd) * 1.1); width: calc(var(--Rd) * 3.4); height: calc(var(--Rd) * 2.4); margin-top: calc(var(--Rd) * -1.2); z-index: 0; transform: var(--view) rotateX(90deg);
+    background: radial-gradient(closest-side, rgba(36, 22, 10, .42), rgba(36, 22, 10, .2) 45%, rgba(36, 22, 10, 0) 100%); }
+  /* shelves: a walnut board between the two faces, a book standing on each */
+  .bw-shelf { left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transform: var(--view) translate3d(0, var(--y, 0px), var(--z, 0px)); will-change: transform; }
+  .bw-plank-top, .bw-plank-front, .bw-cover, .bw-lip { filter: brightness(var(--lum, 1)); }
   .bw-shelf > * { position: absolute; transform-style: preserve-3d; }
   .bw-plank-top { left: calc(var(--W) / -2); top: calc(var(--cw) * -.5); width: var(--W); height: var(--cw); transform: rotateX(90deg);
-    background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 40%, rgba(255,230,190,.12)), url("/images/wheel/walnut-plank.jpg") 0 0 / 100% 100%; box-shadow: inset 0 0 0 1px rgba(20,10,4,.6); }
-  .bw-plank-front { left: calc(var(--W) / -2); top: 0; width: var(--W); height: calc(var(--cw) * .16); transform: translateZ(calc(var(--cw) * .5));
-    background: linear-gradient(180deg, rgba(255,226,180,.35), rgba(0,0,0,.1) 30%, rgba(0,0,0,.45)), url("/images/wheel/walnut-plank.jpg") 0 40% / 100% 600%; box-shadow: 0 1px 0 rgba(20,10,4,.8); }
-  .bw-lectern { left: calc(var(--cw) * -.5); top: calc(var(--cw) * -1.5); width: var(--cw); height: calc(var(--cw) * 1.5); transform-origin: 50% 100%; transform: translateZ(calc(var(--cw) * .12)) rotateX(-9deg); transition: transform .45s var(--ease); }
-  .bw-cover { position: absolute; inset: 0; background: #2a2a2a; box-shadow: 0 10px 14px -8px rgba(0,0,0,.65), 1px 0 0 rgba(255,255,255,.18) inset, -3px 0 6px -3px rgba(0,0,0,.5) inset; overflow: hidden; border-radius: 1px 2px 2px 1px; }
+    background: linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,0) 45%, rgba(255,230,190,.14)), url("/images/wheel/walnut-plank.jpg") 0 0 / 100% 100%; box-shadow: inset 0 0 0 1px rgba(20,10,4,.6); }
+  .bw-plank-front { left: calc(var(--W) / -2); top: 0; width: var(--W); height: calc(var(--cw) * .15); transform: translateZ(calc(var(--cw) * .5));
+    background: linear-gradient(180deg, rgba(255,226,180,.4), rgba(0,0,0,.08) 30%, rgba(0,0,0,.5)), url("/images/wheel/walnut-plank.jpg") 0 40% / 100% 600%; box-shadow: 0 1px 0 rgba(20,10,4,.8); }
+  .bw-lectern { left: calc(var(--cw) * -.5 + var(--W) * .17); top: calc(var(--cw) * -1.5); width: var(--cw); height: calc(var(--cw) * 1.5); transform-origin: 50% 100%; transform: translateZ(calc(var(--cw) * .1)) rotateX(-10deg); transition: transform .45s var(--ease); }
+  .bw-cover { position: absolute; inset: 0; background: #efe6d2; box-shadow: 0 10px 14px -8px rgba(0,0,0,.65), 1px 0 0 rgba(255,255,255,.18) inset, -3px 0 6px -3px rgba(0,0,0,.5) inset; overflow: hidden; border-radius: 1px 2px 2px 1px; }
+  .bw-cover::before { content: attr(data-t); position: absolute; inset: 12% 10%; font-family: var(--display); font-size: calc(var(--cw) * .13); line-height: 1.15; color: #3a2a18; text-align: center; overflow: hidden; }
   .bw-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(0,0,0,.28) 0 3%, rgba(255,255,255,.12) 4%, rgba(255,255,255,0) 18%, rgba(255,255,255,0) 70%, rgba(255,255,255,.07)); }
-  .bw-cover img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .bw-cover img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity .25s; }
+  .bw-cover img.is-in { opacity: 1; }
   .bw-lip { position: absolute; left: -6%; right: -6%; bottom: -3px; height: 6px; background: linear-gradient(#e7c27a, #8a6428); border-radius: 1px; box-shadow: 0 2px 3px rgba(0,0,0,.4); }
-  .bw-shelf.is-chosen .bw-lectern { transform: translateZ(calc(var(--cw) * .45)) rotateX(-4deg) scale(1.12); }
-  .bw-shelf.is-chosen .bw-cover { box-shadow: 0 16px 22px -10px rgba(0,0,0,.7), 0 0 0 2px #e2b766; cursor: pointer; }
+  .bw-shelf.is-chosen .bw-lectern { transform: translateZ(calc(var(--cw) * .5)) rotateX(-3deg) scale(1.3); }
+  .bw-shelf.is-chosen .bw-cover { box-shadow: 0 18px 24px -10px rgba(0,0,0,.75), 0 0 0 2px #e2b766; cursor: pointer; }
   .bw-controls { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: center; margin-top: 1.2rem; }
   .bw-controls label { display: flex; gap: .5rem; align-items: center; font-size: .95rem; color: var(--ink-2); }
   .bw-controls select { font: inherit; padding: .45rem .6rem; border: 1px solid var(--rule); background: var(--white); color: var(--ink); border-radius: 4px; }
@@ -1778,19 +1789,19 @@ pre { white-space: pre-wrap; }
   .bw-credit { margin-top: 1.25rem; font-size: .85rem; color: var(--ink-2); }
   @keyframes bw-in { from { opacity: 0; transform: translateY(8px); } }
   @media (max-width: 860px) { .bw-unit { grid-template-columns: 1fr; } .bw-unit:not(.is-compact) .bw-left { order: 2; } .bw-card { grid-template-columns: 6rem 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .bw-card, .bw-lectern { animation: none; transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .bw-card, .bw-lectern, .bw-cover img { animation: none; transition: none; } }
 
   /* the small wheel: 404 page and the Books page dialog */
-  .bw-unit.is-compact { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); padding-block: 0; gap: clamp(1rem, 3vw, 2.5rem); }
-  .bw-unit.is-compact .bw-scene { width: min(100%, 300px); }
+  .bw-unit.is-compact { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); padding-block: 0; gap: clamp(1rem, 3vw, 2.5rem); }
+  .bw-unit.is-compact .bw-scene { width: min(100%, 380px); }
   .bw-unit.is-compact .bw-card { grid-template-columns: 5.5rem 1fr; padding: 1rem; }
   .bw-unit.is-compact .bw-title { font-size: 1.3rem; }
   .bw-unit.is-compact .bw-blurb { display: none; }
   .bw-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .bw-unit.is-compact > .bw-intro { grid-column: 1 / -1; }
   .bw-intro h2 { margin-bottom: .3em; } .bw-intro p { color: var(--ink-2); margin-top: 0; }
-  @media (max-width: 640px) { .bw-unit.is-compact { grid-template-columns: 1fr; } .bw-unit.is-compact .bw-scene { width: min(100%, 280px); } }
-  dialog.bw-dialog { width: min(820px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); border: 0; border-radius: 10px; padding: clamp(1rem, 3vw, 2rem); background: var(--paper); box-shadow: var(--shadow-pop); }
+  @media (max-width: 640px) { .bw-unit.is-compact { grid-template-columns: 1fr; } .bw-unit.is-compact .bw-scene { width: min(100%, 340px); } }
+  dialog.bw-dialog { width: min(940px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); border: 0; border-radius: 10px; padding: clamp(1rem, 3vw, 2rem); background: var(--paper); box-shadow: var(--shadow-pop); }
   dialog.bw-dialog::backdrop { background: rgba(12, 35, 52, .55); }
   .bw-dialog-close { position: absolute; top: .6rem; right: .6rem; }
 
@@ -1815,3 +1826,4 @@ pre { white-space: pre-wrap; }
 .notfound-art img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); box-shadow: 0 24px 50px -30px rgba(28, 27, 24, .55); }
 .notfound-art figcaption { margin-top: .7rem; font-size: .88rem; line-height: 1.45; color: var(--ink-2); }
 @media (max-width: 860px) { .notfound { grid-template-columns: 1fr; } .notfound-art { max-width: 420px; } }
+  .bw-defs { position: absolute; }

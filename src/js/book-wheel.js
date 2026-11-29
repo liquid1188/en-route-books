@@ -1,6 +1,9 @@
-// The Book Wheel: a reading wheel after Agostino Ramelli (1588), drawn as a walnut drum seen from the front.
-// Eight shelves turn on a horizontal axle and stay level as they go round, as Ramelli's gearing kept them.
-// Drag or swipe up and down, or press Spin; the wheel slows and stops with one book at the front, at reading height.
+// The Book Wheel: a reading wheel drawn after the engraving of Nicolas Grollier de Servière's wheel (Lyon, 1719),
+// itself an improvement on Agostino Ramelli's (Paris, 1588). One great wooden wheel on a stand, seen from the side,
+// with the shelves between its two faces. The shelves stay level as they go round.
+// Drag or swipe up and down and the wheel turns through the whole catalog, one book after another: a book that
+// goes over the top or under the bottom passes behind the wheel and the next one in line comes round in its place.
+// Spin sends the wheel to a random place in the catalog.
 (() => {
   const BASE = document.documentElement.dataset.base || "/";
   let dataP = null;
@@ -9,16 +12,23 @@
   if (root.dataset.ready) return; root.dataset.ready = "1";
   const scene = root.querySelector(".bw-scene");
   const rig = root.querySelector(".bw-rig");
-  const discs = root.querySelectorAll(".bw-disc");
   const card = root.querySelector(".bw-card");
   const live = root.querySelector(".bw-live");
+  const hint = root.querySelector("[data-hint]");
   const spinBtn = root.querySelector("[data-spin]");
   const shelfSel = root.querySelector("[data-shelf]");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const N = 8, STEP = (2 * Math.PI) / N;
+  const N = 8, TWO = 2 * Math.PI, STEP = TWO / N, HIDE = -0.3;
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const mod = (n, m) => ((n % m) + m) % m;
 
-  let pool = [], all = [], rot = 0, vel = 0, dragging = false, snapping = null, last = 0, raf = 0, chosen = -1, R = 200;
+  // seq is the catalog in the order the wheel goes through it; base moves when the wheel is spun
+  let seq = [], all = [], rot = 0, vel = 0, dragging = false, snapping = null, last = 0, raf = 0, chosen = -1, R = 200, base = 0;
+
+  // the thickness of the two faces: thin slices that show as a lit edge
+  for (const side of ["near", "far"]) for (let k = 1; k <= 5; k++) {
+    const e = document.createElement("div"); e.className = `bw-disc edge ${side}`; e.style.setProperty("--k", (side === "near" ? (k - 1) / 5 : k / 5).toFixed(2)); e.style.setProperty("--n", k); rig.appendChild(e);
+  }
   const shelves = [];
   for (let i = 0; i < N; i++) {
     const el = document.createElement("div");
@@ -26,32 +36,46 @@
     el.innerHTML = `<div class="bw-plank-top"></div><div class="bw-plank-front"></div>
       <div class="bw-lectern"><div class="bw-cover"><img alt="" decoding="async" draggable="false"></div><div class="bw-lip"></div></div>`;
     rig.appendChild(el);
-    shelves.push({ el, img: el.querySelector("img"), book: null, prev: 0 });
+    const img = el.querySelector("img");
+    img.addEventListener("load", () => img.classList.add("is-in"));
+    shelves.push({ el, img, cover: el.querySelector(".bw-cover"), book: null, turns: null, off: 0 });
   }
 
-  const pick = () => pool[Math.floor(Math.random() * pool.length)];
-  const fill = (s, b) => { s.book = b; s.img.src = b.c || b.m; s.el.dataset.slug = b.s; };
+  const bookAt = (k) => seq[mod(k, seq.length)];
+  function fill(s, b) {
+    if (!b || s.book === b) return;
+    s.book = b; s.el.dataset.slug = b.s; s.cover.dataset.t = b.t;
+    s.img.classList.remove("is-in"); s.img.src = b.c || b.m;
+    if (s.img.complete && s.img.naturalWidth) s.img.classList.add("is-in");
+  }
   const norm = (a) => Math.atan2(Math.sin(a), Math.cos(a)); // -π..π, 0 = front
 
   function size() {
     const w = scene.clientWidth, h = scene.clientHeight;
-    R = h * 0.245;
+    if (!w) return;
+    R = h * 0.212;
     scene.style.setProperty("--R", R + "px");
-    scene.style.setProperty("--W", w * 0.44 + "px");
-    scene.style.setProperty("--cw", R * 0.42 + "px");
+    scene.style.setProperty("--W", w * 0.36 + "px");
+    scene.style.setProperty("--cw", R * 0.45 + "px");
   }
 
   function layout() {
-    discs.forEach((d) => (d.style.setProperty("--spin", rot + "rad")));
-    shelves.forEach((s, i) => {
-      const a = norm(rot + i * STEP);
-      const y = -R * Math.sin(a), z = R * Math.cos(a);
-      s.el.style.transform = `translate3d(0, ${y}px, ${z}px)`;
-      const light = 0.42 + 0.58 * ((Math.cos(a) + 1) / 2);
-      s.el.style.filter = `brightness(${light.toFixed(3)})`;
-      // a shelf going over the back of the wheel takes a new book, so one spin goes through many titles
-      if (Math.abs(vel) > 0.6 && pool.length > N && Math.abs(s.prev) < Math.PI * 0.9 && Math.abs(a) >= Math.PI * 0.9) fill(s, pick());
-      s.prev = a;
+    scene.style.setProperty("--spin", rot.toFixed(4) + "rad");
+    shelves.forEach((s, j) => {
+      const raw = rot + j * STEP, a = norm(raw), c = Math.cos(a);
+      // each time a shelf passes behind the wheel it takes the next book in that direction
+      const turns = Math.floor((raw + Math.PI) / TWO);
+      if (turns !== s.turns) {
+        if (s.turns !== null) s.off = base;
+        s.turns = turns;
+        if (seq.length) fill(s, bookAt(s.off - j + N * turns));
+      }
+      // painted back to front by hand: the further round the back a shelf is, the earlier it is drawn
+      const st = s.el.style;
+      st.setProperty("--y", (-R * Math.sin(a)).toFixed(2) + "px"); st.setProperty("--z", (R * c).toFixed(2) + "px");
+      st.zIndex = 20 + Math.round((c + 1) * 50);
+      st.visibility = c < HIDE ? "hidden" : "visible";
+      st.setProperty("--lum", (0.5 + 0.5 * ((c + 1) / 2) ** 0.8).toFixed(3));
     });
   }
 
@@ -70,7 +94,8 @@
     live.textContent = `${b.t}, by ${b.a}`;
   }
 
-  const settle = () => { const i = nearest(); snapping = { from: rot, to: rot - norm(rot + i * STEP), t: 0, i }; };
+  const snapTo = (to) => { snapping = { from: rot, to, t: 0 }; };
+  const settle = () => snapTo(Math.round(rot / STEP) * STEP);
 
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
@@ -79,10 +104,10 @@
         snapping.t = Math.min(1, snapping.t + dt / 0.5);
         const e = 1 - Math.pow(1 - snapping.t, 3);
         rot = snapping.from + (snapping.to - snapping.from) * e;
-        if (snapping.t >= 1) { const i = snapping.i; snapping = null; vel = 0; layout(); show(i); raf = 0; spinBtn.disabled = false; return; }
+        if (snapping.t >= 1) { snapping = null; vel = 0; layout(); show(nearest()); raf = 0; spinBtn.disabled = false; return; }
       } else if (vel) {
         rot += vel * dt;
-        vel *= Math.exp(-1.1 * dt);
+        vel *= Math.exp(-1.05 * dt);
         if (Math.abs(vel) < 0.35) settle();
       }
     }
@@ -92,19 +117,23 @@
   const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const clear = () => { card.hidden = true; shelves.forEach((s) => s.el.classList.remove("is-chosen")); };
 
+  // a spin jumps to a random place in the catalog: the shelves behind the wheel take their new books at once,
+  // the ones in view as they go behind
   function spin() {
-    if (!pool.length) return;
+    if (!seq.length) return;
     clear();
-    if (reduce) { const i = Math.floor(Math.random() * N); fill(shelves[i], pick()); rot = -i * STEP; layout(); show(i); return; }
+    base = Math.floor(Math.random() * seq.length);
+    if (reduce) { shelves.forEach((s) => { s.off = base; s.turns = null; }); rot = Math.round(rot / STEP) * STEP; layout(); show(nearest()); return; }
+    shelves.forEach((s, j) => { if (Math.cos(rot + j * STEP) < HIDE) { s.off = base; fill(s, bookAt(s.off - j + N * s.turns)); } });
     snapping = null; spinBtn.disabled = true;
-    vel = (Math.random() < 0.5 ? -1 : 1) * (7 + Math.random() * 5);
+    vel = (Math.random() < 0.5 ? -1 : 1) * (9.5 + Math.random() * 5);
     run();
   }
 
   // drag up and down: the front of the wheel follows the finger
   let lastY = 0, lastT = 0, moved = 0;
   scene.addEventListener("pointerdown", (e) => {
-    if (!pool.length || e.button > 0) return;
+    if (!seq.length || e.button > 0) return;
     dragging = true; snapping = null; vel = 0; moved = 0; lastY = e.clientY; lastT = performance.now();
     scene.setPointerCapture(e.pointerId); scene.classList.add("is-dragging"); run();
   });
@@ -117,6 +146,7 @@
   });
   const release = () => {
     if (!dragging) return; dragging = false; scene.classList.remove("is-dragging");
+    if (performance.now() - lastT > 90) vel = 0; // held still before letting go: no fling
     vel = Math.max(-16, Math.min(16, vel));
     if (reduce || Math.abs(vel) < 0.35 || moved <= 6) { vel = 0; settle(); }
     run();
@@ -125,25 +155,29 @@
   scene.addEventListener("pointercancel", release);
   scene.addEventListener("click", (e) => { const sh = e.target.closest(".bw-shelf"); if (sh && sh.classList.contains("is-chosen") && moved <= 6) location.href = `${BASE}books/${sh.dataset.slug}/`; });
   scene.addEventListener("keydown", (e) => {
-    if (!pool.length) return;
+    if (!seq.length) return;
     if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       e.preventDefault(); clear();
-      const i = (nearest() + (e.key === "ArrowDown" ? 1 : -1) + N) % N;
-      const off = norm(rot + i * STEP);
-      if (reduce) { rot -= off; layout(); show(i); } else { snapping = { from: rot, to: rot - off, t: 0, i }; run(); }
+      const to = Math.round(rot / STEP) * STEP + (e.key === "ArrowDown" ? STEP : -STEP);
+      if (reduce) { rot = to; layout(); show(nearest()); } else { snapTo(to); run(); }
     } else if (e.key === "Enter" && chosen >= 0) { location.href = `${BASE}books/${shelves[chosen].book.s}/`; }
     else if (e.key === " ") { e.preventDefault(); spin(); }
   });
   spinBtn.addEventListener("click", spin);
   addEventListener("resize", () => { size(); layout(); });
 
+  const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   let recent = "";
   function setPool() {
     const k = shelfSel ? shelfSel.value : "";
-    pool = all.filter((b) => !k || (k === "_new" ? b.d >= recent : (b.k || []).includes(k)));
+    let pool = all.filter((b) => !k || (k === "_new" ? b.d >= recent : (b.k || []).includes(k)));
     if (pool.length < N) pool = all;
-    shelves.forEach((s) => fill(s, pick()));
-    rot = 0; layout(); show(0);
+    // newest titles go round in date order; everything else in a fresh shuffle, each book once before any repeats
+    seq = k === "_new" ? pool.slice().sort((x, y) => (y.d || "").localeCompare(x.d || "")) : shuffle(pool);
+    base = 0; rot = 0; vel = 0; snapping = null;
+    shelves.forEach((s) => { s.off = 0; s.turns = null; s.book = null; });
+    if (hint) hint.textContent = `Drag or swipe to turn through ${seq.length === all.length ? "all " : ""}${seq.length.toLocaleString()} books, or give it a spin.`;
+    layout(); show(nearest());
   }
   size(); layout();
   getData().then((d) => {
@@ -161,7 +195,7 @@
   // each wheel starts when it first comes into view (a dialog's wheel when the dialog opens)
   const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { init(e.target); e.target.bwResize && e.target.bwResize(); } })) : null;
   document.querySelectorAll("[data-book-wheel]").forEach((r) => (io ? io.observe(r) : init(r)));
-  // the Books page: "Spin the book wheel" opens the small wheel in a dialog
+  // the Books page: the wheel button opens the wheel in a dialog
   document.querySelectorAll("[data-wheel-open]").forEach((btn) => {
     const dlg = document.getElementById(btn.getAttribute("aria-controls"));
     if (!dlg || !dlg.showModal) return;
