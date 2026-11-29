@@ -1945,3 +1945,19 @@ pre { white-space: pre-wrap; }
 @media (max-width: 360px) { .rail-track > .portrait strong { font-size: 1.08rem; } }
 .rail .rail-track[style*="--rail-card"] > *, .rail [data-rail-track][style*="--rail-card"] > * { flex-basis: var(--rail-card); }
 @media print { .rail-foot { display: none !important; } }
+
+/* ---------- the ship's wheel ----------
+   The house mark, traced from the authentic wordmark. It is a mask, so it takes the colour of the text around it. */
+.wheel-ico { display: inline-block; width: 1em; aspect-ratio: 2296 / 2304; background: currentColor; -webkit-mask: url("/images/wheel-mark.svg") center / contain no-repeat; mask: url("/images/wheel-mark.svg") center / contain no-repeat; }
+.foot-seal { display: flex; align-items: center; gap: 1.2rem; padding-top: 2.2rem; }
+.foot-seal::before, .foot-seal::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, .22); }
+.foot-seal a { display: block; color: var(--brass-2); font-size: 5.2rem; line-height: 0; padding: .2rem; transition: color .15s; }
+.foot-seal a:hover, .foot-seal a:focus-visible { color: #fff; }
+.site-foot.v2 .foot-top { padding-top: 1.6rem; }
+a.flock { color: inherit; text-decoration: none; }
+a.flock .foot-brand, a.flock .foot-motto { display: block; }
+a.flock:hover .foot-brand, a.flock:focus-visible .foot-brand { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.news-lock { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.3rem 1.6rem; align-items: start; }
+.news-lock .wheel-ico { font-size: 6.6rem; color: var(--harbor); margin-top: .15rem; }
+@media (max-width: 700px) { .foot-seal a { font-size: 4.2rem; } .news-lock { gap: 1rem; } .news-lock .wheel-ico { font-size: 4.2rem; } }
+@media print { .foot-seal { display: none; } }

@@ -119,9 +119,10 @@
 </header>
 <main id="main">{{ content | safe }}</main>
 <footer class="site-foot v2">
+  <div class="wrap foot-seal"><a href="/" aria-label="En Route Books and Media, home"><span class="wheel-ico"></span></a></div>
   <div class="wrap foot-top">
     <div class="fbrand">
-      <div class="flock"><img class="fmark" src="/images/crest-white.png" alt="" width="512" height="637" loading="lazy"><div><p class="foot-brand">En Route Books and Media</p><p class="foot-motto">Make the time.</p></div></div>
+      <a class="flock" href="/" aria-label="En Route Books and Media, home"><img class="fmark" src="/images/crest-white.png" alt="" width="512" height="637" loading="lazy"><span><span class="foot-brand">En Route Books and Media</span><span class="foot-motto">Make the time.</span></span></a>
       <p class="foot-tag">A Catholic publishing house in St. Louis, Missouri, founded in 2014 by Dr. Ronda Chervin and Dr. Sebastian Mahfood, OP.</p>
     </div>
     <div class="fcol"><h2>Books</h2><a href="/books/">All Books</a><a href="/new/">New &amp; Forthcoming</a><a href="/collections/">Curated Collections</a><a href="/series/">Series</a><a href="/awards/">Award Winners</a><a href="/academic/">{{ imprints.academic.imprintName if imprints.enabled else imprints.academic.sectionName }}</a></div>
