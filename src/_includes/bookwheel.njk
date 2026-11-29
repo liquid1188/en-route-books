@@ -1,0 +1,31 @@
+{#- The Book Wheel. Set bwCompact = true for the small version (404 page, the Books page dialog). -#}
+<div class="bw-unit{% if bwCompact %} is-compact{% endif %}" data-book-wheel>
+  {%- if bwCompact %}{{ bwIntro | safe }}{% endif %}
+  <div class="bw-left">
+    <div class="bw-scene" tabindex="0" role="group" aria-roledescription="book wheel" aria-label="Book wheel. Press Space to spin, or the up and down arrows to turn it one shelf. Enter opens the book at the front.">
+      <div class="bw-rig">
+        <div class="bw-plinth"></div>
+        <div class="bw-stand l"><svg viewBox="0 0 290 190" aria-hidden="true"><defs><pattern id="bw-wood" patternUnits="userSpaceOnUse" width="290" height="190"><image href="/images/wheel/walnut-board.jpg" width="290" height="290"/></pattern><linearGradient id="bw-shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>
+            <g stroke="#1c0f06" stroke-width="1.5" stroke-linejoin="round"><path d="M139 0 h12 l66 186 h-14 z" fill="url(#bw-wood)"/><path d="M151 0 h-12 l-66 186 h14 z" fill="url(#bw-wood)"/><path d="M139 0 h12 l66 186 h-14 z M151 0 h-12 l-66 186 h14 z" fill="url(#bw-shade)"/><rect x="104" y="116" width="82" height="9" rx="2" fill="url(#bw-wood)"/><circle cx="145" cy="9" r="13" fill="#c9994a"/><circle cx="145" cy="9" r="5" fill="#5c3d14"/></g></svg></div>
+        <div class="bw-disc l edge"></div><div class="bw-disc l"></div>
+        <div class="bw-axle"></div>
+        <div class="bw-disc r"></div><div class="bw-disc r edge"></div>
+        <div class="bw-stand r"><svg viewBox="0 0 290 190" aria-hidden="true"><defs><pattern id="bw-wood" patternUnits="userSpaceOnUse" width="290" height="190"><image href="/images/wheel/walnut-board.jpg" width="290" height="290"/></pattern><linearGradient id="bw-shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>
+            <g stroke="#1c0f06" stroke-width="1.5" stroke-linejoin="round"><path d="M139 0 h12 l66 186 h-14 z" fill="url(#bw-wood)"/><path d="M151 0 h-12 l-66 186 h14 z" fill="url(#bw-wood)"/><path d="M139 0 h12 l66 186 h-14 z M151 0 h-12 l-66 186 h14 z" fill="url(#bw-shade)"/><rect x="104" y="116" width="82" height="9" rx="2" fill="url(#bw-wood)"/><circle cx="145" cy="9" r="13" fill="#c9994a"/><circle cx="145" cy="9" r="5" fill="#5c3d14"/></g></svg></div>
+      </div>
+    </div>
+    <p class="bw-hint">Drag or swipe the wheel up or down, or spin it.</p>
+    <div class="bw-controls">
+      <button class="btn" type="button" data-spin disabled>Spin the wheel</button>
+      {%- if not bwCompact %}
+      <label>Spin through <select data-shelf><option value="">All books</option><option value="_new">Newest titles</option></select></label>
+      {%- endif %}
+    </div>
+  </div>
+  <div class="bw-right">
+    {%- if not bwCompact %}{{ bwIntro | safe }}{% endif %}
+    <div class="bw-card" hidden></div>
+    <p class="bw-live" aria-live="polite"></p>
+    <p class="bw-credit">After Agostino Ramelli’s book wheel, <em>Le diverse et artificiose machine</em>, Paris, 1588.</p>
+  </div>
+</div>

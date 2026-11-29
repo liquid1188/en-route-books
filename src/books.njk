@@ -51,8 +51,16 @@ crumbs: [{ name: "Books", url: "/books/" }]
       <div id="results" class="books">
       {%- for b in books | limit(48) %}{% include "bookcard.njk" %}{% endfor %}
       </div>
-      <div class="more-row"><button class="btn ghost" type="button" data-more hidden>Show more</button><a class="textlink" href="#" data-random>Open a book at random</a></div>
+      <div class="more-row"><button class="btn ghost" type="button" data-more hidden>Show more</button><a class="textlink" href="#" data-random>Open a book at random</a><button class="textlink bw-open" type="button" data-wheel-open aria-controls="book-wheel-dialog" aria-haspopup="dialog">Spin the book wheel</button></div>
       <noscript><p class="caption">Search and filters need JavaScript. You can still browse by subject: {% for c in categories %}<a href="/category/{{ c.slug }}/">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p></noscript>
     </div>
   </div>
 </section>
+
+<dialog class="bw-dialog" id="book-wheel-dialog" aria-label="The Book Wheel">
+  <button class="btn ghost small bw-dialog-close" type="button" data-wheel-close>Close</button>
+  {%- set bwCompact = true %}
+  {%- set bwIntro %}<div class="bw-intro"><h2>The Book Wheel</h2><p>Spin it and see which book comes round to the front.</p></div>{% endset %}
+  {% include "bookwheel.njk" %}
+</dialog>
+<script src="/js/book-wheel.js?v={{ buildId }}" defer></script>

@@ -13,6 +13,13 @@ eleventyExcludeFromCollections: true
   <p class="notfound-guess" data-guess hidden></p>
   <div class="hero-actions"><a class="btn ghost" href="/books/">All books</a><a class="btn ghost" href="/authors/">Authors</a><a class="btn ghost" href="/">Home</a></div>
 </div>
+<section class="band">
+  <div class="wrap">
+  {%- set bwCompact = true %}
+  {%- set bwIntro %}<div class="bw-intro"><h2>Or let the wheel choose</h2><p>Spin the book wheel and see which title comes round to the front.</p></div>{% endset %}
+  {% include "bookwheel.njk" %}
+  </div>
+</section>
 <section class="band white">
   <div class="wrap">
     <div class="band-head"><h2>New &amp; Noteworthy</h2><a class="textlink" href="/new/">All new releases</a></div>
@@ -20,3 +27,4 @@ eleventyExcludeFromCollections: true
     {% include "shelfrow.njk" %}
   </div>
 </section>
+<script src="/js/book-wheel.js?v={{ buildId }}" defer></script>
