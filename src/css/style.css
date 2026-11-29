@@ -1922,3 +1922,26 @@ pre { white-space: pre-wrap; }
 .notfound-art figcaption { margin-top: .5rem; font-size: .8rem; line-height: 1.4; color: var(--ink-2); }
 @media (max-width: 700px) { .notfound { grid-template-areas: "head art" "rest rest"; row-gap: 1rem; } .notfound .kicker { margin-bottom: .6rem; } .notfound-art figcaption { font-size: .72rem; } }
   .bw-defs { position: absolute; }
+
+/* ---------- rows that scroll sideways: one standard everywhere ----------
+   On phones a slice of the next card always shows, the fade is short and takes the colour of whatever is behind it,
+   and a position bar with back and forward buttons sits under the row. Nothing moves on its own. */
+.rail-foot { display: none; align-items: center; gap: .25rem; margin-top: .35rem; }
+.rail.scrolls .rail-foot { display: flex; }
+.rail-bar { flex: 1; height: 2px; position: relative; background: color-mix(in srgb, currentColor 16%, transparent); }
+.rail-bar i { position: absolute; top: 0; bottom: 0; left: var(--l, 0%); width: var(--w, 30%); background: currentColor; opacity: .62; }
+.rail-step { display: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; place-items: center; }
+.rail-step svg { width: 22px; height: 22px; }
+.rail-step:disabled { opacity: .28; cursor: default; }
+.rail-step:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+@media (hover: none), (max-width: 700px) { .rail-step { display: grid; } .rail-bar { margin-right: .5rem; } }
+@media (max-width: 700px) {
+  .rail-track, .portraits-rail .rail-track { gap: 1rem; }
+  .rail-track > .book, .rail-track > .portrait, .rail-track > .laurel { flex-basis: calc((100% - 2rem - 34px) / 2); }
+  .rail .rail-track, .rail:not(.at-start):not(.at-end) .rail-track { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+  .rail.at-end .rail-track { -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 480px) { .col-strip { gap: 1rem; } .col-chip { flex-basis: calc((100vw - var(--gutter) - 2rem - 34px) / 2); } }
+@media (max-width: 360px) { .rail-track > .portrait strong { font-size: 1.08rem; } }
+.rail .rail-track[style*="--rail-card"] > *, .rail [data-rail-track][style*="--rail-card"] > * { flex-basis: var(--rail-card); }
+@media print { .rail-foot { display: none !important; } }

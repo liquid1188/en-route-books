@@ -302,12 +302,38 @@
   }
 
   /* ---------- rows of books that scroll sideways ---------- */
+  // a strip that only scrolls on small screens joins the same standard
+  $$(".col-strip").forEach((strip) => { const w = document.createElement("div"); w.className = "rail"; w.setAttribute("data-rail", ""); strip.before(w); w.append(strip); strip.setAttribute("data-rail-track", ""); });
+  const arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? "m14.5 5-7 7 7 7" : "m9.5 5 7 7-7 7"}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   $$("[data-rail]").forEach((rail) => {
-    const track = $(".rail-track", rail); const prev = $(".rail-nav.prev", rail); const next = $(".rail-nav.next", rail);
-    const sync = () => { const max = track.scrollWidth - track.clientWidth; prev.hidden = track.scrollLeft < 8; next.hidden = max < 8 || track.scrollLeft > max - 8; rail.classList.toggle("at-start", prev.hidden); rail.classList.toggle("at-end", next.hidden); };
+    const track = $(".rail-track", rail) || $("[data-rail-track]", rail); if (!track) return;
+    const prev = $(".rail-nav.prev", rail), next = $(".rail-nav.next", rail);
+    // under the row: where you are in it, and a way back and forward that covers nothing
+    const foot = document.createElement("div"); foot.className = "rail-foot";
+    foot.innerHTML = `<div class="rail-bar" aria-hidden="true"><i></i></div><button class="rail-step" type="button" style="--d:-1" aria-label="Scroll back">${arrow(-1)}</button><button class="rail-step" type="button" style="--d:1" aria-label="Scroll forward">${arrow(1)}</button>`;
+    rail.append(foot);
+    const thumb = $(".rail-bar i", foot), [back, fwd] = $$(".rail-step", foot);
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth, x = track.scrollLeft, atStart = x < 8, atEnd = max < 8 || x > max - 8;
+      if (prev) prev.hidden = atStart; if (next) next.hidden = atEnd; back.disabled = atStart; fwd.disabled = atEnd;
+      rail.classList.toggle("at-start", atStart); rail.classList.toggle("at-end", atEnd); rail.classList.toggle("scrolls", max >= 8);
+      thumb.style.setProperty("--w", (track.clientWidth / track.scrollWidth) * 100 + "%"); thumb.style.setProperty("--l", (x / track.scrollWidth) * 100 + "%");
+    };
+    // If a whole number of cards happens to fill the row, nothing says there are more. Narrow the cards a touch so a slice of the next one shows.
+    const fit = () => {
+      track.style.removeProperty("--rail-card");
+      const kids = [...track.children].filter((k) => k.offsetWidth);
+      if (kids.length < 2 || track.scrollWidth - track.clientWidth < 8) return;
+      const cs = getComputedStyle(track), gap = parseFloat(cs.columnGap) || 0, w = track.clientWidth - (parseFloat(cs.paddingLeft) || 0), card = kids[0].offsetWidth;
+      const whole = Math.floor((w + gap) / (card + gap)), slice = w - whole * (card + gap);
+      const n = slice > card - 12 ? whole + 1 : slice < 24 ? whole : 0;
+      if (n > 0) track.style.setProperty("--rail-card", Math.floor((w - n * gap - 34) / n) + "px");
+    };
     const go = (dir) => track.scrollBy({ left: dir * Math.max(200, track.clientWidth * 0.85), behavior: smooth });
-    prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
-    track.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync();
+    if (prev) prev.addEventListener("click", () => go(-1)); if (next) next.addEventListener("click", () => go(1));
+    back.addEventListener("click", () => go(-1)); fwd.addEventListener("click", () => go(1));
+    let raf = 0; const refit = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { fit(); sync(); }); };
+    track.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", refit); fit(); sync();
     $$("img", track).forEach((i) => i.addEventListener("load", sync, { once: true }));
   });
 
