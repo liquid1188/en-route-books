@@ -51,8 +51,9 @@
   function fill(s, b) {
     if (!b || s.book === b) return;
     s.book = b; s.el.dataset.slug = b.s; s.cover.dataset.t = b.t;
-    s.img.classList.remove("is-in"); s.img.src = b.c || b.m;
-    s.el.style.setProperty("--img", `url("${(b.c || b.m).replace(/["\\\n]/g, "")}")`);
+    // the small cover first, because it arrives at once; the sharp one replaces it when the wheel comes to rest
+    s.img.classList.remove("is-in"); s.img.src = b.m || b.c;
+    s.el.style.setProperty("--img", `url("${(b.m || b.c).replace(/["\\\n]/g, "")}")`);
     if (s.img.complete && s.img.naturalWidth) s.img.classList.add("is-in");
   }
   const norm = (a) => Math.atan2(Math.sin(a), Math.cos(a)); // -π..π, 0 = front
@@ -105,7 +106,7 @@
   function present(i) {
     const s = shelves[i], b = s && s.book; if (!b || presented === i) return;
     endFlight();
-    const href = `${BASE}books/${b.s}/`, src = s.img.currentSrc || s.img.src;
+    const href = `${BASE}books/${b.s}/`, src = s.img.currentSrc || s.img.src, hiSrc = b.c || src;
     card.style.setProperty("--r", b.r > 0.4 && b.r < 1.2 ? b.r : 0.667);
     card.innerHTML = `<button class="bw-card-close" type="button" data-back aria-label="Put this book back on the wheel" title="Put it back">${XICON}</button>
       <a class="bw-card-cover" href="${href}"><img src="${esc(src)}" alt="" draggable="false"></a>
@@ -116,6 +117,8 @@
     card.hidden = false; presented = i; root.classList.add("is-presenting");
     s.el.classList.add("is-away"); s.cast.classList.add("no-book");
     const dest = card.querySelector(".bw-card-cover img");
+    // the large cover for the lifted book, swapped in once it has arrived
+    if (hiSrc !== src) { const hi = new Image(); hi.decoding = "async"; hi.onload = () => { if (dest.isConnected) dest.src = hiSrc; }; hi.src = hiSrc; }
     if (reduce || !dest.animate || !from.width) return;
     const to = dest.getBoundingClientRect(), fly = flyer(src, to, root.getBoundingClientRect());
     dest.style.visibility = "hidden";
@@ -137,6 +140,16 @@
     flight = { fly, an };
     an.finished.then(() => { if (flight && flight.fly === fly) { flight = null; fly.remove(); } restore(); }).catch(restore);
   }
+  // at rest: sharpen the covers in view, and fetch the books that come next in either direction so they are ready
+  const warmed = new Set();
+  const warm = (b) => { const u = b && (b.m || b.c); if (!u || warmed.has(u)) return; warmed.add(u); const im = new Image(); im.decoding = "async"; im.src = u; };
+  function sharpen() {
+    shelves.forEach((s, j) => {
+      const b = s.book; if (!b) return;
+      if (b.c && b.c !== b.m && Math.cos(rot + j * STEP) >= HIDE && !s.img.src.endsWith(b.c)) { const hi = new Image(); hi.decoding = "async"; hi.onload = () => { if (s.book === b && !dragging && !vel && !snapping) s.img.src = b.c; }; hi.src = b.c; }
+      if (s.turns !== null) for (const t of [-2, -1, 1, 2]) warm(bookAt(s.off - j + N * (s.turns + t)));
+    });
+  }
   // the wheel has come to rest with shelf i at the front
   function arrive(i, quiet) {
     chosen = i;
@@ -145,7 +158,7 @@
     live.textContent = `${b.t}, by ${b.a}`;
     const key = b.s + "@" + rot.toFixed(3);
     if (key === arrivedKey) quiet = true; // a tap that did not turn the wheel
-    arrivedKey = key; clearTimeout(presentT);
+    arrivedKey = key; clearTimeout(presentT); sharpen();
     if (!quiet) presentT = setTimeout(() => present(i), reduce ? 0 : 180);
   }
 
@@ -180,6 +193,7 @@
     base = Math.floor(Math.random() * seq.length);
     if (reduce) { shelves.forEach((s) => { s.off = base; s.turns = null; }); rot = Math.round(rot / STEP) * STEP; layout(); arrive(nearest()); return; }
     shelves.forEach((s, j) => { if (Math.cos(rot + j * STEP) < HIDE) { s.off = base; fill(s, bookAt(s.off - j + N * s.turns)); } });
+    shelves.forEach((s, j) => { for (let t = -6; t <= 6; t++) warm(bookAt(base - j + N * ((s.turns || 0) + t))); });
     snapping = null; spinBtn.disabled = true;
     vel = (Math.random() < 0.5 ? -1 : 1) * (9.5 + Math.random() * 5);
     run();
@@ -256,10 +270,13 @@
   // each wheel starts when it first comes into view (a dialog's wheel when the dialog opens)
   const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { init(e.target); e.target.bwResize && e.target.bwResize(); } })) : null;
   document.querySelectorAll("[data-book-wheel]").forEach((r) => (io ? io.observe(r) : init(r)));
-  // the Books page: the wheel button opens the wheel in a dialog
+  // the Books page: the wheel button opens the wheel in a dialog. The wheel is made ready in the background once the
+  // page is idle, so it opens with its books already on the shelves.
   document.querySelectorAll("[data-wheel-open]").forEach((btn) => {
     const dlg = document.getElementById(btn.getAttribute("aria-controls"));
     if (!dlg || !dlg.showModal) return;
+    const early = () => { const w = dlg.querySelector("[data-book-wheel]"); if (w) init(w); };
+    if (!document.documentElement.dataset.bwEarly) { document.documentElement.dataset.bwEarly = "1"; ("requestIdleCallback" in window) ? requestIdleCallback(early, { timeout: 2500 }) : setTimeout(early, 1200); }
     btn.addEventListener("click", (e) => { e.preventDefault(); dlg.showModal(); const w = dlg.querySelector("[data-book-wheel]"); init(w); requestAnimationFrame(() => w.bwResize && w.bwResize()); });
     dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-wheel-close]")) dlg.close(); });
   });
