@@ -2,19 +2,23 @@
 <div class="bw-unit{% if bwCompact %} is-compact{% endif %}" data-book-wheel>
   {%- if bwCompact %}{{ bwIntro | safe }}{% endif %}
   <div class="bw-left">
+    <div class="bw-stage">
     <div class="bw-scene" tabindex="0" role="group" aria-roledescription="book wheel" aria-label="Book wheel. Press Space to spin, or the up and down arrows to turn it one book at a time. Enter opens the book at the front.">
-      <svg class="bw-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><pattern id="bw-wood" patternUnits="userSpaceOnUse" width="300" height="300"><image href="/images/wheel/walnut-board.jpg" width="300" height="300"/></pattern><linearGradient id="bw-shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".45" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><linearGradient id="bw-foot" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs></svg>
-      <div class="bw-rig">
-        <div class="bw-floor"></div>
-        <div class="bw-stand far"><svg viewBox="0 0 300 232" aria-hidden="true"><g stroke="#1c0f06" stroke-width="1.4" stroke-linejoin="round"><path d="M140 150 l10 8 -58 58 h-16 z M160 150 l-10 8 58 58 h16 z" fill="url(#bw-wood)"/><path d="M141 0 h18 l2 214 h-22 z" fill="url(#bw-wood)"/><path d="M141 0 h18 l2 214 h-22 z" fill="url(#bw-shade)"/><path d="M34 232 v-9 l12 -11 h208 l12 11 v9 z" fill="url(#bw-wood)"/><path d="M34 232 v-9 l12 -11 h208 l12 11 v9 z" fill="url(#bw-foot)"/><circle cx="150" cy="14" r="15" fill="#c9994a"/><circle cx="150" cy="14" r="9.5" fill="#e9c983"/><circle cx="150" cy="14" r="4.5" fill="#5c3d14"/></g></svg></div>
-        <div class="bw-disc far"><div class="bw-face"></div></div>
-        <div class="bw-axle"></div>
-        <div class="bw-axle stub"></div>
-        <div class="bw-disc near"><div class="bw-face"></div></div>
-        <div class="bw-stand near"><svg viewBox="0 0 300 232" aria-hidden="true"><g stroke="#1c0f06" stroke-width="1.4" stroke-linejoin="round"><path d="M140 150 l10 8 -58 58 h-16 z M160 150 l-10 8 58 58 h16 z" fill="url(#bw-wood)"/><path d="M141 0 h18 l2 214 h-22 z" fill="url(#bw-wood)"/><path d="M141 0 h18 l2 214 h-22 z" fill="url(#bw-shade)"/><path d="M34 232 v-9 l12 -11 h208 l12 11 v9 z" fill="url(#bw-wood)"/><path d="M34 232 v-9 l12 -11 h208 l12 11 v9 z" fill="url(#bw-foot)"/><circle cx="150" cy="14" r="15" fill="#c9994a"/><circle cx="150" cy="14" r="9.5" fill="#e9c983"/><circle cx="150" cy="14" r="4.5" fill="#5c3d14"/></g></svg></div>
+        <svg class="bw-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><pattern id="bw-wood" patternUnits="userSpaceOnUse" width="300" height="300"><image href="/images/wheel/walnut-board.jpg" width="300" height="300"/></pattern><linearGradient id="bw-shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".45" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><linearGradient id="bw-foot" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs></svg>
+        <div class="bw-rig">
+          <div class="bw-floor"></div>
+          <div class="bw-stand far"><svg viewBox="0 0 300 232" aria-hidden="true"><g stroke="#1c0f06" stroke-width="1.4" stroke-linejoin="round"><path d="M140 150 l10 8 -58 58 h-16 z M160 150 l-10 8 58 58 h16 z" fill="url(#bw-wood)"/><path d="M141 0 h18 l2 214 h-22 z" fill="url(#bw-wood)"/><path d="M141 0 h18 l2 214 h-22 z" fill="url(#bw-shade)"/><path d="M34 232 v-9 l12 -11 h208 l12 11 v9 z" fill="url(#bw-wood)"/><path d="M34 232 v-9 l12 -11 h208 l12 11 v9 z" fill="url(#bw-foot)"/><circle cx="150" cy="14" r="15" fill="#c9994a"/><circle cx="150" cy="14" r="9.5" fill="#e9c983"/><circle cx="150" cy="14" r="4.5" fill="#5c3d14"/></g></svg></div>
+          <div class="bw-disc far"><div class="bw-face"></div></div>
+          <div class="bw-back"></div>
+          <div class="bw-axle"></div>
+          <div class="bw-axle stub"></div>
+          <div class="bw-disc near"><div class="bw-face"></div></div>
+          <div class="bw-stand near"><svg viewBox="0 0 300 232" aria-hidden="true"><g stroke="#1c0f06" stroke-width="1.4" stroke-linejoin="round"><path d="M140 150 l10 8 -58 58 h-16 z M160 150 l-10 8 58 58 h16 z" fill="url(#bw-wood)"/><path d="M141 0 h18 l2 214 h-22 z" fill="url(#bw-wood)"/><path d="M141 0 h18 l2 214 h-22 z" fill="url(#bw-shade)"/><path d="M34 232 v-9 l12 -11 h208 l12 11 v9 z" fill="url(#bw-wood)"/><path d="M34 232 v-9 l12 -11 h208 l12 11 v9 z" fill="url(#bw-foot)"/><circle cx="150" cy="14" r="15" fill="#c9994a"/><circle cx="150" cy="14" r="9.5" fill="#e9c983"/><circle cx="150" cy="14" r="4.5" fill="#5c3d14"/></g></svg></div>
+        </div>
       </div>
+      <div class="bw-card" hidden></div>
     </div>
-    <p class="bw-hint" data-hint>Drag or swipe the wheel up or down, or spin it.</p>
+    <p class="bw-hint" data-hint>Swipe or drag the wheel to turn it.</p>
     <div class="bw-controls">
       <button class="btn" type="button" data-spin disabled>Spin the wheel</button>
       {%- if not bwCompact %}
@@ -24,7 +28,6 @@
   </div>
   <div class="bw-right">
     {%- if not bwCompact %}{{ bwIntro | safe }}{% endif %}
-    <div class="bw-card" hidden></div>
     <p class="bw-live" aria-live="polite"></p>
     <p class="bw-credit">After the reading wheel of Nicolas Grollier de Servière, Lyon, 1719, itself after Agostino Ramelli’s of 1588.</p>
   </div>

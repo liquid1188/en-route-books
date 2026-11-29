@@ -1647,6 +1647,44 @@ pre { white-space: pre-wrap; }
 /* Homepage order: subjects sit on white with tinted cards; the shelf is pale again between subjects and the dark collections band. */
 .subjects-band .subject { background: var(--paper); }
 .shelf-band { background: var(--paper-2); --bg: var(--paper-2); }
+/* The homepage shelf, drawn as a real one: cloth-bound books standing in a walnut case, lit from the upper left. */
+.shelf-band .spines { --up: 14px; position: relative; height: clamp(266px, 28vw, 346px); gap: 60px 2px; padding: 26px 1.1rem 9px; border: solid transparent; border-width: 14px var(--up) 20px; border-radius: 3px;
+  background:
+    /* the front edge of the shelf board: a lit arris, the face falling into shadow */
+    linear-gradient(180deg, rgba(255, 238, 205, .8) 0 1.5px, rgba(255, 226, 180, .2) 3.5px, rgba(0, 0, 0, .05) 40%, rgba(0, 0, 0, .55)) left bottom / 100% 20px no-repeat border-box,
+    /* the top board and the two uprights */
+    linear-gradient(180deg, rgba(255, 232, 195, .22), rgba(0, 0, 0, .18) 55%, rgba(0, 0, 0, .6)) left top / 100% 14px no-repeat border-box,
+    linear-gradient(90deg, rgba(255, 232, 195, .25), rgba(0, 0, 0, .1) 40%, rgba(0, 0, 0, .55)) left top / var(--up) 100% no-repeat border-box,
+    linear-gradient(90deg, rgba(0, 0, 0, .6), rgba(0, 0, 0, .15) 60%, rgba(255, 232, 195, .12)) right top / var(--up) 100% no-repeat border-box,
+    /* the top of the shelf board, seen at a glancing angle in front of the books */
+    linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .1) 65%, rgba(255, 236, 200, .22)) left bottom / 100% 9px no-repeat padding-box,
+    url("/images/wheel/walnut-plank.jpg") left bottom / 100% 9px no-repeat padding-box,
+    /* the back of the case, in shadow */
+    linear-gradient(180deg, rgba(6, 3, 1, .9), rgba(6, 3, 1, .7) 40%, rgba(6, 3, 1, .6)) padding-box,
+    url("/images/wheel/walnut-plank.jpg") center / 1100px 190px border-box;
+  box-shadow: inset 0 30px 34px -18px rgba(0, 0, 0, .8), inset 20px 0 24px -18px rgba(0, 0, 0, .6), inset -20px 0 24px -18px rgba(0, 0, 0, .6), 0 26px 26px -18px rgba(40, 26, 10, .6), 0 1px 0 rgba(0, 0, 0, .35); }
+.shelf-band .spine { position: relative; color: #f5e6bb; padding: 1.55rem 0 1.35rem; border-radius: 4px 4px 1px 1px / 7px 7px 1px 1px; text-shadow: 0 -1px 0 rgba(0, 0, 0, .4);
+  background:
+    /* the round of the spine: dark at each joint, a soft light left of centre */
+    linear-gradient(90deg, rgba(0, 0, 0, .52) 0, rgba(0, 0, 0, .18) 8%, rgba(255, 255, 255, .22) 24%, rgba(255, 255, 255, .07) 44%, rgba(0, 0, 0, .06) 68%, rgba(0, 0, 0, .46) 100%),
+    /* the head catches the light, the tail sits in the shelf's shade */
+    linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 12%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, .34)),
+    url("/images/wheel/cloth.png") 0 0 / 64px 64px,
+    var(--tone);
+  box-shadow: 1px 0 2px rgba(0, 0, 0, .55), 0 8px 7px -3px rgba(0, 0, 0, .65); }
+.shelf-band .spine.dark-ink { color: #2a2118; text-shadow: 0 1px 0 rgba(255, 255, 255, .28); }
+/* gilt rules at head and tail */
+.shelf-band .spine::before, .shelf-band .spine::after { content: ""; position: absolute; left: 0; right: 0; height: 4px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; opacity: .5; pointer-events: none; }
+.shelf-band .spine::before { top: 11px; } .shelf-band .spine::after { bottom: 10px; }
+.shelf-band .spine:nth-child(4n + 2)::before { height: 0; border-bottom: 0; top: 13px; } .shelf-band .spine:nth-child(4n + 2)::after { height: 0; border-bottom: 0; }
+.shelf-band .spine:nth-child(7n + 5)::before { height: 8px; border-top-width: 2px; }
+/* some carry a title label; one in a dozen leans on its neighbour */
+.shelf-band .spine:nth-child(5n + 3) span { background: rgba(0, 0, 0, .3); box-shadow: 0 0 0 1px rgba(245, 230, 187, .45); padding: .6rem .22rem; border-radius: 1px; }
+.shelf-band .spine.dark-ink:nth-child(5n + 3) span { background: rgba(255, 255, 255, .32); box-shadow: 0 0 0 1px rgba(42, 33, 24, .35); }
+.shelf-band .spine:nth-child(13n + 9) { margin-left: 12px; transform: rotate(-2.6deg); transform-origin: 100% 100%; }
+.shelf-band .spine:hover, .shelf-band .spine:focus-visible { transform: translateY(-12px); filter: brightness(1.08); }
+@media (hover: none) { .shelf-band .spines { --up: 0px; padding-left: var(--gutter); padding-right: var(--gutter); border-radius: 0; } }
+
 
 /* Academic Titles band: a quiet, library-like row on deep paper, set apart from the popular rows. */
 .academic-band { background: #e4dccb; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -1709,104 +1747,160 @@ pre { white-space: pre-wrap; }
 .link-list a.card-link img.card-thumb { height: 44px; width: auto; max-width: 7.5rem; object-fit: cover; border-radius: 4px; flex: none; }
 
 /* Book Wheel */
-.bw-unit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem); }
+.bw-unit { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem); }
   .bw-head h1 { margin-bottom: .35em; }
   .bw-head p { color: var(--ink-2); max-width: 34rem; }
   /* the scene: one great wooden wheel on its stand, seen from the side as in the 1719 engraving */
-  .bw-scene { position: relative; width: min(100%, 540px); aspect-ratio: 4 / 5; margin: 0 auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
-    --T: calc(var(--R) * .1); --Rd: calc(var(--R) + var(--cw) * 1.58);
+  .bw-scene { position: relative; width: min(100%, 560px); aspect-ratio: 4 / 5; margin: 0 auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+    --T: calc(var(--R) * .1); --Rd: calc(var(--R) * 1.5); --ch: calc(var(--cw) * 1.5); --bt: calc(var(--cw) * .11);
     background: radial-gradient(58% 52% at 50% 42%, rgba(255, 246, 228, .95), rgba(246, 242, 234, 0) 72%); }
   .bw-scene.is-dragging { cursor: grabbing; }
   .bw-scene:focus-visible { outline-offset: 6px; border-radius: 8px; }
   /* Browsers disagree about which of many 3D planes is in front, so nothing is left to them: each piece carries the
      whole view transform and is painted in a set order, back to front (z-index), as a scene painter would. */
-  .bw-rig { position: absolute; left: 47.5%; top: 45%; width: 0; height: 0; perspective: 1700px; perspective-origin: calc(var(--R) * -.2) calc(var(--R) * -.35); --view: rotateX(-5deg) rotateY(33deg); }
+  .bw-rig { position: absolute; left: 44%; top: 42%; width: 0; height: 0; perspective: 1150px; perspective-origin: calc(var(--R) * -.15) calc(var(--R) * -.45); --view: rotateX(-7deg) rotateY(15deg); }
   .bw-rig > * { position: absolute; }
   /* the two faces of the wheel: planked walnut, an iron-dark hoop, a turned boss */
   .bw-disc { left: calc(var(--Rd) * -1); top: calc(var(--Rd) * -1); width: calc(var(--Rd) * 2); height: calc(var(--Rd) * 2); border-radius: 50%; }
   .bw-disc.near { z-index: 140; transform: var(--view) translateX(calc(var(--W) / -2 - var(--T))) rotateY(-90deg); }
-  .bw-disc.far { z-index: 7; transform: var(--view) translateX(calc(var(--W) / 2)) rotateY(-90deg); }
-  .bw-face { position: absolute; inset: 0; border-radius: 50%; transform: rotate(calc(var(--spin, 0rad) * -1));
-    background:
-      radial-gradient(circle, #f3d48f 0 2.1%, #b98a3c 2.3% 3.1%, #5b3a12 3.3% 3.9%, rgba(0,0,0,0) 4.1%),
-      radial-gradient(circle, rgba(0,0,0,0) 0 4%, rgba(22,10,3,.5) 4.2% 4.6%, rgba(255,226,170,.22) 5% 8.6%, rgba(22,10,3,.55) 9% 9.5%, rgba(0,0,0,0) 9.9%),
-      radial-gradient(circle, rgba(0,0,0,0) 0 92.6%, rgba(255,226,170,.28) 92.9% 93.5%, #2a170a 93.8% 100%),
-      radial-gradient(circle, rgba(0,0,0,0) 0 58%, rgba(22,10,3,.32) 58.3% 58.7%, rgba(255,226,170,.12) 59% 59.5%, rgba(0,0,0,0) 59.9%),
-      repeating-linear-gradient(90deg, rgba(18,8,2,.55) 0 1.5px, rgba(255,228,176,.13) 1.5px 3px, rgba(0,0,0,0) 3px 14.2857%),
-      url("/images/wheel/walnut-board.jpg") center / cover; }
+  .bw-disc.far { z-index: 11; transform: var(--view) translateX(calc(var(--W) / 2)) rotateY(-90deg); }
+  .bw-face { position: absolute; inset: 0; border-radius: 50%; transform: rotate(calc(var(--spin, 0rad) * -1)); background: #6a4123 url("/images/wheel/wheel-face.webp") center / cover; }
   /* light falls from the upper left and does not turn with the wheel */
   .bw-disc.near::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
-    background: radial-gradient(circle at 34% 24%, rgba(255, 238, 205, .26), rgba(255, 238, 205, 0) 52%), linear-gradient(155deg, rgba(0,0,0,0) 42%, rgba(12, 5, 1, .46) 100%);
+    background: radial-gradient(circle at 30% 20%, rgba(255, 240, 210, .34), rgba(255, 238, 205, .08) 38%, rgba(255, 238, 205, 0) 58%), radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 62%, rgba(10, 4, 1, .28) 100%), linear-gradient(160deg, rgba(0,0,0,0) 38%, rgba(10, 4, 1, .55) 100%);
     box-shadow: inset 0 0 0 1.5px rgba(14, 6, 2, .8); }
   .bw-disc.far .bw-face { filter: brightness(.5) saturate(.85); }
   .bw-disc.far::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 60% 40%, rgba(10,4,1,.1), rgba(10,4,1,.55) 85%); }
   /* the thickness of each face, seen as a lit crescent on its near edge */
   .bw-disc.edge { background: linear-gradient(168deg, #b98a52 0%, #7a4d26 38%, #3a2010 72%, #1d0f06 100%); box-shadow: inset 0 0 0 1px rgba(14, 6, 2, .55); }
   .bw-disc.edge.near { z-index: calc(130 + var(--n)); transform: var(--view) translateX(calc(var(--W) / -2 - var(--T) * var(--k))) rotateY(-90deg); }
-  .bw-disc.edge.far { z-index: calc(6 - var(--n)); transform: var(--view) translateX(calc(var(--W) / 2 + var(--T) * var(--k))) rotateY(-90deg); filter: brightness(.8); }
+  .bw-disc.edge.far { z-index: calc(11 - var(--n)); transform: var(--view) translateX(calc(var(--W) / 2 + var(--T) * var(--k))) rotateY(-90deg); filter: brightness(.8); }
+  /* the inside of the drum behind the books: dark boards, darker toward the top and bottom where they curve away */
+  .bw-back { z-index: 12; left: calc(var(--W) / -2); top: calc(var(--Rd) * -.985); width: var(--W); height: calc(var(--Rd) * 1.97); transform: var(--view) translateZ(calc(var(--R) * -.12));
+    background: linear-gradient(180deg, rgba(8,3,1,.82) 0%, rgba(8,3,1,.2) 22%, rgba(8,3,1,.05) 50%, rgba(8,3,1,.25) 78%, rgba(8,3,1,.85) 100%), linear-gradient(90deg, rgba(8,3,1,.5), rgba(8,3,1,0) 30%), repeating-linear-gradient(180deg, rgba(10,4,1,.55) 0 1.5px, rgba(255,220,170,.05) 1.5px 3px, rgba(0,0,0,0) 3px 9%), url("/images/wheel/walnut-plank.jpg") center / 100% 30%; filter: brightness(.55) saturate(.9); }
+  /* what each shelf and its book throw on the boards behind: it slides as the shelf comes forward, which is most of what makes the wheel read as deep */
+  .bw-cast { z-index: 13; left: calc(var(--W) / -2); top: calc(var(--ch) * -.5); width: var(--W); height: calc(var(--ch) * 1.25); pointer-events: none;
+    transform: var(--view) translate3d(calc(var(--d, 0px) * .17), calc(var(--y, 0px) + var(--d, 0px) * .2), calc(var(--R) * -.12 + 1px)); filter: blur(calc(var(--cw) * .05 + var(--d, 0px) * .035));
+    background: linear-gradient(#090401, #090401) calc(var(--W) / 2 - var(--cw) / 2 + var(--W) * .04) 0 / var(--cw) var(--ch) no-repeat, linear-gradient(#090401, #090401) 0 var(--ch) / 100% calc(var(--cw) * .22) no-repeat; }
+  .bw-cast.no-book { background: linear-gradient(#090401, #090401) 0 var(--ch) / 100% calc(var(--cw) * .22) no-repeat; }
   /* brass axle through the middle */
-  .bw-axle { z-index: 8; left: calc(var(--W) / -2); top: calc(var(--R) * -.045); width: var(--W); height: calc(var(--R) * .09); transform: var(--view);
+  .bw-axle { z-index: 14; left: calc(var(--W) / -2); top: calc(var(--R) * -.045); width: var(--W); height: calc(var(--R) * .09); transform: var(--view);
     background: linear-gradient(180deg, #6e4c1c 0%, #e9c983 28%, #fff0c9 40%, #c9994a 58%, #6a461a 100%); }
   .bw-axle.stub { z-index: 141; left: calc(var(--W) / -2 - var(--T) - var(--R) * .16); width: calc(var(--R) * .16); border-radius: 99px 0 0 99px; }
   /* the stand: an upright post on a trestle foot at each end, as in the engraving */
   .bw-stand { width: calc(var(--Rd) * 1.5); height: calc(var(--Rd) * 1.16); left: calc(var(--Rd) * -.75); top: calc(var(--Rd) * -.06); }
   .bw-stand svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .bw-stand.near { z-index: 142; transform: var(--view) translateX(calc(var(--W) / -2 - var(--T) - var(--R) * .13)) rotateY(-90deg); }
-  .bw-stand.far { z-index: 1; transform: var(--view) translateX(calc(var(--W) / 2 + var(--T) + var(--R) * .13)) rotateY(-90deg); filter: brightness(.7); }
+  .bw-stand.near { z-index: calc(146 + var(--n, 0)); transform: var(--view) translateX(calc(var(--W) / -2 - var(--T) - var(--R) * (.09 + var(--k, 0) * .05))) rotateY(-90deg); }
+  .bw-stand.slice { filter: brightness(.5); }
+  .bw-stand.far { z-index: calc(5 - var(--n, 0)); transform: var(--view) translateX(calc(var(--W) / 2 + var(--T) + var(--R) * (.09 + var(--k, 0) * .05))) rotateY(-90deg); filter: brightness(.6); }
   /* the floor is the page itself: only the wheel's shadow lies on it */
   .bw-floor { left: calc(var(--Rd) * -1.7); top: calc(var(--Rd) * 1.1); width: calc(var(--Rd) * 3.4); height: calc(var(--Rd) * 2.4); margin-top: calc(var(--Rd) * -1.2); z-index: 0; transform: var(--view) rotateX(90deg);
     background: radial-gradient(closest-side, rgba(36, 22, 10, .42), rgba(36, 22, 10, .2) 45%, rgba(36, 22, 10, 0) 100%); }
   /* shelves: a walnut board between the two faces, a book standing on each */
   .bw-shelf { left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transform: var(--view) translate3d(0, var(--y, 0px), var(--z, 0px)); will-change: transform; }
-  .bw-plank-top, .bw-plank-front, .bw-cover, .bw-lip { filter: brightness(var(--lum, 1)); }
+  .bw-plank-top, .bw-plank-front, .bw-cover, .bw-lip, .bw-spine, .bw-pages { filter: brightness(var(--lum, 1)); }
   .bw-shelf > * { position: absolute; transform-style: preserve-3d; }
-  .bw-plank-top { left: calc(var(--W) / -2); top: calc(var(--cw) * -.5); width: var(--W); height: var(--cw); transform: rotateX(90deg);
-    background: linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,0) 45%, rgba(255,230,190,.14)), url("/images/wheel/walnut-plank.jpg") 0 0 / 100% 100%; box-shadow: inset 0 0 0 1px rgba(20,10,4,.6); }
-  .bw-plank-front { left: calc(var(--W) / -2); top: 0; width: var(--W); height: calc(var(--cw) * .15); transform: translateZ(calc(var(--cw) * .5));
-    background: linear-gradient(180deg, rgba(255,226,180,.4), rgba(0,0,0,.08) 30%, rgba(0,0,0,.5)), url("/images/wheel/walnut-plank.jpg") 0 40% / 100% 600%; box-shadow: 0 1px 0 rgba(20,10,4,.8); }
-  .bw-lectern { left: calc(var(--cw) * -.5 + var(--W) * .17); top: calc(var(--cw) * -1.5); width: var(--cw); height: calc(var(--cw) * 1.5); transform-origin: 50% 100%; transform: translateZ(calc(var(--cw) * .1)) rotateX(-10deg); transition: transform .45s var(--ease); }
-  .bw-cover { position: absolute; inset: 0; background: #efe6d2; box-shadow: 0 10px 14px -8px rgba(0,0,0,.65), 1px 0 0 rgba(255,255,255,.18) inset, -3px 0 6px -3px rgba(0,0,0,.5) inset; overflow: hidden; border-radius: 1px 2px 2px 1px; }
-  .bw-cover::before { content: attr(data-t); position: absolute; inset: 12% 10%; font-family: var(--display); font-size: calc(var(--cw) * .13); line-height: 1.15; color: #3a2a18; text-align: center; overflow: hidden; }
-  .bw-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(0,0,0,.28) 0 3%, rgba(255,255,255,.12) 4%, rgba(255,255,255,0) 18%, rgba(255,255,255,0) 70%, rgba(255,255,255,.07)); }
+  .bw-plank-top { left: calc(var(--W) / -2 + 3px); top: calc(var(--ch) * .5 - var(--cw) * .31); width: calc(var(--W) - 6px); height: calc(var(--cw) * .62); transform: rotateX(90deg);
+    background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0) 45%, rgba(255,230,190,.14)), url("/images/wheel/walnut-plank.jpg") 0 0 / 100% 100%; box-shadow: inset 0 0 0 1px rgba(20,10,4,.6); }
+  .bw-plank-front { left: calc(var(--W) / -2 + 3px); top: calc(var(--ch) * .5); width: calc(var(--W) - 6px); height: calc(var(--cw) * .13); transform: translateZ(calc(var(--cw) * .31));
+    background: linear-gradient(180deg, rgba(255,232,190,.6) 0 8%, rgba(255,226,180,.16) 16%, rgba(0,0,0,.1) 45%, rgba(0,0,0,.55)), url("/images/wheel/walnut-plank.jpg") 0 40% / 100% 500%; box-shadow: 0 1px 0 rgba(20,10,4,.85), 0 14px 16px -6px rgba(0,0,0,.6); }
+  .bw-lectern { left: calc(var(--cw) * -.5 + var(--W) * .04); top: calc(var(--ch) * -.5); width: var(--cw); height: var(--ch); transform-origin: 50% 100%; transform: translateZ(calc(var(--cw) * .12)) rotateX(-7deg); transition: transform .45s var(--ease); }
+  .bw-lectern > * { position: absolute; }
+  .bw-cover { inset: 0; background: #efe6d2; box-shadow: 1px 0 0 rgba(255,255,255,.18) inset, -3px 0 6px -3px rgba(0,0,0,.5) inset; overflow: hidden; border-radius: 0 2px 2px 0; }
+  .bw-cover::before { content: attr(data-t); position: absolute; inset: 12% 10%; font-family: var(--display); font-size: calc(var(--cw) * .12); line-height: 1.15; color: #3a2a18; text-align: center; overflow: hidden; }
+  .bw-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(0,0,0,.3) 0 2.5%, rgba(255,255,255,.16) 3.6%, rgba(255,255,255,0) 16%, rgba(255,255,255,0) 68%, rgba(255,255,255,.08)), linear-gradient(180deg, rgba(255,255,255,.07), rgba(0,0,0,0) 30%, rgba(0,0,0,.14)); }
   .bw-cover img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity .25s; }
   .bw-cover img.is-in { opacity: 1; }
-  .bw-lip { position: absolute; left: -6%; right: -6%; bottom: -3px; height: 6px; background: linear-gradient(#e7c27a, #8a6428); border-radius: 1px; box-shadow: 0 2px 3px rgba(0,0,0,.4); }
-  .bw-shelf.is-chosen .bw-lectern { transform: translateZ(calc(var(--cw) * .5)) rotateX(-3deg) scale(1.3); }
-  .bw-shelf.is-chosen .bw-cover { box-shadow: 0 18px 24px -10px rgba(0,0,0,.75), 0 0 0 2px #e2b766; cursor: pointer; }
+  /* the spine takes its colour from the left edge of the cover; the page tops are cream */
+  .bw-spine { left: 0; top: 0; width: var(--bt); height: 100%; transform-origin: 0 50%; transform: rotateY(90deg);
+    background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(255,255,255,.18) 30%, rgba(0,0,0,.08) 62%, rgba(0,0,0,.5)), var(--img, linear-gradient(#5a4632, #5a4632)) 0 50% / 2400% 100% no-repeat, #5a4632; }
+  .bw-pages { left: 1.5%; top: 0; width: 97%; height: var(--bt); transform-origin: 50% 0; transform: rotateX(-90deg); background: linear-gradient(90deg, rgba(0,0,0,.25), rgba(0,0,0,0) 12%), repeating-linear-gradient(0deg, #f1e9d6 0 1px, #d6c9ab 1px 2px); }
+  .bw-lip { left: -6%; right: -6%; bottom: -3px; height: 6px; background: linear-gradient(#f0cf8a, #8a6428); border-radius: 1px; box-shadow: 0 2px 3px rgba(0,0,0,.4); transform: translateZ(2px); }
+  .bw-shelf.is-front .bw-cover { cursor: pointer; }
+  .bw-shelf.is-away .bw-lectern { visibility: hidden; }
   .bw-controls { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: center; margin-top: 1.2rem; }
   .bw-controls label { display: flex; gap: .5rem; align-items: center; font-size: .95rem; color: var(--ink-2); }
   .bw-controls select { font: inherit; padding: .45rem .6rem; border: 1px solid var(--rule); background: var(--white); color: var(--ink); border-radius: 4px; }
   .bw-hint { text-align: center; font-family: var(--display); font-style: italic; color: var(--ink-2); margin: .4rem 0 0; font-size: .95rem; }
-  .bw-card { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.25rem; align-items: start; background: var(--white); border: 1px solid var(--rule); padding: 1.25rem; border-radius: 6px; box-shadow: var(--shadow-book); animation: bw-in .4s var(--ease); }
+  /* the chosen book leaves the wheel so it can be read: a large cover with its title and author. On a phone it comes forward
+     over the wheel; in the wide dialog it lands beside it. The round button puts it back. */
+  .bw-stage { position: relative; }
+  .bw-card { position: absolute; z-index: 6; left: 50%; top: 46%; transform: translate(-50%, -50%); width: min(60%, 15rem); display: flex; flex-direction: column; align-items: center; gap: .65rem; touch-action: none; }
   .bw-card[hidden] { display: none; }
-  .bw-card-cover img { display: block; width: 100%; height: auto; box-shadow: var(--shadow-book); }
-  .bw-title { font-family: var(--display); font-size: 1.55rem; line-height: 1.15; margin: 0 0 .25rem; }
+  .bw-card-cover { display: block; width: 100%; }
+  .bw-card-cover img { display: block; width: 100%; height: auto; aspect-ratio: var(--r, .667); object-fit: cover; border-radius: 2px 3px 3px 2px; box-shadow: 0 34px 44px -20px rgba(20, 10, 4, .8), 0 6px 14px rgba(20, 10, 4, .35); }
+  .bw-text { width: max(100%, 13.5rem); max-width: calc(100vw - 3rem); box-sizing: border-box; background: var(--white); border: 1px solid var(--rule); border-radius: 6px; padding: .7rem .9rem .85rem; text-align: center; box-shadow: var(--shadow-book); animation: bw-in .4s var(--ease) .2s both; }
+  .bw-title { font-family: var(--display); font-size: 1.15rem; line-height: 1.2; margin: 0 0 .15rem; }
   .bw-title a { color: inherit; text-decoration: none; } .bw-title a:hover { text-decoration: underline; }
-  .bw-sub { font-family: var(--display); font-style: italic; color: var(--ink-2); margin: 0 0 .4rem; }
-  .bw-author { margin: 0 0 .7rem; font-weight: 500; }
-  .bw-blurb { margin: 0 0 1rem; font-size: .95rem; color: var(--ink-2); }
+  .bw-sub { font-family: var(--display); font-style: italic; color: var(--ink-2); margin: 0 0 .2rem; font-size: .95rem; line-height: 1.25; max-width: none; }
+  .bw-author { margin: 0 0 .55rem; font-weight: 500; font-size: .92rem; max-width: none; }
+  .bw-blurb { display: none; margin: 0 0 .9rem; font-size: .92rem; line-height: 1.45; color: var(--ink-2); max-width: none; }
   .bw-actions { margin: 0; }
+  .bw-card-close { position: absolute; z-index: 2; top: -.8rem; right: -.8rem; width: 2.5rem; height: 2.5rem; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--rule); background: var(--white); color: var(--ink); cursor: pointer; box-shadow: 0 4px 10px rgba(20, 10, 4, .3); }
+  .bw-card-close svg { width: .95rem; height: .95rem; }
+  .bw-card-close:hover { background: var(--paper-2); }
+  .bw-fly { position: absolute; z-index: 8; object-fit: cover; pointer-events: none; transform-origin: 0 0; border-radius: 2px 3px 3px 2px; box-shadow: 0 30px 40px -18px rgba(20, 10, 4, .75); will-change: transform; }
+  .bw-scene { transition: filter .3s; isolation: isolate; overflow: clip; overflow-clip-margin: 2rem; }
+  .bw-floor, .bw-back, .bw-disc.far { pointer-events: none; }
+  .bw-unit:not(.is-compact).is-presenting .bw-scene { filter: brightness(.8) saturate(.85); }
   .bw-credit { margin-top: 1.25rem; font-size: .85rem; color: var(--ink-2); }
   @keyframes bw-in { from { opacity: 0; transform: translateY(8px); } }
-  @media (max-width: 860px) { .bw-unit { grid-template-columns: 1fr; } .bw-unit:not(.is-compact) .bw-left { order: 2; } .bw-card { grid-template-columns: 6rem 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .bw-card, .bw-lectern, .bw-cover img { animation: none; transition: none; } }
+  @media (max-width: 860px) { .bw-unit { grid-template-columns: 1fr; } .bw-unit:not(.is-compact) .bw-left { order: 2; } }
+  @media (prefers-reduced-motion: reduce) { .bw-text, .bw-cover img, .bw-scene { animation: none; transition: none; } }
 
-  /* the small wheel: 404 page and the Books page dialog */
-  .bw-unit.is-compact { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); padding-block: 0; gap: clamp(1rem, 3vw, 2.5rem); }
-  .bw-unit.is-compact .bw-scene { width: min(100%, 380px); }
-  .bw-unit.is-compact .bw-card { grid-template-columns: 5.5rem 1fr; padding: 1rem; }
-  .bw-unit.is-compact .bw-title { font-size: 1.3rem; }
-  .bw-unit.is-compact .bw-blurb { display: none; }
+  /* the small wheel: the Books page dialog */
+  .bw-unit.is-compact { grid-template-columns: minmax(0, 1fr); padding-block: 0; gap: clamp(1rem, 3vw, 2.5rem); }
+  .bw-unit.is-compact .bw-scene { width: min(100%, 500px, (100dvh - 13rem) * .8); }
   .bw-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .bw-unit.is-compact > .bw-intro { grid-column: 1 / -1; }
   .bw-intro h2 { margin-bottom: .3em; } .bw-intro p { color: var(--ink-2); margin-top: 0; }
-  @media (max-width: 640px) { .bw-unit.is-compact { grid-template-columns: 1fr; } .bw-unit.is-compact .bw-scene { width: min(100%, 340px); } }
-  dialog.bw-dialog { width: min(940px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); border: 0; border-radius: 10px; padding: clamp(1rem, 3vw, 2rem); background: var(--paper); box-shadow: var(--shadow-pop); }
+  /* on a wide screen the button, the hint and the chosen book sit beside the wheel, so the wheel can use the full height */
+  @media (min-width: 641px) {
+    .bw-unit.is-compact { grid-template-columns: min(500px, 48%, (100dvh - 13rem) * .8) minmax(0, 1fr); grid-template-rows: auto auto auto auto auto 1fr; grid-template-areas: "intro intro" "scene controls" "scene hint" "scene card" "scene right" "scene ."; row-gap: .7rem; }
+    .bw-unit.is-compact > .bw-intro { grid-area: intro; }
+    .bw-unit.is-compact .bw-left, .bw-unit.is-compact .bw-stage { display: contents; }
+    .bw-unit.is-compact .bw-scene { grid-area: scene; margin: 0; width: 100%; }
+    .bw-unit.is-compact .bw-controls { grid-area: controls; justify-content: flex-start; margin-top: clamp(.25rem, 3dvh, 3rem); }
+    .bw-unit.is-compact .bw-hint { grid-area: hint; text-align: left; margin: 0; }
+    .bw-unit.is-compact .bw-card { grid-area: card; position: relative; left: auto; top: auto; transform: none; width: auto; max-width: 31rem; flex-direction: row; align-items: flex-start; gap: 1.1rem; margin-top: .5rem; padding: 1rem; background: var(--white); border: 1px solid var(--rule); border-radius: 8px; box-shadow: var(--shadow-book); touch-action: auto; }
+    .bw-unit.is-compact .bw-card-cover { flex: 0 0 clamp(8.5rem, min(15vw, 24dvh), 12.5rem); width: auto; }
+    .bw-unit.is-compact .bw-card-cover img { box-shadow: var(--shadow-book); }
+    .bw-unit.is-compact .bw-text { width: auto; max-width: none; flex: 1; min-width: 0; background: none; border: 0; box-shadow: none; padding: .15rem 1.7rem 0 0; text-align: left; }
+    .bw-unit.is-compact .bw-title { font-size: 1.45rem; margin-bottom: .25rem; }
+    .bw-unit.is-compact .bw-author { margin-bottom: .7rem; }
+    .bw-unit.is-compact .bw-blurb { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+    .bw-unit.is-compact .bw-card-close { top: .5rem; right: .5rem; width: 2.1rem; height: 2.1rem; box-shadow: none; }
+    .bw-unit.is-compact .bw-right { grid-area: right; max-width: 31rem; }
+    .bw-unit.is-compact .bw-credit { margin-top: .4rem; }
+  }
+  /* on a phone the whole dialog fits on the screen with its Close button in reach: the wheel takes the room that is left */
+  @media (max-width: 640px) {
+    .bw-unit.is-compact { gap: .35rem; }
+    .bw-stage { width: min(100%, 400px, (100vh - 19rem) * .625); width: min(100%, 400px, (100svh - 12.2rem) * .625); margin-inline: auto; container-type: inline-size; }
+    .bw-scene, .bw-unit.is-compact .bw-scene { aspect-ratio: 5 / 8; width: 100%; }
+    .bw-unit.is-compact > .bw-intro p, .bw-unit.is-compact .bw-credit { display: none; }
+    .bw-unit.is-compact > .bw-intro h2 { font-size: 1.5rem; margin: 0 4.5rem .1rem 0; }
+    .bw-unit.is-compact .bw-hint { font-size: .86rem; margin-top: 0; }
+    .bw-unit.is-compact .bw-controls { margin-top: .5rem; }
+    .bw-unit.is-compact.is-presenting .bw-scene { filter: brightness(.8) saturate(.85); }
+    /* sized from the frame (which is 160 of its own widths tall) so the cover and its caption always fit inside it */
+    .bw-unit.is-compact .bw-card { width: min(62%, 15rem); width: min(62cqw, 15rem, (155cqw - 10.6rem) / 1.5); top: 1.5%; transform: translateX(-50%); gap: .5rem; }
+    .bw-unit.is-compact .bw-card-close { top: .35rem; right: .35rem; width: 2.3rem; height: 2.3rem; }
+    .bw-unit.is-compact .bw-text { padding: .55rem .8rem .7rem; }
+    .bw-unit.is-compact .bw-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bw-unit.is-compact .bw-actions .btn { padding-block: .5rem; }
+    .bw-unit.is-compact .bw-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+    .bw-unit.is-compact .bw-author { margin-bottom: .45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+  dialog.bw-dialog { width: min(1040px, calc(100vw - 1.25rem)); max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); box-sizing: border-box; border: 0; border-radius: 10px; padding: clamp(1rem, 3vw, 2rem); background: var(--paper); box-shadow: var(--shadow-pop); overflow-x: hidden; }
   dialog.bw-dialog::backdrop { background: rgba(12, 35, 52, .55); }
-  .bw-dialog-close { position: absolute; top: .6rem; right: .6rem; }
+  .bw-dialog-close { position: absolute; z-index: 9; top: .6rem; right: .6rem; }
+  @media (max-width: 640px) {
+    /* pinned near the top of the screen and never taller than the part of the screen the browser's own bars leave free */
+    dialog.bw-dialog { margin-top: .6rem; margin-bottom: auto; padding: .85rem .9rem 1rem; max-height: calc(100vh - 7.5rem); max-height: calc(100svh - 1.4rem); }
+    .bw-dialog-close { top: .55rem; right: .55rem; }
+  }
 
 .more-row .bw-open { margin-left: 1.25rem; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
-  .bw-unit.is-compact .bw-right { max-width: 34rem; }
 
 /* Books page: the book wheel teaser beside the heading. One button, out of the way of search. */
 .catalog-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.2rem 2rem; flex-wrap: wrap; }
