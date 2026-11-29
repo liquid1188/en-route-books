@@ -1796,3 +1796,14 @@ pre { white-space: pre-wrap; }
 
 .more-row .bw-open { margin-left: 1.25rem; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
   .bw-unit.is-compact .bw-right { max-width: 34rem; }
+
+/* Books page: the book wheel teaser beside the heading. One button, out of the way of search. */
+.catalog-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.2rem 2rem; flex-wrap: wrap; }
+.wheel-teaser { display: inline-flex; align-items: center; gap: .85rem; padding: .55rem 1.25rem .55rem .65rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--white); color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 1px 0 rgba(28, 27, 24, .04); transition: border-color .2s, box-shadow .2s; }
+.wheel-teaser svg { width: 46px; height: 46px; flex: none; color: var(--brass-ink); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.wheel-teaser strong { display: block; font-family: var(--display); font-size: 1.15rem; font-weight: 600; line-height: 1.15; }
+.wheel-teaser span span { display: block; font-size: .92rem; color: var(--ink-2); }
+.wheel-teaser:hover, .wheel-teaser:focus-visible { border-color: var(--brass); box-shadow: 0 6px 18px -10px rgba(28, 27, 24, .45); }
+.wheel-teaser:hover svg, .wheel-teaser:focus-visible svg { transform: rotate(135deg); }
+@media (prefers-reduced-motion: reduce) { .wheel-teaser svg { transition: none; } }
+@media (max-width: 640px) { .catalog-head { gap: .8rem; } .wheel-teaser { padding: .35rem 1rem .35rem .5rem; gap: .6rem; min-height: 46px; } .wheel-teaser svg { width: 30px; height: 30px; } .wheel-teaser strong, .wheel-teaser span span { display: inline; font-size: 1rem; } .wheel-teaser strong { margin-right: .35rem; } }

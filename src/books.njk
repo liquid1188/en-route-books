@@ -6,8 +6,14 @@ description: "Search and browse every En Route title by subject, format, languag
 crumbs: [{ name: "Books", url: "/books/" }]
 ---
 <div class="wrap page-head catalog-head">
-  <h1>Books</h1>
-  <p class="lede">{{ catalog.titles }} titles. Search by title, author, or subject, then narrow the shelf.</p>
+  <div>
+    <h1>Books</h1>
+    <p class="lede">{{ catalog.titles }} titles. Search by title, author, or subject, then narrow the shelf.</p>
+  </div>
+  <button class="wheel-teaser" type="button" data-wheel-open aria-controls="book-wheel-dialog" aria-haspopup="dialog">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="32" cy="32" r="22"/><line x1="32" y1="32" x2="54.0" y2="32.0"/><line x1="32" y1="32" x2="47.6" y2="47.6"/><line x1="32" y1="32" x2="32.0" y2="54.0"/><line x1="32" y1="32" x2="16.4" y2="47.6"/><line x1="32" y1="32" x2="10.0" y2="32.0"/><line x1="32" y1="32" x2="16.4" y2="16.4"/><line x1="32" y1="32" x2="32.0" y2="10.0"/><line x1="32" y1="32" x2="47.6" y2="16.4"/></g><g fill="currentColor"><rect x="-5" y="-27.5" width="10" height="7" rx="1" transform="translate(32 32) rotate(0)"/><rect x="-5" y="-27.5" width="10" height="7" rx="1" transform="translate(32 32) rotate(45)"/><rect x="-5" y="-27.5" width="10" height="7" rx="1" transform="translate(32 32) rotate(90)"/><rect x="-5" y="-27.5" width="10" height="7" rx="1" transform="translate(32 32) rotate(135)"/><rect x="-5" y="-27.5" width="10" height="7" rx="1" transform="translate(32 32) rotate(180)"/><rect x="-5" y="-27.5" width="10" height="7" rx="1" transform="translate(32 32) rotate(225)"/><rect x="-5" y="-27.5" width="10" height="7" rx="1" transform="translate(32 32) rotate(270)"/><rect x="-5" y="-27.5" width="10" height="7" rx="1" transform="translate(32 32) rotate(315)"/></g><circle cx="32" cy="32" r="4.2" fill="currentColor"/></svg>
+    <span><strong>Can&rsquo;t decide?</strong><span>Spin the book wheel</span></span>
+  </button>
 </div>
 <section class="band catalog-wrap">
   <div class="wrap catalog" data-catalog data-featured="{{ featured.featured | dump }}">
