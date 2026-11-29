@@ -1,0 +1,97 @@
+---
+layout: base.njk
+title: The Book Wheel
+permalink: /book-wheel/
+noindex: true
+eleventyExcludeFromCollections: true
+description: "Spin a reading wheel after Agostino Ramelli's design of 1588 and land on a book from the En Route catalog."
+---
+{#- Test page for the Book Wheel. Not linked from anywhere and kept out of search engines until Andrew approves it. -#}
+<style>
+  .bw { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem); }
+  .bw-head h1 { margin-bottom: .35em; }
+  .bw-head p { color: var(--ink-2); max-width: 34rem; }
+  .bw-stage { position: relative; width: min(100%, 560px); aspect-ratio: 1; margin: 0 auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; border-radius: 50%; }
+  .bw-stage:focus-visible { outline-offset: 8px; }
+  .bw-stage.is-dragging { cursor: grabbing; }
+  .bw-disc { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); will-change: transform; }
+  .bw-frame { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); pointer-events: none; }
+  .bw-shelf { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  .bw-book { position: absolute; left: calc(var(--bw-w) / -2); bottom: 2px; width: var(--bw-w); aspect-ratio: 2 / 3; background: var(--paper-2); box-shadow: 0 6px 10px -6px rgba(20, 16, 8, .6); transition: transform .35s var(--ease), box-shadow .35s var(--ease); transform-origin: 50% 100%; }
+  .bw-book img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .bw-plank { position: absolute; left: calc(var(--bw-w) * -.75); width: calc(var(--bw-w) * 1.5); top: -1px; height: 5px; background: var(--ink); border-radius: 1px; }
+  .bw-plank::before, .bw-plank::after { content: ""; position: absolute; top: 5px; width: 1.5px; height: 9px; background: var(--ink); }
+  .bw-plank::before { left: 6px; transform: rotate(18deg); } .bw-plank::after { right: 6px; transform: rotate(-18deg); }
+  .bw-shelf.is-chosen .bw-book { transform: scale(1.32); box-shadow: 0 14px 24px -12px rgba(20, 16, 8, .7), 0 0 0 2px var(--brass); cursor: pointer; }
+  .bw-stage { --bw-w: clamp(38px, 9.6%, 54px); }
+  .bw-desk { position: absolute; left: 50%; bottom: -1.6rem; transform: translateX(-50%); font-family: var(--display); font-style: italic; color: var(--ink-2); font-size: .95rem; white-space: nowrap; }
+  .bw-controls { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: center; margin-top: 2.6rem; }
+  .bw-controls label { display: flex; gap: .5rem; align-items: center; font-size: .95rem; color: var(--ink-2); }
+  .bw-controls select { font: inherit; padding: .45rem .6rem; border: 1px solid var(--rule); background: var(--white); color: var(--ink); border-radius: 4px; }
+  .bw-card { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.25rem; align-items: start; background: var(--white); border: 1px solid var(--rule); padding: 1.25rem; border-radius: 6px; box-shadow: var(--shadow-book); animation: bw-in .4s var(--ease); }
+  .bw-card[hidden] { display: none; }
+  .bw-cover img { display: block; width: 100%; height: auto; box-shadow: var(--shadow-book); }
+  .bw-title { font-family: var(--display); font-size: 1.55rem; line-height: 1.15; margin: 0 0 .25rem; }
+  .bw-title a { color: inherit; text-decoration: none; } .bw-title a:hover { text-decoration: underline; }
+  .bw-sub { font-family: var(--display); font-style: italic; color: var(--ink-2); margin: 0 0 .4rem; }
+  .bw-author { margin: 0 0 .7rem; font-weight: 500; }
+  .bw-blurb { margin: 0 0 1rem; font-size: .95rem; color: var(--ink-2); }
+  .bw-actions { margin: 0; }
+  .bw-credit { margin-top: 1.25rem; font-size: .85rem; color: var(--ink-2); }
+  .bw-empty { color: var(--ink-2); font-style: italic; font-family: var(--display); }
+  @keyframes bw-in { from { opacity: 0; transform: translateY(8px); } }
+  @media (max-width: 860px) { .bw { grid-template-columns: 1fr; } .bw > div:first-child { order: 2; } .bw-stage { margin-top: 1.5rem; } .bw-card { grid-template-columns: 6rem 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .bw-card, .bw-book { animation: none; transition: none; } }
+</style>
+
+<div class="wrap bw" data-book-wheel>
+  <div>
+    <div class="bw-stage" tabindex="0" role="group" aria-roledescription="book wheel" aria-label="Book wheel. Press Space to spin, or the left and right arrows to turn it one shelf. Enter opens the book at the desk.">
+      <svg class="bw-frame" viewBox="0 0 200 200" aria-hidden="true">
+        <g stroke="currentColor" fill="none" stroke-linecap="round">
+          <path d="M100 100 L72 199 M100 100 L128 199" stroke-width="1.6"/>
+          <path d="M64 199 H136" stroke-width="2"/>
+        </g>
+        <path d="M94 186 L100 179 L106 186 Z" fill="var(--brass)"/>
+      </svg>
+      <svg class="bw-disc" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <pattern id="bw-hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="2.2" stroke="currentColor" stroke-width=".45" opacity=".55"/></pattern>
+          <pattern id="bw-cross" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)"><line x1="0" y1="0" x2="0" y2="2.6" stroke="currentColor" stroke-width=".35" opacity=".35"/></pattern>
+        </defs>
+        <circle cx="100" cy="100" r="92" fill="url(#bw-hatch)"/>
+        <circle cx="100" cy="100" r="92" fill="url(#bw-cross)"/>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width=".5"/>
+        <circle cx="100" cy="100" r="58" fill="var(--paper)" stroke="currentColor" stroke-width=".8"/>
+        <circle cx="100" cy="100" r="55" fill="none" stroke="currentColor" stroke-width=".35"/>
+        <g stroke="currentColor" stroke-width="1.1">
+          <line x1="100" y1="12" x2="100" y2="188"/><line x1="12" y1="100" x2="188" y2="100"/>
+          <line x1="37.8" y1="37.8" x2="162.2" y2="162.2"/><line x1="162.2" y1="37.8" x2="37.8" y2="162.2"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width=".35" opacity=".8">
+          <circle cx="100" cy="100" r="44"/><circle cx="100" cy="100" r="30"/>
+        </g>
+        <circle cx="100" cy="100" r="10" fill="var(--paper)" stroke="currentColor" stroke-width="1"/>
+        <circle cx="100" cy="100" r="3.2" fill="currentColor"/>
+      </svg>
+
+      <span class="bw-desk">The reading desk</span>
+    </div>
+    <div class="bw-controls">
+      <button class="btn" type="button" data-spin disabled>Spin the wheel</button>
+      <label>Spin through <select data-shelf><option value="">All books</option><option value="_new">Newest titles</option></select></label>
+    </div>
+  </div>
+
+  <div>
+    <div class="bw-head">
+      <h1>The Book Wheel</h1>
+      <p>In 1588 the engineer Agostino Ramelli drew a reading wheel that let a scholar keep many books open and turn from one to the next. This one carries the En Route catalog. Drag it or spin it, and see which book comes to rest at the desk.</p>
+    </div>
+    <div class="bw-card" aria-hidden="false" hidden></div>
+    <p class="bw-live" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap" aria-live="polite"></p>
+    <p class="bw-credit">After Agostino Ramelli, <em>Le diverse et artificiose machine</em>, Paris, 1588.</p>
+  </div>
+</div>
+<script src="/js/book-wheel.js?v={{ buildId }}" defer></script>
