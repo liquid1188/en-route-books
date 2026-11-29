@@ -6,20 +6,19 @@ noindex: true
 eleventyExcludeFromCollections: true
 ---
 <div class="wrap page-head notfound">
-  <p class="kicker">404</p>
-  <h1>That page isn’t on the shelf.</h1>
-  <p class="lede">The address may have changed when the site was rebuilt. Search for the book or author you were after.</p>
-  <form class="search-bar" action="/books/" method="get" role="search"><label class="sr" for="nf-q">Search the catalog</label><input id="nf-q" type="search" name="q" placeholder="Title, author, or subject" autocomplete="off"><button class="btn brass" type="submit">Search</button></form>
-  <p class="notfound-guess" data-guess hidden></p>
-  <div class="hero-actions"><a class="btn ghost" href="/books/">All books</a><a class="btn ghost" href="/authors/">Authors</a><a class="btn ghost" href="/">Home</a></div>
-</div>
-<section class="band">
-  <div class="wrap">
-  {%- set bwCompact = true %}
-  {%- set bwIntro %}<div class="bw-intro"><h2>Or let the wheel choose</h2><p>Spin the book wheel and see which title comes round to the front.</p></div>{% endset %}
-  {% include "bookwheel.njk" %}
+  <div class="notfound-text">
+    <p class="kicker">Page not found</p>
+    <h1>Sorry, we can&rsquo;t find the page you&rsquo;re looking for.</h1>
+    <p class="lede">The address may have changed when the site was rebuilt. Search for the book or author you were after.</p>
+    <form class="search-bar" action="/books/" method="get" role="search"><label class="sr" for="nf-q">Search the catalog</label><input id="nf-q" type="search" name="q" placeholder="Title, author, or subject" autocomplete="off"><button class="btn brass" type="submit">Search</button></form>
+    <p class="notfound-guess" data-guess hidden></p>
+    <div class="hero-actions"><a class="btn ghost" href="/books/">All books</a><a class="btn ghost" href="/authors/">Authors</a><a class="btn ghost" href="/">Home</a></div>
   </div>
-</section>
+  <figure class="notfound-art">
+    <img src="/images/reading-wheel-1719.webp" alt="An engraving of a gentleman seated at a large reading wheel, with open books on its shelves" width="1600" height="1662" decoding="async">
+    <figcaption>The reading wheel of Nicolas Grollier de Servi&egrave;re, engraved for the <em>Recueil d&rsquo;ouvrages curieux</em>, Lyon, 1719. Wellcome Collection.</figcaption>
+  </figure>
+</div>
 <section class="band white">
   <div class="wrap">
     <div class="band-head"><h2>New &amp; Noteworthy</h2><a class="textlink" href="/new/">All new releases</a></div>
@@ -27,4 +26,3 @@ eleventyExcludeFromCollections: true
     {% include "shelfrow.njk" %}
   </div>
 </section>
-<script src="/js/book-wheel.js?v={{ buildId }}" defer></script>
