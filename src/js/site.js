@@ -572,8 +572,9 @@
   if (guess) {
     const seg = fold(decodeURIComponent(location.pathname.replace(/\/+$/, "").split("/").pop() || "")).replace(/ /g, "");
     if (seg.length > 2) loadIndex().then((data) => {
-      const b = data.bySlug[seg] || data.books.find((x) => x.s.startsWith(seg) || seg.startsWith(x.s)) || data.books.find((x) => x._t.replace(/ /g, "").includes(seg));
-      if (b) { guess.innerHTML = `Were you looking for <a class="textlink" href="${bookUrl(b.s)}">${esc(b.t)}</a>${b.a ? ` by ${esc(b.a)}` : ""}?`; guess.hidden = false; }
+      // an exact book address always counts; a partial one only when enough of it was typed to mean something
+      const b = data.bySlug[seg] || (seg.length >= 6 && (data.books.find((x) => x.s.startsWith(seg) || (x.s.length >= 6 && seg.startsWith(x.s))) || data.books.find((x) => x._t.replace(/ /g, "").includes(seg))));
+      if (b) { guess.innerHTML = `Did you mean the book <a class="textlink" href="${bookUrl(b.s)}">${esc(b.t)}</a>${b.a ? ` by ${esc(b.a)}` : ""}?`; guess.hidden = false; }
     }).catch(() => {});
   }
 
