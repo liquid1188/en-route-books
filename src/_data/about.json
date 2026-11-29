@@ -75,13 +75,15 @@
       "title": "Association of Catholic Publishers",
       "text": "The trade association of Catholic publishing houses in North America.",
       "logo": "/images/logo-acp.png",
+      "seal": "",
       "url": "https://www.catholicpublishers.org/"
     },
     {
       "kicker": "2019",
       "title": "St. Louis Award, Publisher",
       "text": "Selected for the 2019 St. Louis Award in the Publisher category by the St. Louis Award Program.",
-      "seal": "2019"
+      "seal": "2019",
+      "url": ""
     },
     {
       "kicker": "Cited by",
