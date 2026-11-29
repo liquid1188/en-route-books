@@ -1961,3 +1961,24 @@ a.flock:hover .foot-brand, a.flock:focus-visible .foot-brand { text-decoration: 
 .news-lock .wheel-ico { font-size: 6.6rem; color: var(--harbor); margin-top: .15rem; }
 @media (max-width: 700px) { .foot-seal a { font-size: 4.2rem; } .news-lock { gap: 1rem; } .news-lock .wheel-ico { font-size: 4.2rem; } }
 @media print { .foot-seal { display: none; } }
+
+/* Author collections: four whole covers, standing side by side with air between them, on one baseline. Nothing overlaps and nothing is cut. */
+.set-covers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; align-items: end; justify-content: stretch; height: auto; padding: 1.25rem 1.15rem 1.15rem; overflow: visible; }
+.set-covers img, .set-card .set-covers img { width: 100%; height: auto; margin: 0; border-radius: 0; box-shadow: 0 8px 14px -10px rgba(0, 0, 0, .5); }
+.set-card:hover .set-covers img { transform: none; }
+
+/* Every conversation: a plain index that can be ordered by date, by book or by author */
+.sortbar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .9rem; color: var(--ink-2); }
+.sortbar span { margin-right: .3rem; }
+.sortbar button { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 1px solid var(--ink-2); padding: .45rem .95rem; min-height: 44px; cursor: pointer; }
+.sortbar button[aria-pressed="true"] { background: var(--harbor); border-color: var(--harbor); color: #fff; }
+.conv-list { list-style: none; margin: 0; padding: 0; columns: 3 280px; column-gap: 2.6rem; }
+.conv-list li { break-inside: avoid; border-bottom: 1px solid var(--rule); }
+.conv-list.is-clipped li:nth-child(n + 31) { display: none; }
+.conv-list a { display: flex; flex-direction: column; padding: .7rem 0; text-decoration: none; color: inherit; }
+.conv-list strong { font-family: var(--display); font-weight: 500; font-size: 1.1rem; line-height: 1.25; }
+.conv-list em { font-style: normal; font-size: .88rem; color: var(--ink-2); margin-top: .1rem; }
+.conv-list a:hover strong, .conv-list a:focus-visible strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.conv-list[data-by="a"] em { order: -1; font-family: var(--display); font-size: 1.1rem; color: var(--ink); margin: 0; }
+.conv-list[data-by="a"] strong { font-family: var(--body, inherit); font-size: .9rem; color: var(--ink-2); margin-top: .1rem; }
+.conv-more { margin: 1.6rem 0 0; }

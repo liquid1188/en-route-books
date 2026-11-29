@@ -33,6 +33,20 @@ crumbs: [{ name: "Conversations", url: "/media/" }]
     </div>
   </div>
 </section>
+{%- set allVideo = [] %}{% for b in cat.withMedia %}{% if (b.videos | ytOnly).length %}{% set allVideo = (allVideo.push(b), allVideo) %}{% endif %}{% endfor %}
+<section class="band paper-2" id="all" aria-labelledby="h-all">
+  <div class="wrap">
+    <div class="band-head"><div><h2 id="h-all">Every conversation</h2><p class="band-note">{{ allVideo.length }} books with a video interview. Each title opens the conversation on its book’s page.</p></div>
+      <div class="sortbar" role="group" aria-label="Sort the list" data-sortbar="conv-list"><span>Sort by</span><button type="button" data-sort="new" aria-pressed="true">Newest</button><button type="button" data-sort="t" aria-pressed="false">Book</button><button type="button" data-sort="a" aria-pressed="false">Author</button></div></div>
+    <ol class="conv-list is-clipped" id="conv-list" data-by="new">
+    {%- for b in allVideo %}{% set who = cat.person[b.authorSlug] %}
+      <li data-i="{{ loop.index0 }}" data-t="{{ b.title | sortKey }}" data-a="{{ ((who.sort if who else b.author) ~ ' ' ~ b.author) | sortKey }}"><a href="/books/{{ b.slug }}/#conversation"><strong>{{ b.title }}</strong><em>{{ b.author }}</em></a></li>
+    {%- endfor %}
+    </ol>
+    <p class="conv-more"><button type="button" class="btn ghost" data-showall="conv-list" aria-expanded="false">Show all {{ allVideo.length }}</button></p>
+  </div>
+</section>
+
 <section class="band" id="listen" aria-labelledby="h-listen">
   <div class="wrap">
     <div class="band-head"><div><h2 id="h-listen">Listen</h2><p class="band-note">The newest books with a radio interview or podcast episode.</p></div></div>

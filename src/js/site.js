@@ -337,6 +337,19 @@
     $$("img", track).forEach((i) => i.addEventListener("load", sync, { once: true }));
   });
 
+  /* ---------- lists that can be put in a different order ---------- */
+  $$("[data-sortbar]").forEach((bar) => {
+    const list = document.getElementById(bar.dataset.sortbar); if (!list) return; const items = [...list.children];
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-sort]"); if (!b) return; const k = b.dataset.sort;
+      $$("button[data-sort]", bar).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      const sorted = items.slice().sort(k === "new" ? (x, y) => x.dataset.i - y.dataset.i : (x, y) => x.dataset[k].localeCompare(y.dataset[k]) || x.dataset.t.localeCompare(y.dataset.t));
+      list.dataset.by = k; list.append(...sorted);
+    });
+  });
+  $$("[data-showall]").forEach((b) => b.addEventListener("click", () => { const list = document.getElementById(b.dataset.showall); const open = list.classList.toggle("is-clipped") === false; b.setAttribute("aria-expanded", String(open)); b.textContent = open ? "Show fewer" : b.dataset.label; }));
+  $$("[data-showall]").forEach((b) => { b.dataset.label = b.textContent; });
+
   /* ---------- the backlist shelf: peek at a cover, pull another shelf ---------- */
   const shelf = $("[data-backlist]");
   if (shelf) {

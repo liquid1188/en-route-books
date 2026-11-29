@@ -138,6 +138,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("formatNames", (formats) => [...new Set((formats || []).filter((f) => ["hardcover", "paperback", "ebook", "audiobook", "braille", "free"].includes(f.type)).map((f) => f.label))]);
   eleventyConfig.addFilter("textlen", (s) => strip(s).length);
   eleventyConfig.addFilter("ytOnly", (arr) => (arr || []).filter((v) => v.id));
+  // sorting key for a title: lower case, without a leading article or punctuation
+  eleventyConfig.addFilter("sortKey", (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^(the|a|an)\s+/, "").replace(/[^a-z0-9 ]/g, "").trim() || String(t || "").toLowerCase());
   eleventyConfig.addFilter("firstYt", (html) => { const m = /data-yt="([^"]+)"/.exec(html || ""); return m ? m[1] : ""; });
   eleventyConfig.addFilter("firstImg", (html) => { const m = /<img[^>]+src="([^"]+)"/.exec(html || ""); return m ? m[1] : ""; });
   // The chaplet as one ordered list of steps, each with a place on the string of beads (an SVG 400 wide by 560 tall).
