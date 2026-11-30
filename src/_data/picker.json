@@ -645,6 +645,10 @@
 "label": "Diamonds in the Rough, by Sister Paula J. Miller, FSE"
 },
 {
+"slug": "diaryofacountrycarmelite",
+"label": "Diary of a Country Carmelite, by Cynthia A. Montanaro, OCDS"
+},
+{
 "slug": "diaryofacountrymother",
 "label": "Diary of a Country Mother, by Cynthia A. Montanaro"
 },
@@ -4336,7 +4340,7 @@
 },
 {
 "slug": "cynthia-montanaro",
-"label": "Cynthia A. Montanaro"
+"label": "Cynthia A. Montanaro, OCDS"
 },
 {
 "slug": "belinda-terro-mooney",
