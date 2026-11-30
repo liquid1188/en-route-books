@@ -100,11 +100,35 @@
       ]
     },
     {
-      "name": "Science and Culture",
+      "name": "Poetry",
+      "books": [
+        "sacredbraille",
+        "stfrancisbarandgrill",
+        "rhymesofrepentance"
+      ]
+    },
+    {
+      "name": "Faith and Science",
       "books": [
         "everywhen",
         "scienceprimer",
         "orphanedfrozenembryos"
+      ]
+    },
+    {
+      "name": "Education and Leadership",
+      "books": [
+        "99ways",
+        "learntocoach",
+        "moneymarketsandmorals"
+      ]
+    },
+    {
+      "name": "Priestly Formation",
+      "books": [
+        "formingpriests",
+        "spiritualhusbands",
+        "homeforthehomily"
       ]
     },
     {
@@ -145,14 +169,6 @@
         "artofaccompaniment",
         "formationactivities",
         "curingandhealing"
-      ]
-    },
-    {
-      "name": "Faith and Science",
-      "books": [
-        "everywhen",
-        "orphanedfrozenembryos",
-        "scienceoftheday"
       ]
     }
   ]

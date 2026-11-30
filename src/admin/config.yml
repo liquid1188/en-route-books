@@ -78,6 +78,7 @@ collections:
             fields:
               - { name: name, label: Name on the tile }
               - { name: subjects, label: Subjects it gathers, widget: list, field: { name: subject, label: Subject, widget: relation, collection: lists, file: picker, value_field: "subjects.*.name", display_fields: ["subjects.*.name"], search_fields: ["subjects.*.name"] } }
+              - { name: collection, label: "Reading list to show until these subjects have books", widget: relation, collection: shelves, file: readinglists, value_field: "collections.*.slug", display_fields: ["collections.*.name"], search_fields: ["collections.*.name"], required: false, hint: "Only for a new WordPress category that has no books yet. Leave empty otherwise." }
           - { name: collections, label: Curated Collections heading, widget: object, collapsed: true, fields: [ { name: heading, label: Heading }, { name: more, label: Link text } ] }
           - name: feature
             label: Featured collection

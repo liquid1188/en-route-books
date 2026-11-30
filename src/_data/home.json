@@ -43,16 +43,33 @@
       "name": "Literature and Fiction",
       "subjects": [
         "Literary Works",
-        "Poetry",
         "Young Adult Fiction"
       ]
     },
     {
-      "name": "Science and Culture",
+      "name": "Poetry",
       "subjects": [
-        "Faith and Science",
+        "Poetry"
+      ]
+    },
+    {
+      "name": "Faith and Science",
+      "subjects": [
+        "Faith and Science"
+      ]
+    },
+    {
+      "name": "Education and Leadership",
+      "subjects": [
         "Business and Education"
       ]
+    },
+    {
+      "name": "Priestly Formation",
+      "subjects": [
+        "Priestly Formation"
+      ],
+      "collection": "seminary-bookshelf"
     },
     {
       "name": "Children and Families",
