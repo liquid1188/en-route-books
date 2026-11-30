@@ -179,12 +179,16 @@ for b in books:
                 for k in keys:
                     f, l = name_tokens(P[k])
                     if l and re.search(r"\b" + re.escape(l) + r"\b", t[:110]) and (not f or f in t[:110] or any(x in t[:110] for x in FIRST_NAMES.get(P[k]["slug"], [])) or len([kk for kk in keys if name_tokens(P[kk])[1] == l]) == 1):
-                        pos = t.find(l)
+                        # people who share a surname (father and son) are told apart by whose first name comes first
+                        fp = t.find(f) if f and re.search(r"\b" + re.escape(f) + r"\b", t[:110]) else -1
+                        pos = fp if 0 <= fp < t.find(l) else t.find(l)
                         if hit is None or pos < hit[0]:
                             hit = (pos, k)
                 # a paragraph that opens with "He" or "She" goes on about the person before it, even when it names someone else
                 cont = cur is not None and i > 0 and re.match(r"(he|she|his|her)\b", t)
-                if hit and hit[0] < 70 and not cont:
+                # a relative named mid-sentence ("begins with that of his father, Phillip Mahfood") does not take over the bio
+                kin = hit and cur and hit[1] != cur and hit[0] > 25 and name_tokens(P[hit[1]])[1] == name_tokens(P[cur])[1]
+                if hit and hit[0] < 70 and not cont and not kin:
                     cur = hit[1]
                 elif cur and other_person(traw, cur):
                     cur = None
