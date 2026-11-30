@@ -11,7 +11,7 @@ eleventyComputed:
 ---
 {%- set vols = ser.books | pick(cat.bySlug) %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BookSeries","name":{{ ser.name | dump | safe }},"url":"{{ site.url }}/series/{{ ser.slug }}/","publisher":{"@type":"Organization","name":"En Route Books and Media"},"hasPart":[{% for b in vols %}{"@type":"Book","name":{{ b.fullTitle | dump | safe }},"url":"{{ site.url }}/books/{{ b.slug }}/"}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
-<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> <a href="/series/">Series</a></p><h1>{{ ser.name }}</h1><p class="lede">{% if ser.by %}{{ ser.by }}. {% endif %}{{ vols.length }} volumes.{% if ser.note %} {{ ser.note }}{% endif %}</p><p class="head-tools"><button class="btn ghost small" type="button" data-save-all="{{ ser.books | dump }}">Save the set to my list</button></p></div>
+<div class="wrap page-head"><p class="kicker"><a href="/books/">Books</a> <span aria-hidden="true">/</span> <a href="/series/">Series</a></p><h1>{{ ser.name }}</h1><p class="lede">{% if ser.by %}{{ ser.by }}{% if ser.by[ser.by.length - 1] != "." %}.{% endif %} {% endif %}{{ vols.length }} volumes.{% if ser.note %} {{ ser.note }}{% endif %}</p><p class="head-tools"><button class="btn ghost small" type="button" data-save-all="{{ ser.books | dump }}">Save the set to my list</button></p></div>
 {%- if vols.length >= 3 %}
 <section class="band harbor flow-band" aria-label="The volumes">
   <div class="wrap">

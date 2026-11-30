@@ -1610,6 +1610,8 @@ pre { white-space: pre-wrap; }
 .reading-list li { grid-template-columns: 118px minmax(0, 1fr); }
 .reading-list li::before { content: none; display: none; }
 @media (max-width: 700px) { .reading-list li { grid-template-columns: 84px minmax(0, 1fr); } }
+/* Series pages with the cover carousel list text only: the text takes the whole row. */
+.reading-list.text-only li { grid-template-columns: minmax(0, 1fr); }
 
 /* Bottom of the footer: copyright and policies, a separate Back to top, the site credit on its own line,
    and the desktop-view switch alone below a rule. */
