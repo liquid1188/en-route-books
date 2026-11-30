@@ -7,14 +7,14 @@
    "short": "Church and Tradition",
    "intro": "Books on ecclesiology, Church authority, doctrinal development, Catholic tradition, and the debates that have followed the Council.",
    "books": [
+    "heresy",
+    "altaragainstaltar",
+    "faithincrisis",
     "tohisface",
     "challengetothechurch",
-    "faithincrisis",
     "thealtarofgod",
-    "altaragainstaltar",
     "sacrificeofpraise",
     "ignoranceofthingsdivine",
-    "heresy",
     "rigidity",
     "scandalofparticularity",
     "moderntrends",
@@ -54,11 +54,11 @@
    "short": "East and West",
    "intro": "Books on Christian unity, Eastern Christianity, Catholic and Orthodox relations, Byzantine theology, and the history of the divisions between the churches.",
    "books": [
-    "divinemosaic",
-    "scholarsofthesacred",
     "unpackingpalamism",
+    "divinemosaic",
     "defiantshepherds",
-    "worldcouncilofchurches"
+    "worldcouncilofchurches",
+    "scholarsofthesacred"
    ]
   },
   {
