@@ -186,8 +186,8 @@ for b in books:
                             hit = (pos, k)
                 # a paragraph that opens with "He" or "She" goes on about the person before it, even when it names someone else
                 cont = cur is not None and i > 0 and re.match(r"(he|she|his|her)\b", t)
-                # a relative named mid-sentence ("begins with that of his father, Phillip Mahfood") does not take over the bio
-                kin = hit and cur and hit[1] != cur and hit[0] > 25 and name_tokens(P[hit[1]])[1] == name_tokens(P[cur])[1]
+                # a paragraph that still names the person it is about, and mentions someone else mid-sentence ("the eldest daughter of Dr. Randy Colver, Cathy writes"), stays with that person
+                kin = hit and cur and hit[1] != cur and not re.fullmatch(r"(?:(?:the|very|most|rt|rev|fr|dr|sr|dcn|deacon|msgr|bishop|archbishop|cardinal|prof|mr|mrs|ms|sister|brother|br|father)\.?\s+)*", t[:hit[0]]) and any(x and re.search(r"\b" + re.escape(x) + r"\b", t) for x in name_tokens(P[cur]))
                 if hit and hit[0] < 70 and not cont and not kin:
                     cur = hit[1]
                 elif cur and other_person(traw, cur):
