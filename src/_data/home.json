@@ -12,7 +12,10 @@
       "url": "/about/"
     },
     "stageLabel": "Just published",
-    "pinned": []
+    "pinned": [
+      "tohisface"
+    ],
+    "pinnedUntil": "2027-01-31"
   },
   "noteworthy": {
     "heading": "Noteworthy",
