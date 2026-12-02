@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/images/favicon.png" type="image/png"><meta name="robots" content="noindex">
+<title>Author photos · En Route Books</title>
+<style>
+:root{--ink:#1c1b18;--ink2:#5d5a52;--rule:#ddd7cb;--paper:#f7f4ee;--acc:#1b3a5c;--ok:#2f6f3e;--warn:#9a3b2f}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+.wrap{max-width:820px;margin:0 auto;padding:2rem 1.2rem 4rem}h1{font-size:1.6rem;margin:0 0 .3rem}h2{font-size:1.15rem;margin:1.8rem 0 .6rem}.lede{color:var(--ink2);margin:0 0 1.6rem}
+.bar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-bottom:1.4rem}a.btn,button,label.btn{font:inherit;padding:.55rem .9rem;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block}
+.ghost{background:transparent!important;color:var(--acc)!important}button[disabled]{opacity:.5;cursor:default}
+.note{padding:.9rem 1rem;border:1px solid var(--rule);background:#fff;margin:0 0 1.4rem;border-radius:4px}.note.ok{border-color:#9bb59b;background:#eef5ee}.note.err{border-color:#c9a1a1;background:#f7ecec}
+input[type=search]{font:inherit;width:100%;padding:.6rem .8rem;border:1px solid var(--rule);border-radius:4px;background:#fff}
+#results{list-style:none;padding:0;margin:.4rem 0 0;border:1px solid var(--rule);border-radius:4px;background:#fff;max-height:320px;overflow:auto}#results:empty{display:none}
+#results li{display:flex;gap:.7rem;align-items:center;padding:.45rem .7rem;cursor:pointer;border-top:1px solid var(--rule)}#results li:first-child{border-top:0}#results li:hover,#results li.on{background:#eef1f5}
+.mini{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--rule);flex:none}.meta{color:var(--ink2);font-size:.9rem}
+.panel{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:start;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:1.2rem}
+.panel h3{margin:0 0 .4rem;font-size:1rem}.now{width:140px;height:140px;border-radius:50%;object-fit:cover;background:var(--rule);display:block}
+#stage{position:relative;width:min(380px,100%);aspect-ratio:1;background:#222;border-radius:4px;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+#stage.drag{cursor:grabbing}#stage canvas{width:100%;height:100%;display:block}
+#stage .ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none;outline:1px dashed rgba(255,255,255,.7);outline-offset:-1px}
+.zoom{display:flex;gap:.6rem;align-items:center;margin:.8rem 0;width:min(380px,100%)}.zoom input{flex:1}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.pin{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ok);color:#fff;padding:.15rem .45rem;border-radius:3px;margin-left:.4rem;vertical-align:middle}
+details{margin-top:2rem;color:var(--ink2)}summary{cursor:pointer}
+@media(max-width:640px){.panel{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>Author photos</h1>
+<p class="lede">Choose how an author's round photo is framed. The site normally crops each WordPress photo around the face it finds. When that goes wrong, for example with two people in the picture, set the photo here instead. A photo set here stays as you left it and the hourly copy from WordPress never changes it.</p>
+<div class="bar"><a class="btn" href="/admin/">Back to the editor</a><a class="btn ghost" href="/admin/history/">Site history</a></div>
+<div class="note" id="note" hidden></div>
+
+<h2>1. Find the author</h2>
+<input type="search" id="q" placeholder="Type a few letters of the name" autocomplete="off" aria-label="Author name">
+<ul id="results"></ul>
+
+<div id="work" hidden>
+<h2>2. Frame the photo</h2>
+<div class="panel">
+ <div><h3>On the site now</h3><img class="now" id="now" alt=""><p class="meta" id="nowNote"></p></div>
+ <div>
+  <h3 id="who"></h3>
+  <p class="meta" id="hint">Choose a photo from your computer. You can download the original from the WordPress Media Library first. To fix only the framing of the photo already on the site, press <b>Use the current photo</b>.</p>
+  <div class="actions" style="margin-top:0"><label class="btn">Choose a photo<input type="file" id="file" accept="image/*" hidden></label><button class="ghost" id="useCur">Use the current photo</button></div>
+  <div id="editor" hidden>
+   <div id="stage" style="margin-top:1rem"><canvas id="cv" width="760" height="760"></canvas><div class="ring"></div></div>
+   <div class="zoom"><span class="meta">Smaller</span><input type="range" id="zoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><span class="meta">Larger</span></div>
+   <p class="meta">Drag the picture to move it. The circle shows what visitors see on book pages. A square photo shown whole fits exactly at the smallest setting.</p>
+  </div>
+  <div class="actions"><button id="save" disabled>Save this photo</button><button class="ghost" id="auto" hidden>Go back to the automatic crop</button></div>
+ </div>
+</div>
+</div>
+
+<details><summary>How this works</summary><p>Saving puts your framed photo on the author's page, on every book page that shows the author, and in the author list. The site updates in about two minutes, and the change is listed in Site history, where it can be restored like any other.</p><p><b>Go back to the automatic crop</b> hands the photo back to WordPress. The next hourly copy crops the WordPress photo around the face again.</p><p>Saving asks for the same access token you use to sign in to the editor. It is kept in this browser only.</p></details>
+</div>
+<script>
+const OWNER="liquid1188",REPO="en-route-books",BRANCH="main",API="https://api.github.com",OV="scripts/catalog-sync/overrides.json";
+const $=s=>document.querySelector(s);const note=$("#note");
+function say(t,k){note.textContent=t;note.className="note "+(k||"");note.hidden=false;note.scrollIntoView({block:"nearest"})}
+function token(){try{const u=JSON.parse(localStorage.getItem("sveltia-cms.user")||"null");if(u&&u.token)return u.token}catch(e){}return localStorage.getItem("site-history-token")||""}
+function askToken(){let t=token();if(!t){t=prompt("Paste your editor access token to save (it stays in this browser):")||"";if(t)localStorage.setItem("site-history-token",t.trim())}return t.trim()}
+const esc=s=>String(s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const fold=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+let people=[],pinned=new Set(),cur=null,img=null,z=1,ox=0,oy=0;
+fetch("/search.json").then(r=>r.json()).then(d=>{people=d.people.map(p=>({slug:p[0],name:p[1],photo:p[4]}))}).catch(()=>say("Could not load the author list. Refresh the page to try again.","err"));
+async function loadPinned(){try{const r=await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${OV}?t=${Date.now()}`);const o=await r.json();pinned=new Set(o.photoKeep||[])}catch(e){}}
+loadPinned();
+
+const q=$("#q"),res=$("#results");
+q.oninput=()=>{const t=fold(q.value.trim());res.innerHTML="";if(t.length<2)return;
+ people.filter(p=>fold(p.name).includes(t)).slice(0,30).forEach(p=>{const li=document.createElement("li");
+  li.innerHTML=`${p.photo?`<img class="mini" src="${esc(p.photo.replace("/images/authors/","/images/authors/thumbs/"))}" alt="">`:'<span class="mini"></span>'}<span>${esc(p.name)}${pinned.has(p.slug)?'<span class="pin">Set by hand</span>':""}</span>`;
+  li.onclick=()=>pick(p);res.appendChild(li)})};
+
+function pick(p){cur=p;res.innerHTML="";q.value=p.name;note.hidden=true;$("#work").hidden=false;$("#who").textContent=p.name;
+ $("#now").src=p.photo?p.photo+"?t="+Date.now():"";$("#now").style.visibility=p.photo?"visible":"hidden";
+ $("#nowNote").textContent=pinned.has(p.slug)?"Set by hand on this page.":(p.photo?"Cropped automatically from WordPress.":"No photo yet.");
+ $("#useCur").hidden=!p.photo;$("#auto").hidden=!pinned.has(p.slug);$("#editor").hidden=true;$("#save").disabled=true;img=null}
+
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);load(u);e.target.value=""};
+$("#useCur").onclick=()=>load(cur.photo+"?t="+Date.now());
+function load(src){const i=new Image();i.onload=()=>{if(Math.min(i.naturalWidth,i.naturalHeight)<200)say("That photo is quite small, so it may look soft on the site. A larger one will look better.");img=i;z=1;$("#zoom").value=1;center();if(i.naturalHeight>i.naturalWidth)oy=0;$("#editor").hidden=false;$("#save").disabled=false;draw()};
+ i.onerror=()=>say("That file could not be opened as a picture. Try a JPEG or PNG.","err");i.src=src}
+
+const cv=$("#cv"),cx=cv.getContext("2d"),S=cv.width;
+function geom(){const base=S/Math.min(img.naturalWidth,img.naturalHeight),s=base*z,w=img.naturalWidth*s,h=img.naturalHeight*s;
+ ox=Math.min(0,Math.max(S-w,ox));oy=Math.min(0,Math.max(S-h,oy));return {s,w,h}}
+function draw(){if(!img)return;const g=geom();cx.fillStyle="#fff";cx.fillRect(0,0,S,S);cx.imageSmoothingQuality="high";cx.drawImage(img,ox,oy,g.w,g.h)}
+function center(){const g=geom();ox=(S-g.w)/2;oy=(S-g.h)/2}
+$("#zoom").oninput=e=>{if(!img)return;const before=geom(),mid=S/2,rx=(mid-ox)/before.s,ry=(mid-oy)/before.s;z=+e.target.value;const after=geom();ox=mid-rx*after.s;oy=mid-ry*after.s;draw()};
+const stage=$("#stage");let drag=null;
+stage.onpointerdown=e=>{if(!img)return;stage.setPointerCapture(e.pointerId);stage.classList.add("drag");drag={x:e.clientX,y:e.clientY,ox,oy}};
+stage.onpointermove=e=>{if(!drag)return;const k=S/stage.clientWidth;ox=drag.ox+(e.clientX-drag.x)*k;oy=drag.oy+(e.clientY-drag.y)*k;draw()};
+stage.onpointerup=stage.onpointercancel=()=>{drag=null;stage.classList.remove("drag")};
+stage.addEventListener("wheel",e=>{if(!img)return;e.preventDefault();const zr=$("#zoom");zr.value=Math.min(4,Math.max(1,z*(e.deltaY<0?1.06:1/1.06)));zr.oninput({target:zr})},{passive:false});
+
+function render(size){const g=geom(),c=document.createElement("canvas");c.width=c.height=size;const k=size/S,x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,size,size);x.imageSmoothingQuality="high";x.drawImage(img,ox*k,oy*k,g.w*k,g.h*k);return c.toDataURL("image/jpeg",size>200?0.88:0.82).split(",")[1]}
+
+async function gh(path,opt={}){const t=opt.t;const r=await fetch(API+path,{method:opt.method||"GET",headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:opt.body?JSON.stringify(opt.body):undefined});
+ const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.message||("GitHub said "+r.status));e.status=r.status;throw e}return j}
+function b64utf8(s){return btoa(unescape(encodeURIComponent(s)))}
+function fromB64utf8(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,""))))}
+
+// one commit: the photo, its thumbnail, and the photoKeep list, retried if the hourly copy saves at the same moment
+async function commit(t,message,edit){for(let n=0;n<3;n++){
+ const ref=await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`,{t});const base=await gh(`/repos/${OWNER}/${REPO}/git/commits/${ref.object.sha}`,{t});
+ const ovf=await gh(`/repos/${OWNER}/${REPO}/contents/${OV}?ref=${ref.object.sha}`,{t});const o=JSON.parse(fromB64utf8(ovf.content));
+ const files=edit(o);files.push({path:OV,text:JSON.stringify(o,null,1)+"\n"});
+ const tree=[];for(const f of files){if(f.remove){tree.push({path:f.path,mode:"100644",type:"blob",sha:null});continue}
+  const b=await gh(`/repos/${OWNER}/${REPO}/git/blobs`,{t,method:"POST",body:f.b64?{content:f.b64,encoding:"base64"}:{content:b64utf8(f.text),encoding:"base64"}});tree.push({path:f.path,mode:"100644",type:"blob",sha:b.sha})}
+ const nt=await gh(`/repos/${OWNER}/${REPO}/git/trees`,{t,method:"POST",body:{base_tree:base.tree.sha,tree}});
+ const nc=await gh(`/repos/${OWNER}/${REPO}/git/commits`,{t,method:"POST",body:{message,tree:nt.sha,parents:[ref.object.sha]}});
+ try{await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`,{t,method:"PATCH",body:{sha:nc.sha,force:false}});return}catch(e){if(e.status!==422||n===2)throw e}}}
+
+function fail(e,btn){const bad=e.status===401||/Bad credentials/.test(e.message);say("Not saved: "+(bad?"your token was not accepted. Press Save again and paste a fresh one.":e.message),"err");if(bad)localStorage.removeItem("site-history-token");btn.disabled=false}
+
+$("#save").onclick=async()=>{const btn=$("#save");if(!img||!cur)return;const t=askToken();if(!t){say("No token entered. Nothing changed.","err");return}
+ btn.disabled=true;say("Saving…");const big=render(480),small=render(96),slug=cur.slug;
+ try{await commit(t,`Author photo: ${cur.name} set by hand`,o=>{o.photoKeep=o.photoKeep||[];if(!o.photoKeep.includes(slug))o.photoKeep.push(slug);
+   return [{path:`src/images/authors/${slug}.jpg`,b64:big},{path:`src/images/authors/thumbs/${slug}.jpg`,b64:small}]});
+  pinned.add(slug);if(!cur.photo)cur.photo=`/images/authors/${slug}.jpg`;$("#now").src="data:image/jpeg;base64,"+big;$("#now").style.visibility="visible";$("#nowNote").textContent="Set by hand on this page.";$("#auto").hidden=false;
+  say(`Saved. ${cur.name}'s photo will be on the site in about two minutes. If it still looks old after that, reload the page once.`,"ok");btn.disabled=false}
+ catch(e){fail(e,btn)}};
+
+$("#auto").onclick=async()=>{const btn=$("#auto");if(!cur)return;if(!confirm(`Hand ${cur.name}'s photo back to WordPress? The next hourly copy will crop the WordPress photo around the face again.`))return;
+ const t=askToken();if(!t){say("No token entered. Nothing changed.","err");return}btn.disabled=true;say("Saving…");
+ try{await commit(t,`Author photo: ${cur.name} back to the automatic crop`,o=>{o.photoKeep=(o.photoKeep||[]).filter(s=>s!==cur.slug);return []});
+  pinned.delete(cur.slug);btn.hidden=true;btn.disabled=false;$("#nowNote").textContent="Will be cropped automatically from WordPress at the next hourly copy.";
+  say("Done. The WordPress photo comes back with the next hourly copy, within the hour. To bring it over sooner, open the refresh page at /refresh.","ok")}
+ catch(e){fail(e,btn)}};
+</script></body></html>

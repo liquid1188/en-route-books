@@ -23,7 +23,7 @@ collections:
   - name: homepage
     label: Homepage
     icon: home
-    description: "What the homepage shows, top to bottom. Changes go live in about a minute. Made a mistake? Open Site history (/admin/history/) to bring back any earlier version."
+    description: "What the homepage shows, top to bottom. Changes go live in about a minute. Made a mistake? Open Site history (/admin/history/) to bring back any earlier version. To reframe an author photo, open Author photos (/admin/photos/)."
     files:
       - name: featured
         label: Noteworthy and award winners
