@@ -72,7 +72,9 @@ eleventyComputed:
       <div class="books">{% for b in g.slugs | pick(cat.bySlug) %}{% include "bookcard.njk" %}{% endfor %}</div>
       {%- endif %}
       {%- endfor %}
-      <p class="author-foot"><a class="textlink" href="/books/?author={{ a.slug }}">Open these in the catalog</a></p>
+      {%- if a.count >= 10 %}
+      <p class="author-foot"><a class="textlink" href="/books/?author={{ a.slug }}">Sort and filter these in the catalog</a></p>
+      {%- endif %}
     </div>
   </div>
 </section>

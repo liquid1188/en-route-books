@@ -285,7 +285,17 @@
       const v = t.closest("[data-view]");
       if (v) { state.view = v.dataset.view; store.set("er-view", state.view); refresh(false); return; }
       if (t.closest("[data-more]")) { const first = state.shown; state.shown += PAGE; refresh(false); results.children[first]?.focus?.(); return; }
-      if (t.closest("[data-random]")) { e.preventDefault(); const pool = current.length ? current : data ? data.books : []; if (pool.length) location.href = bookUrl(pool[Math.floor(Math.random() * pool.length)].s); return; }
+      if (t.closest("[data-random]")) {
+        e.preventDefault();
+        const all = data ? data.books : [];
+        let pool = current.length >= 5 ? current : all;   // a short filtered list (one author's books) would keep landing on the same title, so pick from the whole catalog
+        let last = ""; try { last = sessionStorage.getItem("er-random-last") || ""; } catch (_) {}
+        const ref = (document.referrer.match(/\/books\/([^/?#]+)\//) || [])[1] || "";
+        const fresh = pool.filter((b) => b.s !== last && b.s !== ref);
+        if (fresh.length) pool = fresh;
+        if (pool.length) { const pick = pool[Math.floor(Math.random() * pool.length)].s; try { sessionStorage.setItem("er-random-last", pick); } catch (_) {} location.href = bookUrl(pick); }
+        return;
+      }
       if (t.closest(".filters-open")) { setDrawer(true); return; }
       if (t.closest(".filters-close")) { setDrawer(false); }
     });
