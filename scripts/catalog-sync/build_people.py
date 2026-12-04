@@ -248,6 +248,8 @@ for k, p in P.items():
     named_ok = [x for x in ok if x[7]]
     pool = named_ok or [x for x in ok if x[2] and x[1]]          # name appears up front, else sole primary contributor
     c2 = sorted(pool, key=lambda x: (x[7], x[2], x[1], x[0], x[3]), reverse=True)
+    pin = OV["people"].get("bioFrom", {}).get(k)   # book whose About the Author text this person's bio must come from
+    if pin and any(x[6] == pin for x in c2): c2 = [x for x in c2 if x[6] == pin] + [x for x in c2 if x[6] != pin]
     p["bio"] = c2[0][4] if c2 else ""
     p["bioFrom"] = c2[0][6] if c2 else ""
     c2 = c2 + [x for x in sorted(c, key=lambda x: (x[2], x[1], x[0]), reverse=True) if x not in c2]
