@@ -248,7 +248,7 @@
       return corrected;
     };
     const render = (corrected) => {
-      const rnd = $("[data-random]", cat); if (rnd) rnd.hidden = !!state.author;   // one author's list is short; random only makes sense across the catalog
+      const rnd = $("[data-random]", cat); if (rnd) rnd.hidden = !!state.author; $$("[data-wheel-open]").forEach((w) => { w.hidden = !!state.author; });   // one author's list is short; random only makes sense across the catalog
       const total = data.books.length; const n = current.length; const fn = state.view === "list" ? rowHtml : cardHtml;
       results.innerHTML = n ? current.slice(0, state.shown).map(fn).join("") : `<div class="empty"><h2>No titles match.</h2><p>Try fewer filters, an author’s last name, or one word from the title.</p><button class="btn ghost small" type="button" data-reset>Clear search and filters</button></div>`;
       countEl.innerHTML = (n === total ? `${total} titles` : `${plural(n, "title")} of ${total}`) + (corrected ? ` <span class="did">No exact match for “${esc(state.q)}”. Showing results for “${esc(corrected)}”.</span>` : "");
