@@ -118,6 +118,14 @@ export default function (eleventyConfig) {
     const min = Math.min(...[...html.matchAll(/<h([1-6])\b/gi)].map((m) => +m[1]));
     return html.replace(/<(\/?)h([1-6])\b/gi, (m, slash, l) => `<${slash}h${Math.min(6, +l - min + start)}`);
   });
+  // Homepage "Just published" queue: newest first by date added. A pinned book keeps a place in the queue until its date
+  // passes, but sits where its own date puts it rather than in front, so new releases still lead.
+  eleventyConfig.addFilter("heroQueue", (recent, pinned, n = 6) => {
+    const pin = new Set((pinned || []).map((b) => b.slug));
+    const byDate = (a, b) => (b.added || "").localeCompare(a.added || "");
+    const rest = (recent || []).filter((b) => !pin.has(b.slug)).sort(byDate).slice(0, Math.max(0, n - pin.size));
+    return rest.concat(pinned || []).sort(byDate).slice(0, n);
+  });
   eleventyConfig.addFilter("slugs", (arr) => (arr || []).map((b) => b.slug));
   // Purchase links for the buy box. Four or more links that share a label and store fold into one group.
   eleventyConfig.addFilter("fmtRows", (formats) => {

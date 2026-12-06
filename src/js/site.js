@@ -666,7 +666,7 @@
     }
     if (!reduced && data.length > 1) {
       if ("IntersectionObserver" in window) new IntersectionObserver((en) => { seen = en[0].isIntersecting; }, { threshold: 0.35 }).observe(stage);
-      timer = setInterval(() => { if (doc.hidden || !seen || stage.matches(":hover") || stage.contains(doc.activeElement)) return; show(cur + 1); }, 6500);
+      timer = setInterval(() => { if (doc.hidden || !seen || stage.matches(":hover") || stage.contains(doc.activeElement)) return; show(cur + 1); }, 4000);
     }
   }
 

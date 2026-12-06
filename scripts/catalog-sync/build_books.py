@@ -159,7 +159,7 @@ for slug, r in raw.items():
         s2 = OV["subjectMoves"].get(s, s)
         if s2 not in b["subjects"]:
             b["subjects"].append(s2)
-    b["cover"] = None if ov.get("cover") is False else cover_record(r["_cover"], media, midx)   # "cover": false = the page's first image is not a cover
+    b["cover"] = None if ov.get("cover") is False else (ov["cover"] if isinstance(ov.get("cover"), dict) else cover_record(r["_cover"], media, midx))   # a dict = a hand-fixed cover hosted on the site   # "cover": false = the page's first image is not a cover
     # ---- description ----
     desc = [d for d in r["desc"] if plain(d["h"]) and plain(d["h"]).lower() not in (full.lower(), byline.lower(), "testimonials")]
     for s in r["_sections"]:

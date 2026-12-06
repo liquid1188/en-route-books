@@ -4,7 +4,7 @@ permalink: /
 ---
 {%- set picks = featured.featured | pick(cat.bySlug) %}
 {%- set pinned = ((home.hero.pinned or []) if (not home.hero.pinnedUntil or today <= home.hero.pinnedUntil) else []) | pick(cat.bySlug) | hasCover %}
-{%- set heroBooks = pinned.concat(cat.recent | hasCover | distinctAuthors(featured.featured.concat(pinned | slugs))) | limit(6) %}
+{%- set heroBooks = cat.recent | hasCover | distinctAuthors(featured.featured.concat(pinned | slugs)) | heroQueue(pinned, 6) %}
 {%- set used = featured.featured.concat(heroBooks | slugs) %}
 {%- set lead = heroBooks[0] %}
 <section class="hero3"{% if lead %} data-stage style="--tone:{{ lead.tone or '#123047' }}"{% endif %}>

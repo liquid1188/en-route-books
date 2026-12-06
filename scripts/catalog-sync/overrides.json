@@ -111,7 +111,14 @@
    "byline": "by Yves Congar, OP, translated by Paul Inwood, foreword by Larry Chapp, edited by Andrew Likoudis, afterword by Andrew Mioni"
   },
   "tohisface": {
-   "byline": "by Andrew Likoudis, foreword by Robert Fastiggi, afterword by Emmett O'Regan"
+   "byline": "by Andrew Likoudis, foreword by Robert Fastiggi, afterword by Emmett O'Regan",
+   "cover": {
+    "src": "/images/covers/tohisface.jpg",
+    "w": 661,
+    "h": 1000,
+    "set": "/images/covers/tohisface-198.jpg 198w, /images/covers/tohisface-610.jpg 610w, /images/covers/tohisface.jpg 661w",
+    "sm": "/images/covers/tohisface-610.jpg"
+   }
   },
   "practicalsteps": {
    "moreToAbout": {
