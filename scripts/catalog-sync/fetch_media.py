@@ -34,6 +34,9 @@ def page(slug):
     if b and want and stamp_of(b) not in (None,want):
         b2=get(f'{WP}/{slug}/?nocache={want.replace(":","").replace("-","")}', nocache=True)
         if b2 and len(b2)>5000: b=b2
+    if b and len(b)>5000 and b'et_pb_' not in b:
+        # WordPress forwards its public pages to the new site; that page is not the WordPress one, so never keep it
+        print("not a WordPress page (forwarded):", slug, file=sys.stderr); b=None
     if b and len(b)>5000:
         open(fn,'wb').write(b)
         if want and stamp_of(b) not in (None,want):

@@ -201,7 +201,7 @@ eleventyComputed:
 
     {%- for m in b.more %}
     <section class="sec more-sec">
-      <details class="fold"{% if loop.index0 < 2 and (m.html | textlen) < 1400 %} open{% endif %}><summary><h2>{{ m.heading }}</h2></summary>
+      <details class="fold"{% if loop.index0 < 2 and ((m.html | textlen) < 1400 or (loop.first and (b.desc | textlen) < 900)) %} open{% endif %}><summary><h2>{{ m.heading }}</h2></summary>
         <div class="prose small">{{ m.html | hl(3) | safe }}</div>
         {%- if m.imgs %}<div class="more-imgs">{% for im in m.imgs %}<img src="{{ im.src }}" alt="{{ im.alt }}" loading="lazy" decoding="async"{% if im.w and im.h %} width="{{ im.w }}" height="{{ im.h }}"{% endif %}>{% endfor %}</div>{% endif %}
       </details>

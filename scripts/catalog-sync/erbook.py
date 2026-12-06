@@ -172,6 +172,9 @@ def parse_post(post, root, media, known_slugs, cats):
         elif k in ("text", "promo", "blurb", "fullwidth_header", "heading", "cta", "testimonial", "other"):
             inner = m.select_one(".et_pb_text_inner") or m
             events.append(("text", inner))
+            # videos and audio players pasted into a text block are part of the page too
+            if m.find("iframe") or m.select("a.spreaker-player, audio, video"):
+                events.append(("embed", m))
             for a in m.select("a.et_pb_button"):
                 events.append(("button", {"label": text_of(a), "url": (a.get("href") or "").strip()}))
         # dividers, menus, etc. ignored

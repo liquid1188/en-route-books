@@ -1,6 +1,7 @@
 """Step 3. Read every post into a structured record: title, byline, cover, purchase links, sections, images."""
 import json, os, re, html, collections, pickle, sys
 import paths  # noqa: F401
+import divi
 from bs4 import BeautifulSoup
 from erparse import *
 from erbook import *
@@ -21,10 +22,15 @@ def root_for(p):
     fn=f"raw/html/{p['slug']}.html"; stamp=fn+'.mod'
     c=p['content']['rendered']; unrendered='[et_pb_' in c or 'et_pb_' not in c
     current=os.path.exists(stamp) and open(stamp).read().strip()==p.get('modified','')
-    if os.path.exists(fn) and (current or unrendered):
-        s=BeautifulSoup(open(fn,encoding='utf-8',errors='ignore').read(),'lxml')
+    saved=open(fn,encoding='utf-8',errors='ignore').read() if os.path.exists(fn) else ''
+    if 'et_pb_' not in saved: saved=''   # not a page WordPress drew (e.g. the new site, after a redirect)
+    if saved and (current or unrendered):
+        s=BeautifulSoup(saved,'lxml')
         return s.select_one('.et_builder_inner_content') or s.select_one('.entry-content') or s.select_one('#main-content') or s
-    return BeautifulSoup(p['content']['rendered'],'lxml')
+    if divi.is_divi(c):
+        # WordPress now forwards its public pages to the new site, so the shortcodes are drawn here
+        return BeautifulSoup(divi.render(c),'lxml').select_one('.et_builder_inner_content')
+    return BeautifulSoup(c,'lxml')
 out={}
 for n,p in enumerate(posts):
     try:

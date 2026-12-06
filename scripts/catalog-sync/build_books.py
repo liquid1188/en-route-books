@@ -343,6 +343,9 @@ for slug, r in raw.items():
     if slug in curated_awards:
         b["award"] = curated_awards[slug]
     b["photos"] = book_photos(slug, r, b)
+    for ph in b["photos"]:      # a caption that is only a web address (often a recording's file) is not a caption
+        if re.match(r"^\s*https?://\S+(\s|$)", ph.get("caption") or ""):
+            ph["caption"] = ""
     b["_old"] = bool(old)
     books.append(b)
 
