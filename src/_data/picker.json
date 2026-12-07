@@ -601,6 +601,10 @@
 "label": "Days and Nights in Suburbia, by Kenneth Francis"
 },
 {
+"slug": "deadlysinsandcapitalvices",
+"label": "Deadly Sins and Capital Vices, by Matthew McKenna"
+},
+{
 "slug": "domesticabuse",
 "label": "Dealing Effectively with Domestic Abuse, by Sr. Adaku Helen Ogbuji, CCVI, PhD"
 },
@@ -4285,6 +4289,10 @@
 {
 "slug": "jim-mcfadden",
 "label": "Dcn. Jim McFadden"
+},
+{
+"slug": "matthew-mckenna",
+"label": "Matthew McKenna"
 },
 {
 "slug": "anthony-mclaughlin",
