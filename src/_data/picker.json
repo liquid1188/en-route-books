@@ -2709,6 +2709,10 @@
 "label": "The Second Edition of Raising Kids with a Healthy Body Image, by Dr. John C. Acquaviva"
 },
 {
+"slug": "torescuetheirsouls",
+"label": "The Selected Works of Frits Albers, Volume 5, by Frits Albers"
+},
+{
 "slug": "socialencyclicals",
 "label": "The Social Encyclicals and Saint Thomas Aquinas, by Dr. Donald G. Boland"
 },
@@ -2907,10 +2911,6 @@
 {
 "slug": "tohisface",
 "label": "To His Face, by Andrew Likoudis"
-},
-{
-"slug": "torescuetheirsouls",
-"label": "To Rescue their Souls, by Frits Albers"
 },
 {
 "slug": "heartlove",
