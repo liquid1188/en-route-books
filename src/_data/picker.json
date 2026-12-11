@@ -2565,6 +2565,10 @@
 "label": "The King and Queen are Naked, by Stephen W. Rouhana, Ph.D."
 },
 {
+"slug": "theleavesthatneverfall",
+"label": "The Leaves That Never Fall, by Nancy Simms"
+},
+{
 "slug": "kirwin",
 "label": "The Legacy of Monsignor James Kirwin (1872-1926), by Sr. Madeleine Grace, CVI, Ph.D."
 },
@@ -4693,6 +4697,10 @@
 {
 "slug": "j-marianne-siegmund",
 "label": "J. Marianne Siegmund"
+},
+{
+"slug": "nancy-simms",
+"label": "Nancy Simms"
 },
 {
 "slug": "thom-sisson",
