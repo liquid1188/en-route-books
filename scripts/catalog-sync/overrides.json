@@ -60,7 +60,13 @@
   },
   "50000miracles": {
    "title": "Tony’s 50,000 Co-Incidence Miracles",
-   "byline": "by Anthony F. J. Coscia"
+   "byline": "by Anthony F. J. Coscia",
+   "descInsert": [
+    {
+     "after": "g. Click on the following Miraculous Marble Slab story",
+     "html": "<p><a href=\"https://epicpew.com/miracle-see-blessed-virgin-joseph-marble/\" rel=\"noopener\"><img src=\"https://wp.enroutebooksandmedia.com/wp-content/uploads/2019/08/Miracle-1024x680.jpg\" alt=\"The miraculous marble slab\" width=\"1024\" height=\"680\" loading=\"lazy\" decoding=\"async\"></a></p>"
+    }
+   ]
   },
   "50000miracles2": {
    "title": "Tony’s 50,000 Co-Incidence Miracles, Book 2",

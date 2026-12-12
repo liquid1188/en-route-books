@@ -250,6 +250,11 @@ for b in books:
                 part["photo"] = pp["photo"]
             rec["about"].append({"label": "About the Author", "parts": [part]})
             rec["more"].remove(hit)
+    for ins in (ovb.get("descInsert") or []):
+        d = rec["desc"] or ""; i = d.find(ins["after"])
+        if i >= 0 and ins["html"] not in d:
+            j = d.find("</p>", i); j = (j + 4) if j >= 0 else i + len(ins["after"])
+            rec["desc"] = d[:j] + ins["html"] + d[j:]
     if ovb.get("descAppend"):
         rec["desc"] = (rec["desc"] or "") + ovb["descAppend"]
     if ovb.get("desc") and not plain(rec["desc"] or ""):
