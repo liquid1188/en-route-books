@@ -28,6 +28,22 @@ eleventyComputed:
   </div>
 </div>
 
+{%- if set and set.groups %}
+<section class="band harbor set-show" aria-labelledby="h-set">
+  <div class="wrap set-show-wrap">
+    <img class="set-show-banner" src="{{ set.banner }}" alt="{{ set.name }}" width="1000" height="511">
+    <div class="set-show-text">
+      <p class="kicker">Author collection</p>
+      <h2 id="h-set">{{ set.name }}</h2>
+      <div class="prose">{% for p in set.intro %}<p>{{ p }}</p>{% endfor %}</div>
+      {%- if set.testimonial %}{% set tb = cat.bySlug[set.testimonial.book] %}
+      <blockquote class="set-quote"><p>&ldquo;{{ set.testimonial.quote }}&rdquo;</p><footer>&mdash; <strong>{{ set.testimonial.name }}</strong>, {{ set.testimonial.note }} {% if tb %}<a href="/books/{{ tb.slug }}/"><em>{{ tb.title }}</em></a>{% endif %}</footer></blockquote>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
 {%- if flowOn %}
 <section class="band harbor flow-band" aria-label="Books by {{ a.name }}">
   <div class="wrap">
@@ -38,10 +54,10 @@ eleventyComputed:
 {%- endif %}
 
 <section class="band author-body">
-  <div class="wrap author-grid{% if not (a.bio or set) %} solo{% endif %}">
+  <div class="wrap author-grid{% if not (a.bio or set) %} solo{% endif %}{% if set and set.groups %} set-grid{% endif %}">
     {%- if a.bio or set %}
     <div class="author-about">
-      {%- if set %}
+      {%- if set and not set.groups %}
       <img class="collection-banner" src="{{ set.banner }}" alt="{{ set.name }}" loading="lazy">
       <p class="kicker">Author collection</p>
       <h2>{{ set.name }}</h2>
@@ -51,7 +67,7 @@ eleventyComputed:
       {%- endif %}
       {%- if a.bio %}
       <h2 class="h3">About {{ a.name | firstName if not a.org else a.name }}</h2>
-      <div class="prose small{% if (a.bio | textlen) > 1300 %} clamp{% endif %}" id="bio">{{ a.bio | hl(3) | safe }}</div>
+      <div class="prose small{% if (a.bio | textlen) > 1300 %} clamp{% endif %}" id="bio">{{ a.bio | hl(3) | safe }}{% if set and set.bioMore %}<p>{{ set.bioMore }}</p>{% endif %}</div>
       {%- if (a.bio | textlen) > 1300 %}<button class="more-btn" type="button" data-expand="bio" aria-expanded="false">Read more</button>{% endif %}
       {%- endif %}
       {%- if a.links.length %}<ul class="link-list">{% for l in a.links %}<li>
@@ -59,6 +75,19 @@ eleventyComputed:
     </div>
     {%- endif %}
     <div class="author-books">
+      {%- if set and set.groups %}
+      {%- set shown = [] %}
+      {%- for sg in set.groups %}
+      <h2 class="h3">{{ sg.title }}</h2>
+      <div class="books">{% for b in sg.books | pick(cat.bySlug) %}{% set shown = (shown.push(b.slug), shown) %}{% include "bookcard.njk" %}{% endfor %}</div>
+      {%- endfor %}
+      {%- set rest = [] %}{% for b in mine %}{% if b.slug not in shown %}{% set rest = (rest.push(b), rest) %}{% endif %}{% endfor %}
+      {%- if rest.length %}
+      <h2 class="h3">More books</h2>
+      <div class="books">{% for b in rest %}{% include "bookcard.njk" %}{% endfor %}</div>
+      {%- endif %}
+      {%- if set.seeAlso %}<p class="set-seealso"><a class="btn ghost" href="{{ set.seeAlso.href }}">{{ set.seeAlso.label }} &rarr;</a></p>{% endif %}
+      {%- else %}
       {%- for g in groups %}
       {%- set label = { "author": "Books", "with": "With other authors", "editor": "As editor", "translator": "As translator", "illustrator": "As illustrator", "compiler": "As compiler", "foreword": "Forewords", "preface": "Prefaces", "afterword": "Afterwords", "introduction": "Introductions", "commentary": "Commentary", "translation editor": "Translations edited" }[g.role] or (g.role | capitalize) %}
       <h2 class="h3">{{ label }}</h2>
@@ -71,7 +100,9 @@ eleventyComputed:
       {%- else %}
       <div class="books">{% for b in g.slugs | pick(cat.bySlug) %}{% include "bookcard.njk" %}{% endfor %}</div>
       {%- endif %}
+      
       {%- endfor %}
+      {%- endif %}
       {%- if a.count >= 6 %}
       <p class="author-foot"><a class="textlink" href="/books/?author={{ a.slug }}">View these in the catalog</a></p>
       {%- endif %}
