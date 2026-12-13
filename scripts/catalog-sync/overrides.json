@@ -361,6 +361,8 @@
   "ken-younger"
  ],
  "allowEmpty": {
+  "50000miracles": ["links"],
+  "50000miracles2": ["links"],
   "storyofourgod": [
    "links"
   ],

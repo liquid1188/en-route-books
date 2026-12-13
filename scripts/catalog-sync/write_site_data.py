@@ -278,7 +278,10 @@ for b in books:
                 "embeds": [e for e in rec["embeds"] if not _in(e.get("src"))],
             }
             rec["photos"] = [p for p in rec["photos"] if aswritten._base(p["src"]).rsplit(".", 1)[0] not in low]
-            rec["links"] = [l for l in rec["links"] if not _in(l["url"]) and l["url"].lower() not in low]
+            def _book(u):      # a link to another book's page, which the guide already links in its own words
+                m = re.match(r"^(?:https?://(?:www\.|wp\.)?enroutebooksandmedia\.com)?/(?:books/)?([^/?#]+)/?$", u or "")
+                return bool(m) and any(f'/{pre}{s}/"' in low for s in {m.group(1), slug_by_wp.get(m.group(1), m.group(1))} for pre in ("books/", ""))
+            rec["links"] = [l for l in rec["links"] if not _in(l["url"]) and l["url"].lower() not in low and not _book(l["url"])]
             rec["notes"] = [n for n in rec["notes"] if plain(n).lower()[:50] not in ftext]
             rec["more"] = [m for m in rec["more"] if m["heading"].lower() not in ftext and plain(m["html"]).lower()[:60] not in ftext]
     for part, label in (ovb.get("linkLabels") or {}).items():      # a clearer name for a link, matched by part of its address

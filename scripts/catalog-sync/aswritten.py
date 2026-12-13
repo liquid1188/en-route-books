@@ -25,6 +25,7 @@ class EndOfGuide(Exception):
 
 OPEN, CLOSE = "", ""
 _SIZES = None
+_GONE = set()
 
 
 def measure(src):
@@ -40,6 +41,8 @@ def measure(src):
             _SIZES = json.load(open("imgsize.json"))
         except Exception:
             _SIZES = {}
+    if src in _GONE:
+        return (0, 0)
     if src not in _SIZES:
         try:
             from PIL import Image
@@ -51,7 +54,8 @@ def measure(src):
             _SIZES[src] = [im.width, im.height]
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
-                _SIZES[src] = "gone"       # the file is no longer there, so the page leaves the picture out
+                _GONE.add(src)             # the file is no longer there, so the page leaves the picture out;
+                return (0, 0)              # asked again each run, in case it is put back
             else:
                 return (None, None)        # a passing fault: try again next run
         except Exception:
@@ -60,8 +64,6 @@ def measure(src):
             json.dump(_SIZES, open("imgsize.json", "w"))
         except Exception:
             pass
-    if _SIZES[src] == "gone":
-        return (0, 0)
     return tuple(_SIZES[src]) if _SIZES[src] else (None, None)
 BLOCKS = {"p", "div", "ul", "ol", "li", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "hr", "table", "tbody",
           "thead", "tr", "td", "th", "section", "article", "figure", "figcaption", "center", "pre", "dl", "dt", "dd"}
@@ -113,12 +115,13 @@ class Flow:
                 w = w or int(m.get("width") or 0) or None; h = h or int(m.get("height") or 0) or None
             except ValueError:
                 pass
+            if src.startswith("http://") and measure("https://" + src[7:])[0]:
+                src = "https://" + src[7:]     # the secure address works, and browsers hold back the other
+            mw, mh = measure(src)              # looks at the file itself, once (remembered between runs)
+            if (mw, mh) == (0, 0):
+                return ""                      # the picture's file is gone
             if not (w and h):
-                if src.startswith("http://") and measure("https://" + src[7:])[0]:
-                    src = "https://" + src[7:]     # the secure address works, and browsers hold back the other
-                w, h = measure(src)
-                if (w, h) == (0, 0):
-                    return ""                  # the picture's file is gone
+                w, h = mw, mh
             if w and h and (w < 40 or h < 40):
                 return ""                      # spacers and tracking dots
             other = self.covers.get(base)
