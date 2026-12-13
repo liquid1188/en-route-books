@@ -14,9 +14,12 @@ eleventyComputed:
   lang: "{{ b.lang }}"
 ---
 {%- set isbns = (b.formats | isbn) %}
-{%- set yt = b.videos | ytOnly %}
+{#- On a page shown as its author laid it out, players already in the text are not repeated under Watch and Listen. -#}
+{%- set bAudio = b.flowRest.audio if b.flow else b.audio %}
+{%- set bEmbeds = b.flowRest.embeds if b.flow else b.embeds %}
+{%- set yt = (b.flowRest.videos if b.flow else b.videos) | ytOnly %}
 {%- set rows = b.formats | fmtRows %}
-{%- set hasMedia = yt.length or b.audio.length or b.embeds.length %}
+{%- set hasMedia = yt.length or bAudio.length or bEmbeds.length %}
 {%- set ser = cat.series[cat.seriesOf[b.slug]] if cat.seriesOf[b.slug] else none %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Books","item":"{{ site.url }}/books/"}{% if b.subjects.length %},{"@type":"ListItem","position":2,"name":{{ b.subjects[0] | dump | safe }},"item":"{{ site.url }}/category/{{ cat.subjectSlug[b.subjects[0]] }}/"}{% endif %},{"@type":"ListItem","position":{{ 3 if b.subjects.length else 2 }},"name":{{ b.title | dump | safe }},"item":"{{ site.url }}/books/{{ b.slug }}/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","@id":"{{ site.url }}/books/{{ b.slug }}/#book","name":{{ b.fullTitle | dump | safe }},"url":"{{ site.url }}/books/{{ b.slug }}/"{% if b.blurb %},"description":{{ b.blurb | dump | safe }}{% endif %}{% if b.cover %},"image":{{ b.cover.src | dump | safe }}{% endif %},"inLanguage":"{{ b.lang }}"{% for cr in b.credits %}{% if cr.role in ["author","with","editor","translator","illustrator"] %},"{{ "author" if cr.role == "with" else cr.role }}":[{% for p in cr.people %}{"@type":"{{ 'Organization' if cat.person[p.slug].org else 'Person' }}","name":{{ cat.person[p.slug].name | dump | safe }}{% if cat.person[p.slug].listed %},"url":"{{ site.url }}/authors/{{ p.slug }}/"{% endif %}}{% if not loop.last %},{% endif %}{% endfor %}]{% endif %}{% endfor %},"publisher":{"@type":"Organization","name":"En Route Books and Media","url":"{{ site.url }}/"}{% if isbns.length %},"isbn":"{{ isbns[0].isbn }}"{% endif %}{% if b.award %},"award":{{ b.award | dump | safe }}{% endif %}{% if b.subjects.length %},"genre":{{ b.subjects | dump | safe }}{% endif %}{% set offers = [] %}{% for f in b.formats %}{% if f.price and (f.price | priceNum) %}{% set offers = (offers.push(f), offers) %}{% endif %}{% endfor %}{% if offers.length %},"offers":[{% for f in offers %}{"@type":"Offer","name":{{ f.label | dump | safe }},"price":"{{ f.price | priceNum }}","priceCurrency":"USD","availability":"https://schema.org/InStock","url":{{ f.url | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]{% endif %}}</script>
@@ -94,7 +97,12 @@ eleventyComputed:
     </header>
 
 
-    {%- if b.desc %}
+    {%- if b.desc and b.flow %}
+    {#- A page its author laid out as a numbered guide: shown whole and in order, with each recording, video and picture where the text points to it. -#}
+    <section class="prose desc flow" id="about-book" aria-label="About the book">
+      {{ b.desc | safe }}
+    </section>
+    {%- elif b.desc %}
     <section class="prose desc{% if (b.desc | textlen) > 1900 %} clamp{% endif %}" id="about-book" aria-label="About the book">
       {{ b.desc | hl(2) | safe }}
     </section>
@@ -170,9 +178,9 @@ eleventyComputed:
       </div>
       {%- if yt.length > 2 %}<button class="more-btn" type="button" data-reveal="conversation" data-target=".video.extra" aria-expanded="false">Show {{ yt.length - 2 }} more video{% if yt.length - 2 != 1 %}s{% endif %}</button>{% endif %}
       {%- endif %}
-      {%- if b.audio.length %}
+      {%- if bAudio.length %}
       <ul class="audio-list">
-      {%- for a in b.audio %}
+      {%- for a in bAudio %}
         <li{% if loop.index > 3 %} class="extra" hidden{% endif %}>
           {%- if a.episode %}<iframe src="https://widget.spreaker.com/player?episode_id={{ a.episode }}&amp;theme=light&amp;playlist=false&amp;chapters-image=true&amp;hide-logo=true" title="{{ a.title or 'Audio' }}" loading="lazy" height="200"></iframe>
           {%- elif a.show %}<iframe src="https://widget.spreaker.com/player?show_id={{ a.show }}&amp;theme=light&amp;playlist=show&amp;hide-logo=true" title="{{ a.title or 'Audio' }}" loading="lazy" height="350"></iframe>{% endif %}
@@ -180,11 +188,11 @@ eleventyComputed:
         </li>
       {%- endfor %}
       </ul>
-      {%- if b.audio.length > 3 %}<button class="more-btn" type="button" data-reveal="conversation" data-target=".audio-list .extra" aria-expanded="false">Show {{ b.audio.length - 3 }} more recording{% if b.audio.length - 3 != 1 %}s{% endif %}</button>{% endif %}
+      {%- if bAudio.length > 3 %}<button class="more-btn" type="button" data-reveal="conversation" data-target=".audio-list .extra" aria-expanded="false">Show {{ bAudio.length - 3 }} more recording{% if bAudio.length - 3 != 1 %}s{% endif %}</button>{% endif %}
       {%- endif %}
-      {%- if b.embeds.length %}
+      {%- if bEmbeds.length %}
       <div class="embeds">
-      {%- for e in b.embeds %}
+      {%- for e in bEmbeds %}
         {%- if e.provider == "file" %}<audio controls preload="none" src="{{ e.src }}"></audio>
         {%- else %}<iframe class="embed {{ e.provider }}" src="{{ e.src }}" title="{{ e.provider | capitalize }} player" loading="lazy" allow="encrypted-media; fullscreen" {% if e.h %}height="{{ e.h }}"{% endif %}></iframe>{% endif %}
       {%- endfor %}
@@ -251,7 +259,7 @@ eleventyComputed:
 {%- if rel.length %}
 <section class="band">
   <div class="wrap">
-    <div class="band-head"><h2>More in {{ b.subjects[0] }}</h2><a class="textlink" href="/category/{{ cat.subjectSlug[b.subjects[0]] }}/">Browse the subject</a></div>
+    <div class="band-head"><div><p class="kicker">By other En Route authors</p><h2>More in {{ b.subjects[0] }}</h2></div><a class="textlink" href="/category/{{ cat.subjectSlug[b.subjects[0]] }}/">Browse the subject</a></div>
     {%- set row = rel %}{% set rowLabel = "More in " ~ b.subjects[0] %}
     {% include "shelfrow.njk" %}
   </div>

@@ -75,13 +75,18 @@ for _r in raw.values():
             _linked.setdefault(_k, collections.Counter())[_l] += 1
 _BANNER_LINK = {k: v.most_common(1)[0][0] for k, v in _linked.items() if sum(v.values()) * 2 >= _seen_n[k]}
 
+MONEYISH = re.compile(r"gofundme\.|paypal\.|py\.pl/|venmo\.|cash\.app|givebutter|donorbox|printify\.", re.I)
+
 def book_photos(slug, r, b):
     own = _base((b.get("cover") or {}).get("src", "")) if isinstance(b.get("cover"), dict) else ""
     shown = json.dumps({k: v for k, v in b.items() if k != "photos"}, default=str).lower()   # already on the page elsewhere
     out, seen = [], set()
     for im in r["_images"]:
         src = im.get("src") or ""; w = im.get("w") or 0
-        if not src or im.get("where") == "about" or src.endswith(".gif"):
+        if not src or src.endswith(".gif"):
+            continue
+        # a picture in the author's section is a portrait, unless it opens a file (a colouring page, an activity sheet)
+        if im.get("where") == "about" and not re.search(r"(?i)\.pdf(\?|$)", im.get("link") or ""):
             continue
         base = _base(src)
         if base in seen or base == own or base in shown or base in _COVER_BASES or re.search(r"(?i)web-cover|cover\b|^default\._|pixel", base) or JUNK_IMG.search(base):
@@ -110,7 +115,36 @@ def book_photos(slug, r, b):
         if im.get("link"):
             rec["link"] = im["link"]
         out.append(rec)
-    return out[:16]
+    out = out[:16]
+    # A picture that was itself a link (the cover opening a free PDF, a clipping opening its article) and is not
+    # shown as a photo would take its link with it. Keep the link, named for what it opens.
+    def _k(u):
+        return re.sub(r"^https?://(www\.|wp\.)?", "", html.unescape(u or "").split("#")[0].split("?")[0]).rstrip("/").lower()
+    dump = json.dumps({k: v for k, v in b.items() if k != "photos"}, default=str, ensure_ascii=False).replace('\\"', '"')
+    have = {_k(h) for h in re.findall(r'href="([^"]+)"', dump)}                       # links readers can already click
+    have |= {_k(x.get("url")) for x in (b.get("links") or []) + (b.get("formats") or [])}
+    have |= {_k(p.get("link")) for p in out if p.get("link")}
+    for im in r["_images"]:
+        link = (im.get("link") or "").strip(); src = im.get("src") or ""
+        if not link.startswith("http") or re.search(r"(?i)\.(jpe?g|png|gif|webp)(\?|$)", link):
+            continue
+        key = _k(link)
+        if not key or key in have or im.get("where") == "related":
+            continue
+        pdf = bool(re.search(r"(?i)\.pdf(\?|$)", link))
+        fn = src.rsplit("/", 1)[-1]
+        if not pdf and (JUNK_IMG.search(_base(src)) or SEAL_RX.search(fn) or store_of(link) or MONEYISH.search(link)
+                        or re.search(r"(?i)enroutebooksandmedia\.com/?$|wcatradio\.com/?$|holyapostles\.edu/?$", link)):
+            continue
+        title = "" if pdf else squash(html.unescape(im.get("alt") or im.get("title") or ""))   # a file is best named by its own name
+        if not title or _DULL.match(title) or re.search(r"[_]|\d{4,}", title):
+            name = re.sub(r"(?i)\.pdf$", "", link.split("?")[0].rstrip("/").rsplit("/", 1)[-1]) if pdf else ""
+            name = re.sub(r"[-_]+", " ", re.sub(r"(?i)[-_ ]?\d{6}\w?$", "", name)).strip()
+            title = name or re.sub(r"^www\.", "", re.match(r"https?://([^/]+)", link).group(1))
+        label = title + (" (PDF)" if pdf and "pdf" not in title.lower() else "")
+        b["links"].append({"label": label, "url": link})
+        have.add(key)
+    return out
 
 
 
@@ -320,6 +354,14 @@ for slug, r in raw.items():
     b["videos"] = vids; b["audio"] = audio; b["embeds"] = embeds
     # ---- links (non-purchase buttons) ----
     links = []
+    # A link gathered from a block that also holds a player is nearly always already in the page's text, where
+    # its words make sense ("To see all of Tony's books, click here"). Listing it again under Related Links, cut
+    # loose from that sentence, leaves readers a row of "Click here" lines. Keep only links the text does not have.
+    def _u(u):
+        return re.sub(r"^https?://(www\.)?", "", (u or "").split("#")[0]).rstrip("/").lower()
+    in_text = {_u(html.unescape(h)) for h in re.findall(r'href="([^"]+)"', json.dumps(
+        [b.get("desc"), b.get("_descRaw"), praise, [x["blocks"] for x in about], reviews, contents, more, r["notes"], r["desc"]], ensure_ascii=False).replace('\\"', '"'))}
+    elinks = [x for x in elinks if _u(norm_url(x["url"], set(raw))) not in in_text and _u(x["url"]) not in in_text]
     for l in b.pop("_extras", []) + r["links"] + [{"label": x["label"], "url": norm_url(x["url"], set(raw))} for x in elinks]:
         if not l.get("url") or any(l["url"] == y["url"] for y in links):
             continue

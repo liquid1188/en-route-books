@@ -321,8 +321,16 @@ def extract_embeds(raw_html, where, heading):
     for a in soup.find_all("a"):
         if "spreaker-player" in (a.get("class") or []):
             continue
+        if a.find_parent(["audio", "video"]):
+            continue                        # the "your browser cannot play this" fallback inside a player
         href = a.get("href") or ""
         t = text_of(a)
         if href.startswith("http") and t and len(t) > 2 and not re.search(r"spreaker\.com|soundcloud\.com", href):
+            # "here" or "click here" says nothing once it is lifted out of its sentence: carry the sentence
+            if re.match(r"(?i)^\W*(click here|here|this link|link|blue link|click|read more|more|see here)\W*$", t):
+                blk = a.find_parent(["p", "li", "div", "font", "td", "h3", "h4", "h5"])
+                ctx = text_of(blk) if blk is not None else ""
+                if 8 < len(ctx) <= 160:
+                    t = ctx
             links.append({"label": t, "url": href})
     return vids, audio, embeds, links

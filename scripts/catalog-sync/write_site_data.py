@@ -150,6 +150,11 @@ def fix_internal(h):
     return re.sub(r'href="/books/([^"/]+)/"', rep, no_money_links(h))
 
 
+import aswritten
+RAW_POSTS = {p["slug"]: p for p in json.load(open("raw/posts.json"))} if any(v.get("asWritten") for v in OV["books"].values()) else {}
+RAW_MEDIA = json.load(open("raw/media.json")) if RAW_POSTS and os.path.exists("raw/media.json") else {}
+COVER_OF = {aswritten._base(b["cover"]["src"]): b["slug"] for b in books if b.get("cover") and b["cover"].get("src")}
+
 final = []
 for b in books:
     cl = b["_cl"]
@@ -255,6 +260,33 @@ for b in books:
         if i >= 0 and ins["html"] not in d:
             j = d.find("</p>", i); j = (j + 4) if j >= 0 else i + len(ins["after"])
             rec["desc"] = d[:j] + ins["html"] + d[j:]
+    if ovb.get("asWritten"):
+        # a page its author laid out by hand as a numbered guide: keep it whole and in order (see aswritten.py)
+        post = RAW_POSTS.get(b["wpSlug"])
+        flow = aswritten.build(post, set(slug_by_wp), RAW_MEDIA, (b["cover"] or {}).get("src", ""), COVER_OF, b["title"]) if post else ""
+        if plain(flow):
+            rec["desc"] = fix_internal(flow); rec["flow"] = True
+            # Whatever the guide already shows in place is not listed a second time lower down. Anything it does
+            # not hold (a section after the guide, say) stays where the page normally puts it.
+            low = html.unescape(rec["desc"]).lower(); ftext = plain(flow).lower()
+            def _in(u):
+                u = re.sub(r"^https?://(www\.|wp\.)?", "", (u or "").split("?")[0]).rstrip("/").lower()
+                return bool(u) and u in low
+            rec["flowRest"] = {
+                "videos": [v for v in rec["videos"] if not ((v.get("id") and v["id"].lower() in low) or (v.get("list") and v["list"].lower() in low))],
+                "audio": [a for a in rec["audio"] if not (((a.get("episode") or a.get("show")) and f'_id={a.get("episode") or a.get("show")}' in low) or _in(a.get("url")))],
+                "embeds": [e for e in rec["embeds"] if not _in(e.get("src"))],
+            }
+            rec["photos"] = [p for p in rec["photos"] if aswritten._base(p["src"]).rsplit(".", 1)[0] not in low]
+            rec["links"] = [l for l in rec["links"] if not _in(l["url"]) and l["url"].lower() not in low]
+            rec["notes"] = [n for n in rec["notes"] if plain(n).lower()[:50] not in ftext]
+            rec["more"] = [m for m in rec["more"] if m["heading"].lower() not in ftext and plain(m["html"]).lower()[:60] not in ftext]
+    for part, label in (ovb.get("linkLabels") or {}).items():      # a clearer name for a link, matched by part of its address
+        for l in rec["links"]:
+            if part.lower() in l["url"].lower():
+                l["label"] = label
+    if ovb.get("blurb"):
+        rec["blurb"] = ovb["blurb"]
     if ovb.get("descAppend"):
         rec["desc"] = (rec["desc"] or "") + ovb["descAppend"]
     if ovb.get("desc") and not plain(rec["desc"] or ""):

@@ -1,5 +1,5 @@
 {
- "_readme": "Hand corrections applied by the scripts in scripts/catalog-sync after parsing the live En Route site. Keys are the live site's post slugs. skipLinks says where links to a skipped post should go on the new site; a skipped post with no entry keeps its link to the current site. photoSkip lists people whose only picture on the old site is a book cover, an illustration, or a group shot, so they are shown without a photo. photoKeep lists people whose photo in src/images/authors was supplied by hand; the sync never replaces it.",
+ "_readme": "Hand corrections applied by the scripts in scripts/catalog-sync after parsing the live En Route site. Keys are the live site's post slugs. skipLinks says where links to a skipped post should go on the new site; a skipped post with no entry keeps its link to the current site. photoSkip lists people whose only picture on the old site is a book cover, an illustration, or a group shot, so they are shown without a photo. photoKeep lists people whose photo in src/images/authors was supplied by hand; the sync never replaces it. In books, asWritten: true lays a hand-built guide page out in the order its author wrote it, with players and pictures in place and a table of contents that jumps to each item (see aswritten.py); blurb sets the short line used on cards and in search; linkLabels renames a Related link by a piece of its address. allowEmpty lists, per post slug, fields that are meant to be empty, so the sync does not put the old value back or report it as missing.",
  "skip": {
   "keating": "Author landing page (Deacon James Keating Collection)",
   "kucer": "Author landing page (Fr. Peter Samuel Kucer)",
@@ -61,16 +61,14 @@
   "50000miracles": {
    "title": "Tony’s 50,000 Co-Incidence Miracles",
    "byline": "by Anthony F. J. Coscia",
-   "descInsert": [
-    {
-     "after": "g. Click on the following Miraculous Marble Slab story",
-     "html": "<p><a href=\"https://epicpew.com/miracle-see-blessed-virgin-joseph-marble/\" rel=\"noopener\"><img src=\"https://wp.enroutebooksandmedia.com/wp-content/uploads/2019/08/Miracle-1024x680.jpg\" alt=\"The miraculous marble slab\" width=\"1024\" height=\"680\" loading=\"lazy\" decoding=\"async\"></a></p>"
-    }
-   ]
+   "asWritten": true,
+   "blurb": "100 cliff-hanger miracle stories proving God speaks to each person."
   },
   "50000miracles2": {
    "title": "Tony’s 50,000 Co-Incidence Miracles, Book 2",
-   "byline": "by Anthony F. J. Coscia"
+   "byline": "by Anthony F. J. Coscia",
+   "asWritten": true,
+   "blurb": "Another 100 different and convincing cliff-hanger miracle stories."
   },
   "tonys50ktraditional": {
    "title": "東尼的50,000個 巧合神蹟",
@@ -129,6 +127,19 @@
   },
   "sacredbraille": {
    "descAppend": "<p>In partnership with the Xavier Society for the Blind, En Route is proud to present a Braille version of this book, free to Society members.</p>"
+  },
+  "see": {
+   "asWritten": true
+  },
+  "catchtowatch": {
+   "linkLabels": {
+    "Salamoni-A-Catch": "Free eBook (PDF)"
+   }
+  },
+  "pmo": {
+   "linkLabels": {
+    "wcatradio.com/pmo": "Listen to this book on WCAT Radio, read by Michael Brinda"
+   }
   }
  },
  "subjectMoves": {
@@ -348,5 +359,34 @@
   "robert-fastiggi",
   "francis-tiso",
   "ken-younger"
- ]
+ ],
+ "allowEmpty": {
+  "storyofourgod": [
+   "links"
+  ],
+  "thetable": [
+   "links"
+  ],
+  "how-you-can-build": [
+   "links"
+  ],
+  "waitingwithpurpose": [
+   "links"
+  ],
+  "pojc": [
+   "links"
+  ],
+  "cryoneness": [
+   "links"
+  ],
+  "nsecmvol2": [
+   "links"
+  ],
+  "nsecmvol1": [
+   "links"
+  ],
+  "marythebeloved": [
+   "links"
+  ]
+ }
 }

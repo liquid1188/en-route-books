@@ -1997,3 +1997,32 @@ a.flock:hover .foot-brand, a.flock:focus-visible .foot-brand { text-decoration: 
 .set-seealso { margin-top: 2.6rem; }
 @media (max-width: 860px) { .set-show-wrap { grid-template-columns: 1fr; } .set-show-banner { position: static; } }
 @media (max-width: 860px) { .author-grid.set-grid .author-books { order: -1; } .author-grid.set-grid .author-about { margin-top: 1rem; } }
+
+/* A book page shown as its author laid it out (a numbered guide with its recordings, videos and pictures in place) */
+.desc.flow { max-width: 68ch; }
+.desc.flow > * { scroll-margin-top: calc(var(--head) + 1.2rem); }
+.desc.flow .flow-toc { list-style: none; padding: 1rem 1.2rem; margin: 1rem 0 1.6rem; background: var(--paper-2); }
+.desc.flow .flow-toc li { margin: 0 0 .55rem; padding: 0; line-height: 1.5; font-size: .98rem; }
+.desc.flow .flow-toc li:last-child { margin-bottom: 0; }
+.desc.flow .flow-jump { font-weight: 700; white-space: nowrap; }
+.desc.flow .flow-item { margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule, rgba(0, 0, 0, .14)); font-size: 1.08rem; }
+.desc.flow hr { display: none; }
+.desc.flow .flow-top { margin: 1.4rem 0 0; font-size: .86rem; }
+.desc.flow .flow-top a { color: var(--brass-ink); }
+.desc.flow .flow-top + .flow-item { margin-top: .9rem; }
+.desc.flow .flow-img { margin: 1.3rem 0 .9rem; max-width: 520px; }
+.desc.flow .flow-img a { display: block; width: fit-content; max-width: 100%; }
+.desc.flow .flow-img a:has(img[style]) { width: auto; }
+.desc.flow .flow-img img { display: block; width: auto; max-width: 100%; height: auto; max-height: 380px; box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .5); }
+.desc.flow .flow-audio { margin: .7rem 0 1.3rem; }
+.desc.flow .flow-audio iframe { display: block; width: 100%; border: 0; }
+.desc.flow .flow-audio audio, .desc.flow .flow-audio video { display: block; width: 100%; max-width: 520px; }
+.desc.flow .yt { margin: .7rem 0 1.4rem; }
+.desc.flow .flow-embed iframe { display: block; width: 100%; min-height: 320px; border: 0; }
+.desc.flow ul:not(.flow-toc) { margin: .4rem 0 1rem; }
+.desc.flow .flow-pre { margin: 0 0 1.8rem; padding: 1rem 1.2rem; border: 1px solid var(--rule); font-size: .93rem; overflow: hidden; }
+.desc.flow .flow-pre p { margin: 0 0 .6rem; }
+.desc.flow .flow-pre p:last-child { margin-bottom: 0; }
+.desc.flow .flow-pre .flow-img.small { float: right; width: 112px; margin: .2rem 0 .6rem 1rem; }
+.desc.flow .flow-pre .flow-img.small img { width: 100% !important; }
+.desc.flow p > .btn { margin: .2rem 0 1.2rem; }
