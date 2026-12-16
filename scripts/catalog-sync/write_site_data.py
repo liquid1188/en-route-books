@@ -244,6 +244,9 @@ for b in books:
     rec["links"] = links
     rec["_editions"] = editions
     rec["notes"] = [fix_internal(n["h"]) for n in b["_notes"] if len(plain(n["h"])) > 8][:8]
+    # a photo's caption shows under its photo; under the description, with the photo far below, it makes no sense
+    _caps = {plain(p.get("caption") or "").strip().lower() for p in rec["photos"] if p.get("caption")}
+    rec["notes"] = [n for n in rec["notes"] if plain(n).strip().lower() not in _caps]
     # hand fixes for pages whose layout the parser reads wrongly (overrides.json books.<slug>)
     ovb = OV["books"].get(b["wpSlug"], {}) or OV["books"].get(b["slug"], {})
     for hd, who in (ovb.get("moreToAbout") or {}).items():
