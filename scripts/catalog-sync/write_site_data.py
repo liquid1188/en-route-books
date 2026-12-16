@@ -431,6 +431,15 @@ stats = {
     "synced": max(r["updated"] for r in final)[:10],
 }
 
+# hand-set bios (overrides.json people.bio) win over the text copied from WordPress
+BIO_OV = OV["people"].get("bio", {})
+for _p in people:
+    if _p.get("slug") in BIO_OV: _p["bio"] = BIO_OV[_p["slug"]]
+for _b in final:
+    for _sec in _b.get("about") or []:
+        for _pt in _sec.get("parts", []):
+            if _pt.get("person") in BIO_OV: _pt["html"] = BIO_OV[_pt["person"]]
+
 out = f"{REPO}/src/_data"
 json.dump(final, open(f"{out}/books.json", "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(people, open(f"{out}/people.json", "w"), ensure_ascii=False, separators=(",", ":"))
