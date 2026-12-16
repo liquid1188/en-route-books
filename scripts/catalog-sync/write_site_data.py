@@ -432,22 +432,31 @@ stats = {
 }
 
 # hand-set bios (overrides.json people.bio) stand in for the text copied from WordPress. With a people.bioReplaces
-# entry they do so only while WordPress still holds one of the older texts listed there: once someone edits the
-# bio in WordPress, that newer text is used again, so WordPress stays the place a bio is updated.
-import hashlib as _hl, html as _html
+# entry (the older WordPress texts the hand-set bio replaced) the WordPress text is used again only when it is
+# plainly an edit of the hand-set bio itself: most of the same words, and closer to it than to any older text.
+# An older text, or an edit of one, never replaces the hand-set bio, so nobody working from an old copy can undo it.
+import difflib as _dl, html as _html
 BIO_OV = OV["people"].get("bio", {})
 BIO_OLD = OV["people"].get("bioReplaces", {})
-def _bio_fp(h):
-    t = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", h or ""))).strip().lower()
-    return t, _hl.sha1(t.encode()).hexdigest()
+def _bio_words(h):
+    return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", h or ""))).strip().lower().split()
+def _bio_sim(a, b):
+    return _dl.SequenceMatcher(None, a, b, autojunk=False).ratio()
+_bio_said = set()
 def _hand_bio(slug, cur, where):
     if slug not in BIO_OV:
         return cur
     if slug in BIO_OLD:
-        t, fp = _bio_fp(cur)
-        if t and fp not in BIO_OLD[slug] and t != _bio_fp(BIO_OV[slug])[0]:
-            print(f"people.json: the bio for {slug} was edited in WordPress ({where}); using the WordPress text")
-            return cur
+        w = _bio_words(cur)
+        if w:
+            to_new = _bio_sim(w, _bio_words(BIO_OV[slug]))
+            to_old = max([_bio_sim(w, _bio_words(o)) for o in BIO_OLD[slug]] or [0])
+            if 0.8 <= to_new < 0.97 and to_new > to_old + 0.05:
+                print(f"people.json: the bio for {slug} was edited in WordPress from the current version ({where}); using the WordPress text")
+                return cur
+            if to_new < 0.97 and to_old < 0.995 and (slug, where) not in _bio_said:
+                _bio_said.add((slug, where))
+                print(f"people.json: WordPress has a different bio for {slug} that is not based on the current version ({where}); kept the hand-set bio")
     return BIO_OV[slug]
 for _p in people:
     _p["bio"] = _hand_bio(_p.get("slug"), _p.get("bio"), "author page")
