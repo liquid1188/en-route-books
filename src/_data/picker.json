@@ -813,6 +813,10 @@
 "label": "Far Distant Shores and Other Stories, by Fiorella De Maria"
 },
 {
+"slug": "featherthevisitor",
+"label": "Feather the Visitor, by Angela Lano"
+},
+{
 "slug": "feminine-free-and-faithful",
 "label": "Feminine, Free and Faithful, by Dr. Ronda Chervin"
 },
@@ -4167,6 +4171,10 @@
 "label": "Dcn. Dennis Lambert"
 },
 {
+"slug": "angela-lano",
+"label": "Angela Lano"
+},
+{
 "slug": "michael-lapenna",
 "label": "Michael LaPenna"
 },
@@ -4689,6 +4697,10 @@
 {
 "slug": "thomas-sheahen",
 "label": "Dr. Thomas P. Sheahen"
+},
+{
+"slug": "noelle-shuriff",
+"label": "Noelle Shuriff"
 },
 {
 "slug": "roger-sider",
