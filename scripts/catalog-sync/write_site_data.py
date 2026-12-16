@@ -431,14 +431,31 @@ stats = {
     "synced": max(r["updated"] for r in final)[:10],
 }
 
-# hand-set bios (overrides.json people.bio) win over the text copied from WordPress
+# hand-set bios (overrides.json people.bio) stand in for the text copied from WordPress. With a people.bioReplaces
+# entry they do so only while WordPress still holds one of the older texts listed there: once someone edits the
+# bio in WordPress, that newer text is used again, so WordPress stays the place a bio is updated.
+import hashlib as _hl, html as _html
 BIO_OV = OV["people"].get("bio", {})
+BIO_OLD = OV["people"].get("bioReplaces", {})
+def _bio_fp(h):
+    t = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", h or ""))).strip().lower()
+    return t, _hl.sha1(t.encode()).hexdigest()
+def _hand_bio(slug, cur, where):
+    if slug not in BIO_OV:
+        return cur
+    if slug in BIO_OLD:
+        t, fp = _bio_fp(cur)
+        if t and fp not in BIO_OLD[slug] and t != _bio_fp(BIO_OV[slug])[0]:
+            print(f"people.json: the bio for {slug} was edited in WordPress ({where}); using the WordPress text")
+            return cur
+    return BIO_OV[slug]
 for _p in people:
-    if _p.get("slug") in BIO_OV: _p["bio"] = BIO_OV[_p["slug"]]
+    _p["bio"] = _hand_bio(_p.get("slug"), _p.get("bio"), "author page")
 for _b in final:
     for _sec in _b.get("about") or []:
         for _pt in _sec.get("parts", []):
-            if _pt.get("person") in BIO_OV: _pt["html"] = BIO_OV[_pt["person"]]
+            if _pt.get("person"):
+                _pt["html"] = _hand_bio(_pt["person"], _pt.get("html"), _b["slug"])
 
 out = f"{REPO}/src/_data"
 json.dump(final, open(f"{out}/books.json", "w"), ensure_ascii=False, separators=(",", ":"))
