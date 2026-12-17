@@ -1629,6 +1629,10 @@
 "label": "My Journey’s End, by Dennis Billy, C.Ss.R."
 },
 {
+"slug": "myrestlessheart",
+"label": "My Restless Heart Finds Rest in You, by Edward Schallert"
+},
+{
 "slug": "mysealonhisheart",
 "label": "My Seal on His Heart, by Fr. Gregory Cleveland, OMV"
 },
@@ -4645,6 +4649,10 @@
 {
 "slug": "deborah-savage",
 "label": "Deborah Savage"
+},
+{
+"slug": "edward-schallert",
+"label": "Edward Schallert"
 },
 {
 "slug": "lora-schaunaman",
