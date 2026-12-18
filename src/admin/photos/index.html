@@ -61,6 +61,7 @@ const esc=s=>String(s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",
 const fold=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 
 let people=[],pinned=new Set(),cur=null,img=null,z=1,ox=0,oy=0;
+const fresh=u=>u+(u.includes("?")?"&":"?")+"t="+Date.now(); // photo addresses may already carry ?v=
 fetch("/search.json").then(r=>r.json()).then(d=>{people=d.people.map(p=>({slug:p[0],name:p[1],photo:p[4]}))}).catch(()=>say("Could not load the author list. Refresh the page to try again.","err"));
 async function loadPinned(){try{const r=await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${OV}?t=${Date.now()}`);const o=await r.json();pinned=new Set(o.photoKeep||[])}catch(e){}}
 loadPinned();
@@ -72,12 +73,12 @@ q.oninput=()=>{const t=fold(q.value.trim());res.innerHTML="";if(t.length<2)retur
   li.onclick=()=>pick(p);res.appendChild(li)})};
 
 function pick(p){cur=p;res.innerHTML="";q.value=p.name;note.hidden=true;$("#work").hidden=false;$("#who").textContent=p.name;
- $("#now").src=p.photo?p.photo+"?t="+Date.now():"";$("#now").style.visibility=p.photo?"visible":"hidden";
+ $("#now").src=p.photo?fresh(p.photo):"";$("#now").style.visibility=p.photo?"visible":"hidden";
  $("#nowNote").textContent=pinned.has(p.slug)?"Set by hand on this page.":(p.photo?"Cropped automatically from WordPress.":"No photo yet.");
  $("#useCur").hidden=!p.photo;$("#auto").hidden=!pinned.has(p.slug);$("#editor").hidden=true;$("#save").disabled=true;img=null}
 
 $("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);load(u);e.target.value=""};
-$("#useCur").onclick=()=>load(cur.photo+"?t="+Date.now());
+$("#useCur").onclick=()=>load(fresh(cur.photo));
 function load(src){const i=new Image();i.onload=()=>{if(Math.min(i.naturalWidth,i.naturalHeight)<200)say("That photo is quite small, so it may look soft on the site. A larger one will look better.");img=i;z=1;$("#zoom").value=1;center();if(i.naturalHeight>i.naturalWidth)oy=0;$("#editor").hidden=false;$("#save").disabled=false;draw()};
  i.onerror=()=>say("That file could not be opened as a picture. Try a JPEG or PNG.","err");i.src=src}
 

@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import crypto from "node:crypto";
 import markdownIt from "markdown-it";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 const mdlib = markdownIt({ html: true, typographer: true });
@@ -23,6 +24,25 @@ export default function (eleventyConfig) {
     if (!wp || wp === "https://enroutebooksandmedia.com" || !fs.existsSync(file)) return;
     const t = fs.readFileSync(file, "utf8");
     fs.writeFileSync(file, t.replace(/https?:\/\/(?:www\.)?enroutebooksandmedia\.com\/wp-content\//g, wp + "/wp-content/"));
+  });
+  // An author photo keeps its address when the photo is replaced, and browsers hold pictures for four hours, so a new
+  // photo looked unchanged to anyone who had seen the old one. Each photo address gets a short fingerprint of its file
+  // (?v=...), which changes only when the picture does.
+  const photoVer = new Map();
+  const verOf = (p) => {
+    if (!photoVer.has(p)) { let v = ""; try { v = crypto.createHash("sha1").update(fs.readFileSync("src" + p)).digest("hex").slice(0, 8); } catch {} photoVer.set(p, v); }
+    return photoVer.get(p);
+  };
+  eleventyConfig.addTransform("photoVersion", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(/(\bsrc="[^"?#]*?(\/images\/authors\/[^"?#]+\.(?:jpe?g|png|webp)))"/g, (m, head, p) => { const v = verOf(p); return v ? `${head}?v=${v}"` : m; });
+  });
+  // search.json is copied as is, so its photo addresses get the same fingerprint after the build.
+  eleventyConfig.on("eleventy.after", ({ dir }) => {
+    const file = `${dir.output}/search.json`;
+    if (!fs.existsSync(file)) return;
+    const t = fs.readFileSync(file, "utf8");
+    fs.writeFileSync(file, t.replace(/"(\/images\/authors\/[^"?#]+\.(?:jpe?g|png|webp))"/g, (m, p) => { const v = verOf(p); return v ? `"${p}?v=${v}"` : m; }));
   });
   eleventyConfig.addGlobalData("today", () => new Date().toISOString().slice(0, 10));
 
