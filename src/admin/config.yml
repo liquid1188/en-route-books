@@ -206,6 +206,21 @@ collections:
             fields:
               - { name: person, label: Author, widget: relation, collection: lists, file: picker, value_field: "people.*.slug", display_fields: ["people.*.label"], search_fields: ["people.*.label"] }
               - { name: name, label: Collection name }
+      - name: authorvideos
+        label: Author page conversations
+        file: src/_data/authorvideos.json
+        fields:
+          - name: items
+            label: Conversations shown on an author's page
+            label_singular: conversation
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "For an interview or talk about the author's wider work. A video about one book goes on that book in WordPress instead, and reaches the author's page from there."
+            fields:
+              - { name: person, label: Author, widget: relation, collection: lists, file: picker, value_field: "people.*.slug", display_fields: ["people.*.label"], search_fields: ["people.*.label"], hint: "Start typing a name." }
+              - { name: id, label: YouTube video ID, hint: "The eleven letters and numbers at the end of the video's address, after youtu.be/ or v=." }
+              - { name: title, label: Title, hint: "As it reads on YouTube." }
+              - { name: channel, label: Channel or host, required: false }
       - name: authorsets
         label: Author collection introductions
         file: src/_data/authorsets.json

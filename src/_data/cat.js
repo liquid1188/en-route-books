@@ -19,6 +19,9 @@ export default function () {
   const collectionsOf = {};
   for (const c of collections) for (const slug of c.books) (collectionsOf[slug] ||= []).push({ slug: c.slug, name: c.name });
   const authorset = Object.fromEntries(authorsets.map((c) => [c.person, c]));
+  // Conversations that belong to an author rather than to one of their books (authorvideos.json), by person.
+  const authorVideos = {};
+  for (const v of read("authorvideos.json").items) if (v.person && v.id) (authorVideos[v.person] ||= []).push(v);
   const now = Date.now();
   const days = (iso) => (now - new Date(iso + "T12:00:00Z").getTime()) / 864e5;
   const recent = books.filter((b) => b.status !== "forthcoming" && days(b.added) <= 200);
@@ -43,6 +46,6 @@ export default function () {
       tabTitle[b.slug] = mine;
     }
   }
-  return { bySlug, person, bySubject, seriesOf, collectionsOf, authorset, recent, forthcoming, free, withMedia, newSlugs: [...newSlugs], subjectSlug, tabTitle,
+  return { bySlug, person, bySubject, seriesOf, collectionsOf, authorset, authorVideos, recent, forthcoming, free, withMedia, newSlugs: [...newSlugs], subjectSlug, tabTitle,
     series: Object.fromEntries(series.map((s) => [s.slug, s])) };
 }

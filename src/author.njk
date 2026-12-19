@@ -111,13 +111,19 @@ eleventyComputed:
 </section>
 
 {%- set vids = [] %}{% for b in mine %}{% for v in b.videos %}{% if v.id and vids.length < 3 %}{% set vids = (vids.push({ id: v.id, title: v.title, book: b }), vids) %}{% endif %}{% endfor %}{% endfor %}
+{#- Conversations about the author's wider work, not about one book: shown after the book ones, with the channel in place of a book link. -#}
+{%- for v in cat.authorVideos[a.slug] or [] %}{% set vids = (vids.push({ id: v.id, title: v.title, channel: v.channel }), vids) %}{% endfor %}
 {%- if vids.length %}
 <section class="band white">
   <div class="wrap">
     <div class="band-head"><h2>Conversations</h2><a class="textlink" href="/media/">All conversations</a></div>
     <div class="videos">
     {%- for v in vids %}
+      {%- if v.book %}
       <figure class="video">{% set yid = v.id %}{% set ytTitle = (v.title | epTitle) or ("the book " ~ v.book.title) %}{% include "yt.njk" %}<figcaption>{% if v.title %}<strong>{{ v.title | epTitle }}</strong>{% endif %}<span>On</span> <a class="textlink" href="/books/{{ v.book.slug }}/">{{ v.book.title }}</a></figcaption></figure>
+      {%- else %}
+      <figure class="video">{% set yid = v.id %}{% set ytTitle = v.title or ("a conversation with " ~ a.plain) %}{% include "yt.njk" %}{% if v.title or v.channel %}<figcaption>{% if v.title %}<strong>{{ v.title }}</strong>{% endif %}{% if v.channel %}<span>{{ v.channel }}</span>{% endif %}</figcaption>{% endif %}</figure>
+      {%- endif %}
     {%- endfor %}
     </div>
   </div>
