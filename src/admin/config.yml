@@ -450,7 +450,7 @@ collections:
               - { name: q, label: Question }
               - { name: a, label: Answer, widget: text }
           - name: editor
-            label: Need an editor?
+            label: Need a professional editor?
             widget: object
             collapsed: true
             fields:
