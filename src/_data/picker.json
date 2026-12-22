@@ -2761,6 +2761,10 @@
 "label": "The Table, by Dcn. Dennis Lambert"
 },
 {
+"slug": "thethirdcross",
+"label": "The Third Cross, by Vicente Abellán"
+},
+{
 "slug": "thomisttradition",
 "label": "The Thomist Tradition, by Dr. Donald G Boland"
 },
@@ -3249,6 +3253,10 @@
 {
 "slug": "penny-abbruzzese",
 "label": "Penny Abbruzzese"
+},
+{
+"slug": "vicente-abellan",
+"label": "Vicente Abellán"
 },
 {
 "slug": "debra-abrams",
