@@ -3049,6 +3049,10 @@
 "label": "Vale of Hope, by Grace Bourget"
 },
 {
+"slug": "value",
+"label": "Value Normal and Morbid, by Henry George Pearce"
+},
+{
 "slug": "moderntrends",
 "label": "Vatican II, Defense of the Novus Ordo Missae, Five Smooth Stones (1 Sam. 17:40) – On Modern Trends and How to Deal with Them, by Frits Albers"
 },
@@ -4525,6 +4529,10 @@
 {
 "slug": "diego-passadore",
 "label": "Diego G. Passadore"
+},
+{
+"slug": "henry-george-pearce",
+"label": "Henry George Pearce"
 },
 {
 "slug": "marguerite-peeters",
