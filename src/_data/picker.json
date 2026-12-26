@@ -2545,6 +2545,10 @@
 "label": "The Holiness of Womanhood, by Mary Kloska"
 },
 {
+"slug": "theholybible",
+"label": "The Holy Bible Douay-Rheims American Edition of 1899, by Douay-Rheims"
+},
+{
 "slug": "theholyheart",
 "label": "The Holy Heart, by Holly Garman"
 },
@@ -3729,6 +3733,10 @@
 {
 "slug": "albert-domm",
 "label": "Albert Domm"
+},
+{
+"slug": "douay-rheims",
+"label": "Douay-Rheims"
 },
 {
 "slug": "david-dowd",
