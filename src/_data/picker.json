@@ -1549,6 +1549,10 @@
 "label": "Masters of Interior Space, by Fr. Lawrence Tucker, SOLT"
 },
 {
+"slug": "meditation",
+"label": "Meditation, Discussion, and Social Action Groups in Waco, Texas, by Dr. Suzanne Baldon"
+},
+{
 "slug": "meditations",
 "label": "Meditations on Deification and the Luminous Mysteries, by Matthew A. Tsakanikas, STD"
 },
@@ -3397,6 +3401,10 @@
 {
 "slug": "benjamin-bala",
 "label": "Fr. Benjamin Bala"
+},
+{
+"slug": "suzanne-baldon",
+"label": "Dr. Suzanne Baldon"
 },
 {
 "slug": "pd-basconi",
