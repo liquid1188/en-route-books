@@ -1645,6 +1645,10 @@
 "label": "Moylett’s Confessions, by Matthew Richards"
 },
 {
+"slug": "solardust",
+"label": "Much More Than Just a Speck of Solar Dust, by Kenneth Francis"
+},
+{
 "slug": "mycatholicconversion",
 "label": "My Catholic Conversion, by Kristina R. Olsen"
 },
@@ -2458,7 +2462,7 @@
 },
 {
 "slug": "embryoofchrist",
-"label": "The Embryo of Christ & The Mystery of Man, by Francis Etheredge and Elizabeth Rex"
+"label": "The Embryo of Christ & the Mystery of Man, by Elizabeth Rex and Francis Etheredge"
 },
 {
 "slug": "byrne",
