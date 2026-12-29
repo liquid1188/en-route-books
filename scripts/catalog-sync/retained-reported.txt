@@ -1,5 +1,2 @@
 doesgodexist:links
-embryoofchrist:blurb
-embryoofchrist:desc
-embryoofchrist:praise
 see:blurb
