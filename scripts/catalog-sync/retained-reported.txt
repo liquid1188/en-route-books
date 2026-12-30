@@ -1,4 +1,3 @@
 doesgodexist:links
 maryanddragons:praise
 see:blurb
-shorttakes:formats
