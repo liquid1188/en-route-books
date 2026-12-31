@@ -1625,10 +1625,6 @@
 "label": "Modern Chains, by Neal Flesher"
 },
 {
-"slug": "moderndaycensorship",
-"label": "Modern-Day Censorship, by Jane F. Adolphe, Robert L. Fastiggi, and Daniel B. Gallagher"
-},
-{
 "slug": "moneymarketsandmorals",
 "label": "Money, Markets and Morals, by Thomas Storck"
 },
@@ -3049,6 +3045,10 @@
 "label": "True Love, by Ben Bongers"
 },
 {
+"slug": "moderndaycensorship",
+"label": "Truth, Freedom of Speech and Modern-Day Censorship, by Jane F. Adolphe, Robert L. Fastiggi, and Daniel B. Gallagher"
+},
+{
 "slug": "twotowers",
 "label": "Two Towers and a Minaret, by Fr. Piotr Mazurkiewicz"
 },
@@ -3227,6 +3227,10 @@
 {
 "slug": "words",
 "label": "Words, Concepts, Reality, by Thaddeus Kozinski, Ph.D."
+},
+{
+"slug": "work",
+"label": "Work and the Mysteries of the Faith, by Fr. Richard O Connor, D.D."
 },
 {
 "slug": "worldbetweenworlds",
