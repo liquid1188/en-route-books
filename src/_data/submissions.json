@@ -1,30 +1,44 @@
 {
+  "website": {
+    "enabled": true,
+    "heading": "Author Websites",
+    "text": "Custom websites for authors, scholars, and independent researchers, built to showcase their publications and professional work.",
+    "partner": "In partnership with",
+    "cta": "See author websites",
+    "url": "https://lickitysplitweb.com/author-website-design",
+    "note": "An optional service, arranged directly with Lickity Split Web Design. It has no bearing on whether En Route accepts a manuscript."
+  },
+  "consultants": {
+    "enabled": true,
+    "heading": "Consultants",
+    "text": "Independent consultants authors can hire before or after they submit. Each works with authors directly and is paid by them. Using one has no bearing on whether En Route accepts a manuscript.",
+    "people": [
+      {
+        "role": "Consulting Theological Editor",
+        "name": "Andrew Likoudis, MA",
+        "text": "A second opinion on a manuscript before it goes to the editors, with qualified feedback on its theological coherence.",
+        "url": "https://andrewlikoudis.com",
+        "cta": "Contact Andrew"
+      }
+    ]
+  },
   "lede": "En Route welcomes submissions that contribute to the Catholic intellectual and spiritual tradition. We publish theology, philosophy, spirituality, literature, poetry, and children’s books, from established and emerging authors alike.",
-  "resources": [
+  "steps": [
     {
-      "label": "USCCB Style Guide, Second Edition",
-      "url": "https://assets.noviams.com/novi-file-uploads/acp/Style_Guide/USCCB_Style_Guide_2nd_Edition_reduced_size.pdf",
-      "note": "For matters of style."
+      "title": "1. Send it",
+      "text": "Complete manuscript in Word, with the cover page and sales plan. Upload it below or email it to {email}."
     },
     {
-      "label": "The Chicago Manual of Style",
-      "url": "https://www.chicagomanualofstyle.org/",
-      "note": "For notes, citations, and bibliographies in scholarly manuscripts."
+      "title": "2. We review it",
+      "text": "Submission does not guarantee acceptance."
     },
     {
-      "label": "AI Usage Policy",
-      "url": "/ai-policy/",
-      "note": "For authors using artificial intelligence to assist in their work."
+      "title": "3. We prepare it",
+      "text": "Final proofreading, design, and formats for print and Kindle, at our cost."
     },
     {
-      "label": "Contract template",
-      "url": "https://enroutebooksandmedia.com/wp-content/uploads/2026/07/En-Route-Contract-Template-071126.docx",
-      "note": "Considering publishing with En Route? Read the contract first."
-    },
-    {
-      "label": "The Catholic Author’s Roadmap",
-      "url": "/books/thecatholicauthorsroadmap/",
-      "note": "How to plan who your readers are before you seek a publisher."
+      "title": "4. It’s published",
+      "text": "Paperback, Audible, and Kindle as standard. Hardback on request."
     }
   ],
   "sections": [
@@ -38,7 +52,7 @@
     },
     {
       "heading": "Publishing Model",
-      "text": "En Route is a traditional publisher. We assume the cost of preparing your book for publication. You receive a 10 percent royalty on retail sales and may purchase copies at a 40 percent discount, with your first ten copies free with your initial order."
+      "text": "En Route is a traditional publisher. We assume the cost of preparing your book for publication. Under our standard agreement, you earn 10 percent of the retail list price on paperback and hardcover sales and 25 percent of En Route’s net receipts on ebook sales. You receive ten free print copies and may purchase additional copies at a 40 percent discount."
     },
     {
       "heading": "Author Platform and Promotion",
@@ -57,22 +71,31 @@
       "text": "Books are printed only when ordered rather than in large advance runs. That keeps titles continuously available, lets books be printed closer to readers around the world, and lets the house publish a wider range of Catholic voices without requiring large projected sales. Eligible paperbacks print on groundwood paper."
     }
   ],
-  "steps": [
+  "resources": [
     {
-      "title": "1. Send it",
-      "text": "Complete manuscript in Word, with the cover page and sales plan. Upload it below or email it to {email}."
+      "label": "USCCB Style Guide, Second Edition",
+      "url": "https://assets.noviams.com/novi-file-uploads/acp/Style_Guide/USCCB_Style_Guide_2nd_Edition_reduced_size.pdf",
+      "note": "For matters of style."
     },
     {
-      "title": "2. We review it",
-      "text": "Submission does not guarantee acceptance."
+      "label": "The Chicago Manual of Style",
+      "url": "https://www.chicagomanualofstyle.org/",
+      "note": "For notes, citations, and bibliographies in scholarly manuscripts."
     },
     {
-      "title": "3. We prepare it",
-      "text": "Final proofreading, design, and formats for print and Kindle, at our cost."
+      "label": "AI Usage Policy",
+      "url": "/ai-policy/",
+      "note": "For authors using artificial intelligence to assist in their work."
     },
     {
-      "title": "4. It’s published",
-      "text": "Paperback, Audible, and Kindle as standard. Hardback on request."
+      "label": "Contract template",
+      "url": "https://wp.enroutebooksandmedia.com/wp-content/uploads/2026/07/En-Route-Contract-Template-071126.docx?v=20261231",
+      "note": "Considering publishing with En Route? Read the contract first."
+    },
+    {
+      "label": "The Catholic Author’s Roadmap",
+      "url": "/books/thecatholicauthorsroadmap/",
+      "note": "How to plan who your readers are before you seek a publisher."
     }
   ],
   "faq": [
@@ -115,28 +138,5 @@
     "text": "Upload a complete manuscript in Microsoft Word. The form goes to the same inbox as an emailed submission.",
     "fileNote": "Word files (.doc or .docx), up to 5 MB. For a larger file, email it to {email}.",
     "sent": "Thank you. Your manuscript has been sent. Submission does not guarantee acceptance, and we will be in touch after review."
-  },
-  "website": {
-    "enabled": true,
-    "heading": "Author Websites",
-    "text": "Custom websites for authors, scholars, and independent researchers, built to showcase their publications and professional work.",
-    "cta": "See author websites",
-    "url": "https://lickitysplitweb.com/author-website-design",
-    "note": "An optional service, arranged directly with Lickity Split Web Design. It has no bearing on whether En Route accepts a manuscript.",
-    "partner": "In partnership with"
-  },
-  "consultants": {
-    "enabled": true,
-    "heading": "Consultants",
-    "text": "Independent consultants authors can hire before or after they submit. Each works with authors directly and is paid by them. Using one has no bearing on whether En Route accepts a manuscript.",
-    "people": [
-      {
-        "role": "Consulting Theological Editor",
-        "name": "Andrew Likoudis, MA",
-        "text": "A second opinion on a manuscript before it goes to the editors, with qualified feedback on its theological coherence.",
-        "url": "https://andrewlikoudis.com",
-        "cta": "Contact Andrew"
-      }
-    ]
   }
 }
