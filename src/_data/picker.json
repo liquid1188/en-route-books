@@ -1973,6 +1973,10 @@
 "label": "Rekindling Wonder, by Fr. Chris Seith"
 },
 {
+"slug": "rememberingwoman",
+"label": "Remembering Woman, by Connor S. Curley"
+},
+{
 "slug": "restoringthetempleofyourbody",
 "label": "Restoring the Temple of Your Body, by Laura Ercolino"
 },
@@ -3713,6 +3717,10 @@
 {
 "slug": "eileen-cunis",
 "label": "Eileen Cunis"
+},
+{
+"slug": "connor-curley",
+"label": "Connor S. Curley"
 },
 {
 "slug": "john-cush",
